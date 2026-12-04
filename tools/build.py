@@ -32,7 +32,7 @@ def main():
     for p in sorted((ROOT/'notes').glob('*.json')):
         n=validate(json.loads(p.read_text(encoding='utf-8')),p)
         assert n['id'] not in seen,f'{p}: duplicate id';seen.add(n['id']);all_notes.append(n)
-    all_notes.sort(key=lambda n:(n['date'],n['id']),reverse=True)
+    all_notes.sort(key=lambda n:(n.get('updatedDate',n['date']),n['id']),reverse=True)
     # Escape script delimiters in the generated data as defense in depth.
     payload=json.dumps(all_notes,ensure_ascii=False,indent=2).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
     dest=ROOT/'notes.js';temp=ROOT/'notes.js.tmp';temp.write_text('window.AI_NOTES = '+payload+';\n',encoding='utf-8');temp.replace(dest)

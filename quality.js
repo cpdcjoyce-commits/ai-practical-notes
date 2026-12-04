@@ -11,6 +11,7 @@ function validateNote(n) {
   criteria={practical:[25,20],accuracy:[25,20],reproducibility:[20,16],cost:[10,8],visual:[10,8],readability:[10,8]},
   sections=["use","requirements","cost","steps","example","outcome","limits"];
   if(!obj(n))return {ok:false,errors:["筆記必須為 JSON 物件"],score:0};
+  const living=n.quality?.version==="1.2", latest=living?n.updatedDate:n.date;
   add(typeof n.id==="string"&&/^[a-z0-9][a-z0-9-]{2,100}$/.test(n.id)&&!n.id.startsWith("example-")&&!n.id.startsWith("test-")&&n.id!=="demo","ID 無效或屬測試資料");
   add(txt(n.title,5)&&txt(n.summary,20),"標題或一分鐘摘要不足");
   add(cat.includes(n.category),"主分類不符合標準");
@@ -18,27 +19,49 @@ function validateNote(n) {
   add(["免費","免費額度","可試用","付費","未確認"].includes(n.cost),"費用分類無效");
   add(txt(n.difficulty),"實作難度必填");
   add(date(n.date)&&date(n.originalDate)&&n.originalDate<=n.date,"發布日期或原始發布日期無效");
-  add(date(n.costChecked)&&date(n.date)&&days(n.date,n.costChecked)>=0&&days(n.date,n.costChecked)<=7,"費用查核日期須在發布日前七日內");
+  add(date(n.costChecked)&&date(latest)&&days(latest,n.costChecked)>=0&&days(latest,n.costChecked)<=7,"費用查核日期須在發布日前七日內");
   add(["資料已查核／未實測","實際測試"].includes(n.verification),"驗證狀態必須明確區分未實測與實際測試");
   const q=obj(n.quality)?n.quality:{}, scores=obj(q.criteria)?q.criteria:{};let total=0;
-  add(["1.0","1.1"].includes(q.version)&&date(q.reviewed)&&date(n.date)&&days(n.date,q.reviewed)>=0&&days(n.date,q.reviewed)<=7,"品質規範版本或審查日期無效");
+  add(["1.0","1.1","1.2"].includes(q.version)&&date(q.reviewed)&&date(latest)&&days(latest,q.reviewed)>=0&&days(latest,q.reviewed)<=7,"品質規範版本或審查日期無效");
   for(const [k,[max,min]] of Object.entries(criteria)){
     let v=scores[k];let s=obj(v)?v.score:undefined;add(Number.isInteger(s)&&s>=0&&s<=max,`${k} 分數無效`);add(Number.isInteger(s)&&s>=min,`${k} 未達最低 ${min} 分`);add(obj(v)&&txt(v.reason,10),`${k} 缺少具體評分理由`);if(Number.isInteger(s)&&s>=0&&s<=max)total+=s;
   }
   add(Object.keys(scores).length===Object.keys(criteria).length,"品質評分項目不符");
   add(total>=85&&q.score===total,"總分不足 85 或與各項加總不一致");
-  if(n.verification==="實際測試")add(obj(q.testEvidence)&&txt(q.testEvidence.environment,5)&&txt(q.testEvidence.input,5)&&txt(q.testEvidence.result,10)&&date(q.testEvidence.date)&&q.testEvidence.date<=n.date,"實際測試缺少環境、輸入、結果及日期");
+  if(n.verification==="實際測試")add(obj(q.testEvidence)&&txt(q.testEvidence.environment,5)&&txt(q.testEvidence.input,5)&&txt(q.testEvidence.result,10)&&date(q.testEvidence.date)&&q.testEvidence.date<=latest,"實際測試缺少環境、輸入、結果及日期");
   if(n.verification==="資料已查核／未實測")add(!q.testEvidence,"未實測筆記不可附聲稱為實測的證據");
   const src=Array.isArray(n.sources)?n.sources:[];
   add(src.length>=1,"缺少參考來源");
+  const sourceMap=new Map();
   let orig=false,official=false;for(const s of src){
     if(!obj(s)){errors.push("來源須為物件");continue}
-    const ok=publicURL(s.url)&&txt(s.title,3)&&date(s.checked)&&date(n.date)&&days(n.date,s.checked)>=0&&days(n.date,s.checked)<=7&&["original","official","original_official","additional"].includes(s.role);
+    const ok=publicURL(s.url)&&txt(s.title,3)&&date(s.checked)&&date(latest)&&days(latest,s.checked)>=0&&(living||days(latest,s.checked)<=7)&&["original","official","original_official","additional"].includes(s.role);
     add(ok,"來源網址、角色、標題或七日內查核日期無效");
+    if(living){const validId=typeof s.id==="string"&&/^[a-z0-9][a-z0-9-]{0,63}$/.test(s.id)&&!sourceMap.has(s.id);add(validId,"來源 ID 缺漏或重複");if(validId&&ok)sourceMap.set(s.id,s);if(s.published!==undefined)add(date(s.published)&&s.published<=s.checked,"來源發布日期無效");}
     if(ok){orig||=["original","original_official"].includes(s.role);official||=["official","original_official"].includes(s.role)}
   }
   add(orig&&official,"必須同時具備原始文章及官方來源（同一官方原文可合一）");
-  const blocks=Array.isArray(n.blocks)?n.blocks:[];let current=[],seen=[],body={},visual=false,stepOK=false,exampleOK=false,headingCount=0;const flexible=q.version==="1.1";
+  const refsOk=x=>Array.isArray(x)&&x.length>0&&new Set(x).size===x.length&&x.every(id=>sourceMap.has(id));
+  if(living){
+    add(typeof n.topicKey==="string"&&/^[a-z0-9][a-z0-9-]{2,100}$/.test(n.topicKey),"主題識別碼無效");
+    add(Array.isArray(n.aliases)&&n.aliases.every(x=>txt(x)),"主題別名格式無效");
+    add(date(n.updatedDate)&&date(n.date)&&n.updatedDate>=n.date,"最近更新日期不得早於初次發布");
+    const revisions=Array.isArray(n.revisions)?n.revisions:[];
+    add(revisions.length>0,"缺少更新紀錄");
+    for(let i=0;i<revisions.length;i++){
+      const r=revisions[i],prev=revisions[i-1];
+      if(!obj(r)){errors.push("更新紀錄格式無效");continue}
+      add(r.version===i+1&&r.type===(i===0?"created":"updated"),"更新紀錄版本順序或類型錯誤");
+      add(date(r.date)&&r.date>=n.date&&r.date<=latest&&(i===0?r.date===n.date:date(prev?.date)&&r.date>=prev.date),"更新紀錄日期無效或順序錯誤");
+      add(txt(r.summary,10)&&refsOk(r.sourceIds),"更新紀錄缺少具體內容或有效來源");
+      if(i===revisions.length-1){
+        add(r.date===latest,"最後更新紀錄日期須與 updatedDate 一致");
+        const fresh=(Array.isArray(r.sourceIds)?r.sourceIds:[]).map(id=>sourceMap.get(id)).filter(s=>s&&days(latest,s.checked)>=0&&days(latest,s.checked)<=7);
+        add(fresh.some(s=>["original","original_official"].includes(s.role))&&fresh.some(s=>["official","original_official"].includes(s.role)),"最新更新需具七日內查核的原文及官方來源");
+      }
+    }
+  }
+  const blocks=Array.isArray(n.blocks)?n.blocks:[];let current=[],seen=[],body={},visual=false,stepOK=false,exampleOK=false,headingCount=0;const flexible=["1.1","1.2"].includes(q.version);
   add(blocks.length>0,"內容區塊不可空白");
   for(let i=0;i<blocks.length;i++){
     let b=blocks[i];let valid=false;const label=`區塊 ${i+1}`;
@@ -60,6 +83,7 @@ function validateNote(n) {
       default:valid=false;
     }
     add(valid,label+" 格式或實質內容不足");
+    if(living&&(b.type==="heading"||b.sourceIds!==undefined||b.updatedDate!==undefined))add(date(b.updatedDate)&&b.updatedDate>=n.date&&b.updatedDate<=latest&&refsOk(b.sourceIds),label+" 缺少有效更新日期或來源註記");
     if(valid&&b.type!=="heading"){
       add(current.length>0,label+" 須位於指定章節內");for(const k of current)body[k]=(body[k]||0)+1;
       if(current.includes("example")&&["code","paragraph","table","steps"].includes(b.type))exampleOK=true;

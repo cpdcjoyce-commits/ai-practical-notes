@@ -152,7 +152,29 @@ const fixture={
     }
   ]
 };
+function living(n){
+  n.quality.version="1.2";n.topicKey="chatgpt-meeting-notes";n.aliases=["會議待辦"];n.updatedDate=n.date;
+  n.sources.forEach((s,i)=>s.id="s"+(i+1));
+  n.blocks.filter(b=>b.type==="heading").forEach(b=>{b.sourceIds=["s1","s2"];b.updatedDate=n.date});
+  n.revisions=[{version:1,type:"created",date:n.date,summary:"第一次建立本主題的完整操作指南。",sourceIds:["s1","s2"]}];
+}
+function updateLiving(n){
+  living(n);n.updatedDate="2026-12-15";n.costChecked=n.updatedDate;n.quality.reviewed=n.updatedDate;
+  n.sources.push({id:"s3",role:"original",title:"測試用新增功能文章",url:"https://openai.com/index/",checked:n.updatedDate,published:"2026-12-14"},{id:"s4",role:"official",title:"測試用新增官方說明",url:"https://help.openai.com/en/",checked:n.updatedDate});
+  n.blocks[0].sourceIds=["s1","s3","s4"];n.blocks[0].updatedDate=n.updatedDate;
+  n.revisions.push({version:2,type:"updated",date:n.updatedDate,summary:"整合新增的功能及操作技巧，保留先前來源。",sourceIds:["s3","s4"]});
+}
 const cases=[
+  ["v1.2-initial-topic",living,true],
+  ["v1.2-merge-with-historical-sources",updateLiving,true],
+  ["v1.2-missing-topic",n=>{living(n);delete n.topicKey},false],
+  ["v1.2-missing-history",n=>{living(n);n.revisions=[]},false],
+  ["v1.2-bad-source-reference",n=>{living(n);n.blocks[0].sourceIds=["not-found"]},false],
+  ["v1.2-duplicate-source-id",n=>{living(n);n.sources[1].id="s1"},false],
+  ["v1.2-missing-annotation-date",n=>{living(n);delete n.blocks[0].updatedDate},false],
+  ["v1.2-stale-latest-revision",n=>{updateLiving(n);n.revisions[1].sourceIds=["s1","s2"]},false],
+  ["v1.2-revision-date-mismatch",n=>{updateLiving(n);n.revisions[1].date="2026-12-14"},false],
+  ["v1.2-revision-version-mismatch",n=>{updateLiving(n);n.revisions[1].version=3},false],
   ["v1.1-flexible-order",n=>{n.quality.version="1.1";const tail=n.blocks.splice(11,2);n.blocks.splice(2,0,...tail)},true],
   ["v1.1-grouped-sections",n=>{n.quality.version="1.1";n.blocks[0].section=["use","requirements"];n.blocks.splice(2,1)},true],
   ["v1.1-group-duplicate",n=>{n.quality.version="1.1";n.blocks[0].section=["use","requirements"]},false],

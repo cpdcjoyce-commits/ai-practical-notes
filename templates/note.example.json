@@ -16,7 +16,7 @@
     "會議"
   ],
   "quality": {
-    "version": "1.1",
+    "version": "1.2",
     "reviewed": "2026-12-04",
     "score": 0,
     "criteria": {
@@ -53,7 +53,11 @@
         "use",
         "requirements"
       ],
-      "text": "這個方法可以解決什麼問題？"
+      "text": "這個方法可以解決什麼問題？",
+      "updatedDate": "2026-12-04",
+      "sourceIds": [
+        "s1"
+      ]
     },
     {
       "type": "paragraph",
@@ -66,7 +70,11 @@
     {
       "type": "heading",
       "section": "cost",
-      "text": "費用與限制"
+      "text": "費用與限制",
+      "updatedDate": "2026-12-04",
+      "sourceIds": [
+        "s1"
+      ]
     },
     {
       "type": "paragraph",
@@ -75,7 +83,11 @@
     {
       "type": "heading",
       "section": "steps",
-      "text": "操作步驟"
+      "text": "操作步驟",
+      "updatedDate": "2026-12-04",
+      "sourceIds": [
+        "s1"
+      ]
     },
     {
       "type": "steps",
@@ -107,7 +119,11 @@
     {
       "type": "heading",
       "section": "example",
-      "text": "實作案例"
+      "text": "實作案例",
+      "updatedDate": "2026-12-04",
+      "sourceIds": [
+        "s1"
+      ]
     },
     {
       "type": "code",
@@ -117,7 +133,11 @@
     {
       "type": "heading",
       "section": "outcome",
-      "text": "預期成果"
+      "text": "預期成果",
+      "updatedDate": "2026-12-04",
+      "sourceIds": [
+        "s1"
+      ]
     },
     {
       "type": "paragraph",
@@ -126,12 +146,41 @@
     {
       "type": "heading",
       "section": "limits",
-      "text": "注意事項"
+      "text": "注意事項",
+      "updatedDate": "2026-12-04",
+      "sourceIds": [
+        "s1"
+      ]
     },
     {
       "type": "paragraph",
       "text": "不得將本測試用資料當成已查核或正式發布的實際筆記。"
     }
   ],
-  "sources": []
+  "sources": [
+    {
+      "id": "s1",
+      "title": "請換成實際原始及官方來源",
+      "url": "https://example.com/",
+      "checked": "2026-12-04",
+      "role": "original_official",
+      "published": "2026-12-03"
+    }
+  ],
+  "topicKey": "example-tool-purpose",
+  "aliases": [
+    "主題別名"
+  ],
+  "updatedDate": "2026-12-04",
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-04",
+      "summary": "首次發布的實質內容與來源說明（示例）。",
+      "sourceIds": [
+        "s1"
+      ]
+    }
+  ]
 }
