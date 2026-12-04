@@ -1,0 +1,23 @@
+{
+  "id": "example-2026-12-04",
+  "title": "版型範例（不可發布為正式筆記）",
+  "summary": "一分鐘重點與用途。僅為結構示意。",
+  "category": "AI 辦公與生產力",
+  "platforms": ["ChatGPT"],
+  "cost": "未確認",
+  "difficulty": "入門",
+  "date": "2026-12-04",
+  "verification": "未實測",
+  "tags": ["工作流程"],
+  "blocks": [
+    {"type":"heading","text":"能解決什麼問題"},
+    {"type":"paragraph","text":"說明具體適用情境。"},
+    {"type":"diagram","caption":"流程示意","nodes":[{"title":"輸入","detail":"準備資料"},{"title":"處理","detail":"依步驟操作"},{"title":"輸出","detail":"人工確認"}]},
+    {"type":"heading","text":"操作步驟"},
+    {"type":"steps","items":[{"title":"準備","text":"列出所需工具及權限。"},{"title":"操作","text":"提供可重現的說明。"}]},
+    {"type":"code","label":"可複製 Prompt","text":"請依照我提供的內容整理，並標註未知資訊。"},
+    {"type":"table","headers":["項目","說明"],"rows":[["費用","待查證"],["限制","待查證"]]},
+    {"type":"callout","title":"注意事項","text":"不把預期結果描述為實測。"}
+  ],
+  "sources": []
+}
