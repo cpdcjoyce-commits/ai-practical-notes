@@ -153,6 +153,11 @@ const fixture={
   ]
 };
 const cases=[
+  ["v1.1-flexible-order",n=>{n.quality.version="1.1";const tail=n.blocks.splice(12,2);n.blocks.splice(2,0,...tail)},true],
+  ["v1.1-grouped-sections",n=>{n.quality.version="1.1";n.blocks[0].section=["use","requirements"];n.blocks.splice(2,1)},true],
+  ["v1.1-group-duplicate",n=>{n.quality.version="1.1";n.blocks[0].section=["use","requirements"]},false],
+  ["v1.1-missing-area",n=>{n.quality.version="1.1";n.blocks.splice(2,2)},false],
+  ["v1.1-no-actionable-steps",n=>{n.quality.version="1.1";n.blocks[7]={type:"paragraph",text:"這是有文字卻沒有可執行步驟的測試資料。"}},false],
   ["valid",()=>{},true],
   ["low-score",n=>{n.quality.criteria.practical.score=19;n.quality.score=88},false],
   ["score-mismatch",n=>n.quality.score=100,false],

@@ -29,5 +29,6 @@ python tools/build.py
 
 此網站不讀取 Google Sheets 私人資料、不需要 OpenAI API Key。每天的資料收錄、文章驗證及筆記寫作由另外的 ChatGPT 自動化任務處理。
 
-## 品質審查及自動驗證（v1.0）
-閱讀 [QUALITY.md](QUALITY.md)。正式筆記須含新版模板品質證據與必要章節。需要 Node.js 20+、Python 3；執行 `node tools/test-quality.js`、`python tools/build.py`、`node tools/validate-notes.js`。未達門檻筆記保留私有草稿，不得提交公開儲存庫。網站顯示 AI 編輯審查分數與查核日，不視為實測或第三方認證。公開首頁不渲染未通過結構檢查的筆記；這不是保密措施。
+## 品質審查及自動驗證（v1.1）
+閱讀 [QUALITY.md](QUALITY.md)。正式筆記須含新版模板品質證據與必要章節。需要 Node.js 20+、Python 3；執行 `node tools/test-quality.js`、`python tools/build.py`、`node tools/validate-notes.js`。未達門檻筆記保留私有草稿，不得提交公開儲存庫。網站以內容閱讀為主，顯示資料及費用查核日與實測狀態；AI 編輯審查分數僅作內部記錄，不公開顯示。公開首頁不渲染未通過結構檢查的筆記；這不是保密措施。
+讀者優先：依題材選擇章節、圖解、比較表、可用案例及 Prompt，七個必要內容面向可重排或合併（heading.section 可用字串陣列），至少三個清楚章節。編輯審查與機器格式檢查分開。

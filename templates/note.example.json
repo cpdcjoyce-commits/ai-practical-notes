@@ -16,7 +16,7 @@
     "會議"
   ],
   "quality": {
-    "version": "1.0",
+    "version": "1.1",
     "reviewed": "2026-12-04",
     "score": 0,
     "criteria": {
@@ -49,17 +49,15 @@
   "blocks": [
     {
       "type": "heading",
-      "section": "use",
-      "text": "適用情境"
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "這個方法可以解決什麼問題？"
     },
     {
       "type": "paragraph",
       "text": "測試用情境：將一份虛構的會議資料整理成工作待辦清單。"
-    },
-    {
-      "type": "heading",
-      "section": "requirements",
-      "text": "前置條件"
     },
     {
       "type": "paragraph",
