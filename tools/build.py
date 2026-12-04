@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Validate actual notes and rebuild the public search index deterministically."""
-import json, re, datetime
+import json, re, datetime, subprocess
 from pathlib import Path
 from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parents[1]
@@ -27,6 +27,7 @@ def validate(n,p):
     return n
 
 def main():
+    subprocess.run(['node', str(ROOT/'tools'/'validate-notes.js'), '--sources-only'], check=True)
     all_notes=[]; seen=set()
     for p in sorted((ROOT/'notes').glob('*.json')):
         n=validate(json.loads(p.read_text(encoding='utf-8')),p)

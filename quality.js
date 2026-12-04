@@ -1,0 +1,73 @@
+'use strict';
+/* Shared structural quality gate; it cannot establish factual truth. */
+function validateNote(n) {
+  const errors=[], add=(ok,msg)=>{if(!ok)errors.push(msg)}, obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x),
+  txt=(x,min=1)=>typeof x==="string"&&x.trim().length>=min&&!/^(?:待確認|待查證|未確認|TODO|TBD|N\/A|範例|示意|placeholder|待補充|略)$/i.test(x.trim()),
+  date=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x+"T00:00:00Z"))&&new Date(Date.parse(x+"T00:00:00Z")).toISOString().slice(0,10)===x,
+  days=(a,b)=>(Date.parse(a+"T00:00:00Z")-Date.parse(b+"T00:00:00Z"))/86400000,
+  list=(x,min=1)=>Array.isArray(x)&&x.length>=min&&x.every(y=>txt(y)),
+  publicURL=x=>{if(typeof x!=="string"||/[\s\\\u0000-\u001f]/.test(x))return false;let m=x.match(/^https?:\/\/([a-z0-9.-]+)(?:\/[^#?]*)?(?:\?[^#]*)?(?:#.*)?$/i);if(!m)return false;let host=m[1].toLowerCase();return /^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,}$/i.test(host)&&!/\.\.|(?:^|\.)(?:localhost|local|internal|example|test|invalid)$/.test(host)&&!["example.com","example.org","example.net","docs.google.com","drive.google.com"].includes(host)&&!/[?&](?:access_token|api_key|apikey|token|signature|auth|key|credential|x-amz-[^=]+)=/i.test(x)},
+  cat=["AI 辦公與生產力","AI 知識管理與研究","AI 自動化與 Agent","AI 開發與 API","AI 簡報與設計","AI 影音與內容創作","AI 生活與學習","AI 工具與平台","其他實用應用"],
+  criteria={practical:[25,20],accuracy:[25,20],reproducibility:[20,16],cost:[10,8],visual:[10,8],readability:[10,8]},
+  sections=["use","requirements","cost","steps","example","outcome","limits"];
+  if(!obj(n))return {ok:false,errors:["筆記必須為 JSON 物件"],score:0};
+  add(typeof n.id==="string"&&/^[a-z0-9][a-z0-9-]{2,100}$/.test(n.id)&&!n.id.startsWith("example-")&&!n.id.startsWith("test-")&&n.id!=="demo","ID 無效或屬測試資料");
+  add(txt(n.title,5)&&txt(n.summary,20),"標題或一分鐘摘要不足");
+  add(cat.includes(n.category),"主分類不符合標準");
+  add(list(n.platforms)&&list(n.tags),"平台與標籤必填");
+  add(["免費","免費額度","可試用","付費","未確認"].includes(n.cost),"費用分類無效");
+  add(txt(n.difficulty),"實作難度必填");
+  add(date(n.date)&&date(n.originalDate)&&n.originalDate<=n.date,"發布日期或原始發布日期無效");
+  add(date(n.costChecked)&&date(n.date)&&days(n.date,n.costChecked)>=0&&days(n.date,n.costChecked)<=7,"費用查核日期須在發布日前七日內");
+  add(["資料已查核／未實測","實際測試"].includes(n.verification),"驗證狀態必須明確區分未實測與實際測試");
+  const q=obj(n.quality)?n.quality:{}, scores=obj(q.criteria)?q.criteria:{};let total=0;
+  add(q.version==="1.0"&&date(q.reviewed)&&date(n.date)&&days(n.date,q.reviewed)>=0&&days(n.date,q.reviewed)<=7,"品質規範版本或審查日期無效");
+  for(const [k,[max,min]] of Object.entries(criteria)){
+    let v=scores[k];let s=obj(v)?v.score:undefined;add(Number.isInteger(s)&&s>=0&&s<=max,`${k} 分數無效`);add(Number.isInteger(s)&&s>=min,`${k} 未達最低 ${min} 分`);add(obj(v)&&txt(v.reason,10),`${k} 缺少具體評分理由`);if(Number.isInteger(s)&&s>=0&&s<=max)total+=s;
+  }
+  add(Object.keys(scores).length===Object.keys(criteria).length,"品質評分項目不符");
+  add(total>=85&&q.score===total,"總分不足 85 或與各項加總不一致");
+  if(n.verification==="實際測試")add(obj(q.testEvidence)&&txt(q.testEvidence.environment,5)&&txt(q.testEvidence.input,5)&&txt(q.testEvidence.result,10)&&date(q.testEvidence.date)&&q.testEvidence.date<=n.date,"實際測試缺少環境、輸入、結果及日期");
+  if(n.verification==="資料已查核／未實測")add(!q.testEvidence,"未實測筆記不可附聲稱為實測的證據");
+  const src=Array.isArray(n.sources)?n.sources:[];
+  add(src.length>=1,"缺少參考來源");
+  let orig=false,official=false;for(const s of src){
+    if(!obj(s)){errors.push("來源須為物件");continue}
+    const ok=publicURL(s.url)&&txt(s.title,3)&&date(s.checked)&&date(n.date)&&days(n.date,s.checked)>=0&&days(n.date,s.checked)<=7&&["original","official","original_official","additional"].includes(s.role);
+    add(ok,"來源網址、角色、標題或七日內查核日期無效");
+    if(ok){orig||=["original","original_official"].includes(s.role);official||=["official","original_official"].includes(s.role)}
+  }
+  add(orig&&official,"必須同時具備原始文章及官方來源（同一官方原文可合一）");
+  const blocks=Array.isArray(n.blocks)?n.blocks:[];let current="",seen=[],body={},visual=false,stepOK=false,exampleOK=false;
+  add(blocks.length>0,"內容區塊不可空白");
+  for(let i=0;i<blocks.length;i++){
+    let b=blocks[i];let valid=false;const label=`區塊 ${i+1}`;
+    if(!obj(b)){errors.push(label+" 無效");continue}
+    switch(b.type){
+      case "heading":valid=txt(b.text,3)&&sections.includes(b.section)&&!seen.includes(b.section);current=b.section;seen.push(current);break;
+      case "paragraph":valid=txt(b.text,15);break;
+      case "list":valid=list(b.items,2);break;
+      case "steps":valid=Array.isArray(b.items)&&b.items.length>=2&&b.items.every(x=>obj(x)&&txt(x.title,2)&&txt(x.text,10));if(valid&&current==="steps")stepOK=true;break;
+      case "diagram":valid=txt(b.caption,4)&&Array.isArray(b.nodes)&&b.nodes.length>=2&&b.nodes.every(x=>obj(x)&&txt(x.title,2)&&txt(x.detail,4))&&new Set(b.nodes.map(x=>x.title)).size===b.nodes.length;if(valid)visual=true;break;
+      case "table":valid=list(b.headers,2)&&Array.isArray(b.rows)&&b.rows.length>=2&&b.rows.every(r=>Array.isArray(r)&&r.length===b.headers.length&&r.every(x=>typeof x==="string"&&x.trim()));if(valid)visual=true;break;
+      case "callout":valid=txt(b.title,2)&&txt(b.text,10);break;
+      case "code":valid=txt(b.label,2)&&txt(b.text,15);break;
+      case "image":valid=typeof b.src==="string"&&/^assets\/[a-zA-Z0-9_.\/-]+\.(?:png|jpe?g|webp|svg)$/i.test(b.src)&&!b.src.split("/").some(x=>x===".."||x==="."||x==="")&&txt(b.alt,5)&&txt(b.caption,5)&&txt(b.credit,3)&&txt(b.license,3);if(valid)visual=true;break;
+      default:valid=false;
+    }
+    add(valid,label+" 格式或實質內容不足");
+    if(valid&&b.type!=="heading"){
+      add(sections.includes(current),label+" 須位於指定章節內");body[current]=(body[current]||0)+1;
+      if(current==="example"&&["code","paragraph","table","steps"].includes(b.type))exampleOK=true;
+    }
+  }
+  add(seen.join("|")===sections.join("|"),"七個必要章節須依序完整且不重複");
+  for(const k of sections)add((body[k]||0)>0,`章節 ${k} 不可空白`);
+  add(stepOK,"操作章節須包含至少兩個具體步驟");
+  add(exampleOK,"案例章節須有具體案例或可用指令");
+  add(visual,"至少一個有效流程圖、表格或授權圖片");
+  const serialized=JSON.stringify(n);
+  add(!/(?:docs\.google\.com\/spreadsheets|drive\.google\.com\/(?:drive\/folders|file\/d)|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}\b|\bgh[pousr]_[A-Za-z0-9_]{20,}\b|\bgithub_pat_[A-Za-z0-9_]{20,}\b|\bAIza[A-Za-z0-9_-]{30,}\b)/i.test(serialized),"疑似私人資料網址或敏感憑證");
+  return {ok:errors.length===0,errors,score:total};
+}
+if(typeof module!=='undefined'&&module.exports){module.exports={validateNote};}else{window.AIQuality={validateNote};}

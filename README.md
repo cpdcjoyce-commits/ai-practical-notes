@@ -28,3 +28,6 @@ python tools/build.py
 `blocks` 可用：`heading`、`paragraph`、`list`、`steps`、`diagram`（節點流程）、`table`、`callout`、`code`、`image`。圖片宜存於 `assets/`，具有適用授權及替代文字；不得捏造截圖。表格、架構流程圖與實例應配合文章，而非套用無關裝飾。示例模板不可直接發布。
 
 此網站不讀取 Google Sheets 私人資料、不需要 OpenAI API Key。每天的資料收錄、文章驗證及筆記寫作由另外的 ChatGPT 自動化任務處理。
+
+## 品質審查及自動驗證（v1.0）
+閱讀 [QUALITY.md](QUALITY.md)。正式筆記須含新版模板品質證據與必要章節。需要 Node.js 20+、Python 3；執行 `node tools/test-quality.js`、`python tools/build.py`、`node tools/validate-notes.js`。未達門檻筆記保留私有草稿，不得提交公開儲存庫。網站顯示 AI 編輯審查分數與查核日，不視為實測或第三方認證。公開首頁不渲染未通過結構檢查的筆記；這不是保密措施。

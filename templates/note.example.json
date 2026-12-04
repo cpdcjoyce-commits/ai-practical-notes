@@ -1,23 +1,139 @@
 {
   "id": "example-2026-12-04",
   "title": "版型範例（不可發布為正式筆記）",
-  "summary": "一分鐘重點與用途。僅為結構示意。",
+  "summary": "此為格式範例，僅供理解必填欄位與品質審查結構，不得當成實際文章或查核紀錄。",
   "category": "AI 辦公與生產力",
-  "platforms": ["ChatGPT"],
+  "platforms": [
+    "ChatGPT"
+  ],
   "cost": "未確認",
   "difficulty": "入門",
   "date": "2026-12-04",
-  "verification": "未實測",
-  "tags": ["工作流程"],
+  "originalDate": "2026-12-03",
+  "costChecked": "2026-12-04",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "會議"
+  ],
+  "quality": {
+    "version": "1.0",
+    "reviewed": "2026-12-04",
+    "score": 0,
+    "criteria": {
+      "practical": {
+        "score": 0,
+        "reason": "依真實文章與官方來源審查後再填寫具體理由。"
+      },
+      "accuracy": {
+        "score": 0,
+        "reason": "依真實文章與官方來源審查後再填寫具體理由。"
+      },
+      "reproducibility": {
+        "score": 0,
+        "reason": "依真實文章與官方來源審查後再填寫具體理由。"
+      },
+      "cost": {
+        "score": 0,
+        "reason": "依真實文章與官方來源審查後再填寫具體理由。"
+      },
+      "visual": {
+        "score": 0,
+        "reason": "依真實文章與官方來源審查後再填寫具體理由。"
+      },
+      "readability": {
+        "score": 0,
+        "reason": "依真實文章與官方來源審查後再填寫具體理由。"
+      }
+    }
+  },
   "blocks": [
-    {"type":"heading","text":"能解決什麼問題"},
-    {"type":"paragraph","text":"說明具體適用情境。"},
-    {"type":"diagram","caption":"流程示意","nodes":[{"title":"輸入","detail":"準備資料"},{"title":"處理","detail":"依步驟操作"},{"title":"輸出","detail":"人工確認"}]},
-    {"type":"heading","text":"操作步驟"},
-    {"type":"steps","items":[{"title":"準備","text":"列出所需工具及權限。"},{"title":"操作","text":"提供可重現的說明。"}]},
-    {"type":"code","label":"可複製 Prompt","text":"請依照我提供的內容整理，並標註未知資訊。"},
-    {"type":"table","headers":["項目","說明"],"rows":[["費用","待查證"],["限制","待查證"]]},
-    {"type":"callout","title":"注意事項","text":"不把預期結果描述為實測。"}
+    {
+      "type": "heading",
+      "section": "use",
+      "text": "適用情境"
+    },
+    {
+      "type": "paragraph",
+      "text": "測試用情境：將一份虛構的會議資料整理成工作待辦清單。"
+    },
+    {
+      "type": "heading",
+      "section": "requirements",
+      "text": "前置條件"
+    },
+    {
+      "type": "paragraph",
+      "text": "測試資料需使用虛構內容，避免任何真實的個人或企業機密。"
+    },
+    {
+      "type": "heading",
+      "section": "cost",
+      "text": "費用與限制"
+    },
+    {
+      "type": "paragraph",
+      "text": "此處僅用於檢查費用欄位格式，並不是對服務價格的實際查核。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "操作步驟"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "準備資料",
+          "text": "輸入事先準備好的虛構資料，不要含有個資。"
+        },
+        {
+          "title": "核對輸出",
+          "text": "確認工作項目、期限及未確認事項是否完整。"
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "caption": "測試用處理流程圖",
+      "nodes": [
+        {
+          "title": "準備資料",
+          "detail": "輸入虛構文字"
+        },
+        {
+          "title": "人工核對",
+          "detail": "確認輸出欄位"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "example",
+      "text": "實作案例"
+    },
+    {
+      "type": "code",
+      "label": "測試 Prompt",
+      "text": "請根據我提供的虛構資料整理工作清單，標示缺漏欄位。"
+    },
+    {
+      "type": "heading",
+      "section": "outcome",
+      "text": "預期成果"
+    },
+    {
+      "type": "paragraph",
+      "text": "預期得到一個包含待辦事項及需要人工確認資訊的清單。"
+    },
+    {
+      "type": "heading",
+      "section": "limits",
+      "text": "注意事項"
+    },
+    {
+      "type": "paragraph",
+      "text": "不得將本測試用資料當成已查核或正式發布的實際筆記。"
+    }
   ],
   "sources": []
 }
