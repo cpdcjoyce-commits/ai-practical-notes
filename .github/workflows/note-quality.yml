@@ -1,0 +1,58 @@
+name: Note quality verification
+on:
+  push:
+    branches: ['**']
+    paths:
+      - 'notes/**'
+      - 'notes.js'
+      - 'quality.js'
+      - 'tools/**'
+      - 'templates/**'
+      - 'index.html'
+      - 'QUALITY.md'
+      - '.github/workflows/note-quality.yml'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate quality rules and rejection cases
+        run: node tools/test-quality.js
+      - name: Validate all sources and committed index
+        run: node tools/validate-notes.js
+      - name: Rebuild index deterministically
+        run: |
+          python tools/build.py
+          git diff --exit-code -- notes.js
+      - name: Check browser script syntax
+        run: |
+          node --check quality.js
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html=Path('index.html').read_text(encoding='utf-8')
+          assert '<script src="quality.js"></script>' in html
+          scripts=re.findall(r'<script>([\s\S]*?)</script>',html)
+          assert scripts and 'AIQuality.validateNote' in scripts[-1]
+          Path('/tmp/blog-inline.js').write_text(scripts[-1],encoding='utf-8')
+          PY
+          node --check /tmp/blog-inline.js
