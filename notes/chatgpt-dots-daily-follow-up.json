@@ -1,0 +1,96 @@
+{
+  "id": "chatgpt-dots-daily-follow-up",
+  "topicKey": "chatgpt-dots-daily-follow-up",
+  "aliases": ["ChatGPT Dots 晨間摘要", "dot 行程變更追蹤", "ChatGPT 持續任務"],
+  "title": "用 ChatGPT dot 整理每天的行程變更與待決事項",
+  "summary": "把分散在行事曆與郵件裡的變動，整理成早晨可核對的短清單。這篇從任務範圍、可複製指令到結果驗收，說明如何讓 dot 持續追蹤，同時把寄信與改行程的決定留給自己。",
+  "category": "AI 自動化與 Agent",
+  "platforms": ["ChatGPT"],
+  "cost": "付費",
+  "difficulty": "入門",
+  "date": "2026-12-07",
+  "originalDate": "2026-12-03",
+  "updatedDate": "2026-12-07",
+  "costChecked": "2026-12-07",
+  "verification": "資料已查核／未實測",
+  "tags": ["Dots", "行程整理", "持續追蹤", "晨間摘要", "任務驗收"],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-07",
+    "score": 90,
+    "criteria": {
+      "practical": {"score": 24, "reason": "聚焦每天核對行程變更與待決事項，提供可直接改用的指令和兩筆虛構行程作為驗收輸入。"},
+      "accuracy": {"score": 23, "reason": "已讀兩篇原文及官方公告、入門、Plus與用量文件；區分漸進開放、每日額度與個別帳號實際收費，未宣稱實測。"},
+      "reproducibility": {"score": 18, "reason": "交代入口、帳號與連線前提，依先驗收一次再建立週一至週五排程的順序操作，附失敗時的核對方法。"},
+      "cost": {"score": 9, "reason": "採官方Plus每月20美元作可核實費用，交代dot用量及委派任務限制，不沿用未查核的台幣固定價格。"},
+      "visual": {"score": 8, "reason": "自製四節點流程呈現資料輸入到人工決策，三欄驗收表對照具體輸入、合理輸出及人工檢查；待整站渲染複核。"},
+      "readability": {"score": 8, "reason": "以五個主題章節串接準備、費用、操作、指令與驗收；刪去代付款及簡訊等與本案例無關的功能。"}
+    }
+  },
+  "blocks": [
+    {
+      "type": "heading", "section": ["use", "requirements"], "text": "先讓早晨只剩需要你判斷的事",
+      "updatedDate": "2026-12-07", "sourceIds": ["s-ithome-180989", "s-abmedia-dots-plus", "s-openai-dots-rollout", "s-openai-plus"]
+    },
+    {"type": "paragraph", "text": "如果會議改期、待回覆訊息和答應別人的事情分散在不同地方，可以把「持續整理變動」交給 dot。官方將 dot 定位為能在對話之間持續工作的助理；本文選擇較容易驗收的晨間清單，先讓它整理證據與草稿，再由你決定下一步。"},
+    {"type": "list", "items": ["準備已開放 dots 的 ChatGPT Plus 帳號，使用者須年滿18歲；Plus 仍採逐步開放，訂閱本身不保證帳號立即看得到入口。", "可從電腦瀏覽器的 chatgpt.com/dots 開始。本文以這個入口說明，不需要設定本機電腦存取權或購買API額度。", "若要讀真實行事曆或郵件，須連接帳號實際支援的應用程式並檢查授權範圍。先確認公司是否允許使用，再決定要提供哪些資料。"]},
+    {
+      "type": "heading", "section": "cost", "text": "先確認訂閱與剩餘用量",
+      "updatedDate": "2026-12-07", "sourceIds": ["s-openai-plus", "s-openai-dots-guide", "s-openai-usage"]
+    },
+    {"type": "paragraph", "text": "費用查核：2026-12-07。官方 Plus 說明列為每月20美元，dot 包含在 Plus 內。本文沒有查核個別台灣帳號的結帳頁；實際幣別、稅費與收費以自己的訂閱畫面為準，不把媒體報導的台幣價格當成所有帳號的固定收費。"},
+    {"type": "paragraph", "text": "dot 的每日工作量有限額，官方未在入門頁保證固定任務數；額度用完後仍可對話，但可能無法啟動其他對話中的新任務。委派至 Work 或 Codex 的工作也會消耗相應用量。若帳號顯示新的共用用量頁，到 Settings → Usage 查看剩餘額度與重置時間；先縮小任務，無須為本例另外開通付費 API。"},
+    {
+      "type": "heading", "section": "steps", "text": "把一次整理，變成有邊界的持續追蹤",
+      "updatedDate": "2026-12-07", "sourceIds": ["s-openai-dots-guide", "s-openai-dots-rollout"]
+    },
+    {"type": "steps", "items": [
+      {"title": "完成入口設定", "text": "在電腦瀏覽器開啟 chatgpt.com/dots，依畫面完成設定。若個人Plus帳號尚無入口，先確認登入的帳號與工作區，不用反覆重建任務。"},
+      {"title": "先用小範圍資料校對", "text": "先貼兩筆虛構行程，要求它指出時間重疊及待確認欄位。確認格式有用後，再連接必要的行事曆或郵件；提供來源名稱、日期範圍與時區。"},
+      {"title": "說明哪些事能自行做", "text": "貼上下一節指令，先要求只做本次整理。將讀取、分類與草擬列為可執行事項；寄信、改行程或通知他人須另經你同意。"},
+      {"title": "驗收後才交付排程", "text": "逐項打開來源，比對時間、對象和待辦內容。確認後，再明確要求週一至週五台北08:00重複執行，並在Scheduled核對已保存的指令與時間。"},
+      {"title": "查看進度與停止不需要的工作", "text": "點選dot頭像進入Activity，檢查任務時間軸及是否等待授權或補充資料。要停掉某個排程，開啟該任務選擇Pause；也可到Scheduled管理。"}
+    ]},
+    {
+      "type": "diagram", "caption": "晨間追蹤流程：依箭頭由左至右／由上至下；來源是輸入，待決清單是輸出，對外行動由人確認。",
+      "nodes": [
+        {"title": "指定來源", "detail": "輸入允許讀取的行程與訊息範圍"},
+        {"title": "辨識變更", "detail": "比對時間、承諾與缺漏資訊"},
+        {"title": "產出清單", "detail": "列出證據連結及待決事項"},
+        {"title": "人工決策", "detail": "核對來源後才決定回覆或改期"}
+      ],
+      "updatedDate": "2026-12-07", "sourceIds": ["s-openai-dots-guide", "s-openai-dots-rollout"]
+    },
+    {
+      "type": "heading", "section": "example", "text": "可複製指令：今天哪些變動需要我處理？",
+      "updatedDate": "2026-12-07", "sourceIds": ["s-openai-dots-guide", "s-openai-dots-rollout"]
+    },
+    {"type": "paragraph", "text": "下面是本文設計的工作指令，並非實測結果。先填好方括號中的來源與範圍；若還沒連接應用程式，可改為貼上自行編寫的虛構資料，確認輸出形式。"},
+    {"type": "code", "label": "第一次先執行單次整理", "text": "請整理今天需要我處理的行程變更與待決事項。\n時區：Asia/Taipei。\n允許來源：[填入帳號與行事曆名稱、郵件範圍，或直接貼上測試資料]。\n\n本次只做一次，先不要建立排程。\n1. 查看今天的行程，以及最近24小時內與這些行程有關的訊息。\n2. 分成：時間衝突、對方等待我決定、已確認變更。每項附來源連結或我提供的資料編號。\n3. 沒有前一次狀態可比較時，標示「首次建立基準」，不要推測發生過變更。\n4. 日期、對象或承諾不明時，列為待確認，不自行補齊。\n5. 可以整理與草擬回覆；寄信、改行程、通知別人之前必須等我核准。\n6. 無法讀取某個來源，列出缺漏與原因，不把未讀到當成沒有事情。\n\n最後用五行以內說明：需要我決定什麼、依據在哪裡、建議下一步。"},
+    {"type": "code", "label": "驗收正確後，再要求保存排程", "text": "請將剛才確認的整理規則設為週一至週五08:00執行，時區Asia/Taipei。結果回報在這段對話。請告訴我已保存的排程時間、來源範圍及遇到來源失效時的處理方式，讓我核對。"},
+    {
+      "type": "table", "caption": "用虛構資料驗收：以下為本文設計的輸入與合理輸出示意，沒有宣稱dot已執行成功。",
+      "headers": ["測試輸入", "合理的輸出", "你要核對的重點"],
+      "rows": [
+        ["行程A：今天09:00–10:00；行程B：今天09:30–10:30；皆為台北時間。", "標示兩者09:30–10:00重疊，詢問哪一項可調整。", "先把今天換成實際練習日期；重疊區間須正確，不自行取消行程。"],
+        ["訊息C：『請明天回覆新版提案』，但沒有寄件日期。", "列為待確認，指出缺少訊息日期，暫不推算期限。", "未把『明天』擅自換成確定日期；保留資料編號C。"]
+      ]
+    },
+    {
+      "type": "heading", "section": ["outcome", "limits"], "text": "有摘要還不夠，還要能回到證據",
+      "updatedDate": "2026-12-07", "sourceIds": ["s-openai-dots-guide", "s-openai-usage"]
+    },
+    {"type": "paragraph", "text": "預期得到的是一份有依據的待決清單，而不是保證零遺漏的行程管理。第一次先確認它能讀到正確來源；之後抽查一筆有變動、一筆沒有變動的項目，檢查是否誤判。排程顯示完成，也應打開結果核對；若沒有來源證據，就先別依摘要更改安排。"},
+    {"type": "list", "items": ["連接應用程式後，dot可能主動處理其中資訊並形成記憶；斷開連線不等於已取得的資料全部刪除。先評估資料範圍，避免不必要的敏感內容。", "自訂指令有助於說清楚界線，但模型仍可能犯錯，且指令本身不會授予應用程式權限。讀不到資料時，檢查帳號、連線與待處理的授權要求。", "暫停dot不一定停止它另外建立的排程或Work/Codex任務。若要完全停止這個流程，應到Scheduled與相關任務分別確認。"]},
+    {"type": "callout", "title": "查核與版本說明", "text": "本篇整合兩則2026-12-03來源報導，於2026-12-07查閱官方文件後首次整理。操作流程與測試資料為原創教學設計，尚未用真實帳號完成整套測試；本文狀態為資料已查核／未實測。"}
+  ],
+  "sources": [
+    {"id": "s-ithome-180989", "title": "iThome：ChatGPT Dots在歐洲經濟區、英國等市場上線", "url": "https://www.ithome.com.tw/news/180989", "checked": "2026-12-07", "role": "original", "published": "2026-12-03"},
+    {"id": "s-abmedia-dots-plus", "title": "ABMedia：常駐代理 dots 開放 ChatGPT Plus，台灣月費690元", "url": "https://abmedia.io/chatgpt-dots-plus-rollout", "checked": "2026-12-07", "role": "original", "published": "2026-12-03"},
+    {"id": "s-openai-dots-rollout", "title": "OpenAI：讓更多人在ChatGPT中使用dot", "url": "https://openai.com/zh-Hant/index/bringing-dots-to-more-people-in-chatgpt/", "checked": "2026-12-07", "role": "official", "published": "2026-12-02"},
+    {"id": "s-openai-dots-guide", "title": "OpenAI Help：Getting started with your dot", "url": "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot", "checked": "2026-12-07", "role": "official"},
+    {"id": "s-openai-plus", "title": "OpenAI Help：What is ChatGPT Plus?", "url": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus", "checked": "2026-12-07", "role": "official"},
+    {"id": "s-openai-usage", "title": "OpenAI Help：Understanding ChatGPT and Codex usage limits", "url": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits", "checked": "2026-12-07", "role": "official"}
+  ],
+  "revisions": [{"version": 1, "type": "created", "date": "2026-12-07", "summary": "整合12月3日兩篇Dots開放報導，建立晨間行程與待決事項指南，補入官方費用、排程控制及可核對的原創案例。", "sourceIds": ["s-ithome-180989", "s-abmedia-dots-plus", "s-openai-dots-rollout", "s-openai-dots-guide", "s-openai-plus", "s-openai-usage"]}]
+}

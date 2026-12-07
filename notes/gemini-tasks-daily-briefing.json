@@ -1,0 +1,303 @@
+{
+  "id": "gemini-tasks-daily-briefing",
+  "topicKey": "gemini-tasks-daily-briefing",
+  "aliases": [
+    "Gemini Tasks",
+    "Gemini 任務排程",
+    "Gemini 每日摘要",
+    "Gemini Spark"
+  ],
+  "title": "用 Gemini Tasks 建立每日資料摘要：先試跑，再排程",
+  "summary": "把每天固定要看的公開網站交給 Gemini Tasks，整理成附來源的短摘要。這篇帶你設定一個免費額度內的每日任務，先核對一次結果，再讓它在選定時段執行；同時說清楚指定時間、用量與人工確認的限制。",
+  "category": "AI 自動化與 Agent",
+  "platforms": [
+    "Gemini"
+  ],
+  "cost": "免費額度",
+  "difficulty": "入門",
+  "date": "2026-12-07",
+  "originalDate": "2026-12-03",
+  "updatedDate": "2026-12-07",
+  "costChecked": "2026-12-07",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "任務排程",
+    "每日摘要",
+    "公開資料",
+    "來源查核"
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-07",
+    "score": 91,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "以每日公開資訊摘要為單一用途，提供可貼上的來源清單、輸出欄位及人工核對方法。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "已讀12月3日原文，並以Google任務、排程及用量說明核對入口、年齡、帳戶與方案差異；未採用搜尋快照的過時地區限制。"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "從任務入口、單次試跑到建立及檢視排程均有具體動作；提供失敗處理，尚未登入帳號實測。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "明列免費每項任務每日一次的大致時段、10個啟用排程與Pro/Ultra條件；不宣稱免費不限量或保證準點。"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "四節點圖清楚區分輸入、擷取、輸出與人工核對，三欄表對照免費和付費排程；渲染驗收另記。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "由適用情境、成本到操作與範例循序閱讀，避免模型術語，將無資料及無法讀取兩種結果分開。"
+      }
+    }
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "先選一件每天都要查的小事",
+      "updatedDate": "2026-12-07",
+      "sourceIds": [
+        "src-ithome-180982",
+        "src-google-gemini-tasks-17094507"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "適合的起點是「每天整理我指定的官方更新」，例如工具改版或活動公告。先挑兩三個有原文發布日期的官方更新列表或文章；列表須逐篇開啟，不能把網頁更新時間當成文章發布日。本文以公開資料為例，不需要連接私人郵件或雲端檔案。"
+    },
+    {
+      "type": "paragraph",
+      "text": "使用前，需年滿 18 歲、以個人 Google 帳戶登入 Gemini，並開啟「記錄」設定。任務支援 Gemini 網頁、行動應用程式與 Mac 應用程式；目前不支援公司或學校帳戶，部分地區也未開放。本文使用「任務」模式中的排程，一般對話的「排定動作」是另一項功能，方案條件不可混用。請先確認自己的畫面出現「任務」入口。"
+    },
+    {
+      "type": "callout",
+      "title": "本篇的資料日期",
+      "text": "選題原文發布於 2026-12-03；本文依 2026-12-07 讀到的官方說明撰寫。以下是資料查核後的操作指南，尚未用實際帳號執行。"
+    },
+    {
+      "type": "heading",
+      "section": "cost",
+      "text": "免費可以每天跑，指定時刻另有門檻",
+      "updatedDate": "2026-12-07",
+      "sourceIds": [
+        "src-google-gemini-schedules-17094710",
+        "src-google-gemini-limits-16275805"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "費用與限制查核：2026-12-07。這個例子使用免訂閱的任務排程額度，不需要 API 或額外付費服務。免費排程只能選大致時段，不能把「每天晚上」理解成保證在 21:00 執行。"
+    },
+    {
+      "type": "table",
+      "caption": "任務排程方案比較（2026-12-07 查核）",
+      "headers": [
+        "項目",
+        "未訂閱／Google AI Plus",
+        "Google AI Pro／Ultra"
+      ],
+      "rows": [
+        [
+          "時間安排",
+          "每項任務每天最多一次；選深夜至清晨、白天或晚上",
+          "可指定時間，並支援每小時、每日等頻率"
+        ],
+        [
+          "啟用排程上限",
+          "10 個",
+          "50 個"
+        ],
+        [
+          "依事件觸發",
+          "這個方案比較中的基本排程為每日時段",
+          "另支援 Gmail 條件與主題監控"
+        ]
+      ],
+      "updatedDate": "2026-12-07",
+      "sourceIds": [
+        "src-google-gemini-schedules-17094710"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Google AI Plus 本身是付費方案，但排程時間彈性仍與免費基本額度同組；不應只為了指定時刻而誤選 Plus。各方案仍受 Gemini 運算用量限制，不能把排程數量當成每天保證完成的次數。本文採免費路徑，沒有要求訂閱或提供未查核的促銷價格。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "先看一份結果，再讓它每天執行",
+      "updatedDate": "2026-12-07",
+      "sourceIds": [
+        "src-google-gemini-tasks-17094507",
+        "src-google-gemini-schedules-17094710"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "準備來源與驗收欄位",
+          "text": "挑兩三個公開可讀、有發布日期的官方更新列表或文章，記下完整網址。先決定只收哪些資訊，例如功能變更、適用對象、費用與限制；輸出最多三項，並保留來源及原文日期。"
+        },
+        {
+          "title": "在「任務」中先執行一次",
+          "text": "在電腦前往 gemini.google.com，以個人帳戶登入，點文字框下方的「任務」。貼上下一節的試跑 Prompt，把方括號換成你選的網站；送出後查看進度，遇到需要補充資訊時再回答。"
+        },
+        {
+          "title": "打開引用，核對關鍵主張",
+          "text": "查看摘要是否真的來自指定頁面，日期是否符合範圍，免費與付費是否混淆。至少開啟每一項引用確認一次；若來源打不開，請它標為無法讀取，不能靠標題補出內容。"
+        },
+        {
+          "title": "把確認過的指令設為排程",
+          "text": "在同一任務對話請它每天晚上依照已確認規則執行，並明寫 Asia/Taipei。免費帳戶使用介面提供的晚上時段；建立後到側欄「已排定」查看，核對指令、啟用狀態與時間設定。"
+        },
+        {
+          "title": "保留調整與暫停的方法",
+          "text": "需要手動檢查時，可在「已排定」的排程選單使用「立即執行」。結果不符合需求，回原任務對話修訂指令；暫時不需要時，開排程詳情，在「更多」選擇「暫停」。"
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "caption": "自製流程圖：公開資料進來，核對過的摘要才拿來使用",
+      "nodes": [
+        {
+          "title": "指定輸入",
+          "detail": "公開網址、日期範圍"
+        },
+        {
+          "title": "Gemini 任務",
+          "detail": "讀取頁面、摘出變更"
+        },
+        {
+          "title": "摘要輸出",
+          "detail": "重點、日期、來源"
+        },
+        {
+          "title": "人工核對",
+          "detail": "回原文確認後採用"
+        }
+      ],
+      "updatedDate": "2026-12-07",
+      "sourceIds": [
+        "src-google-gemini-tasks-17094507",
+        "src-google-gemini-schedules-17094710"
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "example",
+        "outcome"
+      ],
+      "text": "可直接改用的「官方更新摘要」指令",
+      "updatedDate": "2026-12-07",
+      "sourceIds": [
+        "src-google-gemini-tasks-17094507",
+        "src-google-gemini-schedules-17094710"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "以下 Prompt 是本篇自製的工作範例。請先換成你有興趣的公開來源；它描述你希望得到的結果，不代表 Gemini 一定會完整遵守，仍要檢查實際輸出。"
+    },
+    {
+      "type": "code",
+      "label": "第一次試跑：先不要建立排程",
+      "text": "請只執行這一次，先不要建立排程。\n\n用途：整理我今天需要了解的工具更新，使用繁體中文。\n時區：Asia/Taipei。\n來源：\n1. [貼上第一個官方公開頁面網址]\n2. [貼上第二個官方公開頁面網址]\n\n範圍：只收原文明確發布於前一個台北日曆日的內容。\n只保留會改變實際用法、費用或使用限制的更新，最多三項。\n每項列出：變更重點、誰適用、我可以採取的一個動作、原文日期、完整來源網址。\n請區分官方已明確說明的內容與仍待確認的事項。\n若日期缺失或頁面無法讀取，列出原因並略過，不用舊資料補數。\n若沒有符合內容，請寫「指定日期沒有符合更新」。\n只回報整理結果；不寄送訊息、不更動帳號設定，也不購買服務。"
+    },
+    {
+      "type": "code",
+      "label": "核對合格後，再設定每日執行",
+      "text": "請依照剛才確認過的來源、篩選規則及輸出格式建立每日任務。\n使用 Asia/Taipei，在每天「晚上」時段執行一次。\n每次只整理前一個台北日曆日的文章。\n請回報實際儲存的時間設定；若我的方案不支援，先說明限制，不要改成其他頻率。"
+    },
+    {
+      "type": "paragraph",
+      "text": "預期成果是一份可以逐條回查的短清單，而非只有看似完整的新聞摘要。驗收時分清兩種情況：「沒有符合更新」表示已讀來源但沒有合格內容；「來源無法讀取」表示這次查詢未完成，不能算作沒有更新。"
+    },
+    {
+      "type": "list",
+      "items": [
+        "每項都能指出原文的具體段落，且來源日期符合你指定的台北日期。",
+        "費用、開放對象和限制有明確根據；尚未確認的事項不被寫成肯定句。",
+        "排程已出現在「已排定」且狀態正確，不能只以對話中的口頭回覆判斷建立成功。"
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "limits",
+      "text": "沒有收到結果時，先查這些地方",
+      "updatedDate": "2026-12-07",
+      "sourceIds": [
+        "src-google-gemini-schedules-17094710",
+        "src-google-gemini-tasks-17094507",
+        "src-google-gemini-limits-16275805"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        "排程不是即時警報。流量、運算用量耗盡或同時執行工作過多，都可能使任務延遲或未執行；不適合搶票或其他必須準點完成的事。",
+        "以時間為準的排程會沿用建立時所在地的時區；旅行後不會自動跟著改。請核對建立時區，需要改動時在原任務中明確提出。",
+        "需要登入或人工接手的步驟可能讓任務停下。本例只選公開網頁；若日後加入郵件或 Drive，先確認授權與資料範圍，再修改任務。",
+        "若要停用，優先使用暫停以保留設定。刪除整個任務對話串會連帶刪除其中的排程，動作前先確認自己需要保留什麼。"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-ithome-180982",
+      "title": "iThome｜Gemini Tasks 擴大免費開放",
+      "url": "https://www.ithome.com.tw/news/180982",
+      "checked": "2026-12-07",
+      "role": "original",
+      "published": "2026-12-03"
+    },
+    {
+      "id": "src-google-gemini-tasks-17094507",
+      "title": "Google｜管理 Gemini 任務和工作流程",
+      "url": "https://support.google.com/gemini/answer/17094507?hl=zh-Hant",
+      "checked": "2026-12-07",
+      "role": "official"
+    },
+    {
+      "id": "src-google-gemini-schedules-17094710",
+      "title": "Google｜建立及管理任務排程",
+      "url": "https://support.google.com/gemini/answer/17094710?hl=zh-hant",
+      "checked": "2026-12-07",
+      "role": "official"
+    },
+    {
+      "id": "src-google-gemini-limits-16275805",
+      "title": "Google｜Gemini 用量限制與方案",
+      "url": "https://support.google.com/gemini/answer/16275805?hl=zh-Hant",
+      "checked": "2026-12-07",
+      "role": "official"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-07",
+      "summary": "首次整理每日公開資料摘要的試跑、排程與驗收方法，釐清免費時段、方案差異、時區及排程失敗原因。",
+      "sourceIds": [
+        "src-ithome-180982",
+        "src-google-gemini-tasks-17094507",
+        "src-google-gemini-schedules-17094710",
+        "src-google-gemini-limits-16275805"
+      ]
+    }
+  ]
+}
+

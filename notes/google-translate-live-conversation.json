@@ -1,0 +1,292 @@
+{
+  "id": "google-translate-live-conversation",
+  "title": "用 Google 翻譯即時對話：在旅途中聽懂回覆，核對時間與地點",
+  "summary": "在飯店櫃檯或旅遊服務中心，用 Google 翻譯的「即時翻譯」把雙方語音轉成可閱讀、可播放的譯文。這篇教你選對模式、完成一段雙語對話，再把時間、樓層等關鍵資訊問清楚；不需要寫程式。",
+  "category": "AI 生活與學習",
+  "platforms": [
+    "Google Translate",
+    "Gemini"
+  ],
+  "cost": "免費",
+  "difficulty": "入門",
+  "date": "2026-12-07",
+  "originalDate": "2026-12-03",
+  "updatedDate": "2026-12-07",
+  "costChecked": "2026-12-07",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "即時翻譯",
+    "旅遊溝通",
+    "雙語對話",
+    "Gemini 4 Live Translate"
+  ],
+  "topicKey": "google-translate-live-conversation",
+  "aliases": [
+    "Google 翻譯即時對話",
+    "Live translate",
+    "Gemini 4 Live Translate 旅遊應用"
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-07",
+    "score": 90,
+    "criteria": {
+      "practical": {
+        "score": 23,
+        "reason": "以飯店早餐詢問為具體任務，讓讀者能核對開始時間、結束時間及地點，而非只介紹語音模型。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "已讀原始報導、Google 最新模型公告、Android/iOS 官方操作說明及商店頁，分清手機翻譯、Meet 與 API。"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "包含安裝與麥克風準備、模式選擇、面對面操作、暫停與結束，並提供自製雙語練習素材；未實際測試帳號與裝置。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "Google 官方商店頁及公告支持免費手機應用範圍，另說明連線費用、無已公布每日分鐘額度及其他產品方案差異。"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "自製三欄模式選擇表以場景、模式、輸出一致比較，標籤短且不使用虛構數據；仍需發布流程檢查實際渲染。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "五個主題章節由用途、準備、操作、練習到排錯，短段落搭配具體例子，避免重複摘要和模型效能宣傳。"
+      }
+    }
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "outcome"
+      ],
+      "text": "先決定這段對話要確認什麼",
+      "updatedDate": "2026-12-07",
+      "sourceIds": [
+        "ithome-180994",
+        "google-gemini-live-20261202",
+        "google-translate-help-android",
+        "google-translate-help-ios"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "適合從問早餐時間、詢問行李寄放位置這類短對話開始。預期得到的是雙方看得懂的文字與語音，並由對方確認你的理解；不是自動完成訂房或替你判定服務條款。"
+    },
+    {
+      "type": "paragraph",
+      "text": "2026/12/03 的原始報導介紹 Gemini 4 Live 與 Live Translate。Google 12/02 公告表示，Live Translate 新模型正逐步導入全球 Android 與 iOS 的 Google 翻譯。本篇聚焦手機 App 的實際用法，功能是否已出現在你的裝置，仍要以更新後的畫面確認。"
+    },
+    {
+      "type": "table",
+      "caption": "依溝通方式選模式：輸入都是現場語音，差別在你怎麼接收譯文",
+      "headers": [
+        "你的場景",
+        "選擇模式",
+        "怎麼接收結果"
+      ],
+      "rows": [
+        [
+          "你和對方輪流問答",
+          "對話",
+          "由手機喇叭或耳機播放；可開面對面分割畫面"
+        ],
+        [
+          "主要聽導覽或說明",
+          "聽取中／Listening",
+          "先接好耳機，再聽翻譯"
+        ],
+        [
+          "現場不方便播出聲音",
+          "僅限文字",
+          "閱讀譯文，不播放翻譯音訊"
+        ]
+      ],
+      "updatedDate": "2026-12-07",
+      "sourceIds": [
+        "google-translate-help-android",
+        "google-translate-help-ios"
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "requirements",
+        "cost"
+      ],
+      "text": "出發前，準備好手機與連線",
+      "updatedDate": "2026-12-07",
+      "sourceIds": [
+        "google-gemini-live-20261202",
+        "google-translate-help-android",
+        "google-translate-help-ios",
+        "google-translate-appstore",
+        "google-translate-play"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        "安裝 Google LLC 發行的 Google 翻譯並更新到最新版。台灣 App Store 目前列出的相容條件為 iOS 18／iPadOS 18 以上；Android 以商店顯示的裝置相容性為準。",
+        "語音翻譯需要麥克風權限。先準備可用網路；要私下聆聽時再連接耳機，面對面對話可以直接使用手機。",
+        "官方支援語言包含中文（繁體）、英文及日文。先在 App 裡選好你的語言和對方語言，不要把介面語言當成翻譯方向。"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "費用查核：2026/12/07。Google 翻譯手機 App 免費；台灣 App Store 明列「免費」，Google Play 提供安裝，官方把手機即時翻譯列為向一般使用者推出的功能。本教學使用手機 App，可能另有行動數據或漫遊費。官方操作頁未公布每日翻譯分鐘額度，因此不把免費解讀成無限量或保證長時間不中斷。"
+    },
+    {
+      "type": "callout",
+      "title": "看清楚使用入口",
+      "text": "Google Meet 的語音翻譯有指定訂閱資格，開發者的 Gemini Live API 也屬另一種服務。本篇費用與步驟只適用於 Google 翻譯手機 App；不必為這個練習啟用 API 計費。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "完成第一次面對面對話",
+      "updatedDate": "2026-12-07",
+      "sourceIds": [
+        "google-translate-help-android",
+        "google-translate-help-ios",
+        "google-translate-appstore",
+        "google-translate-play"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "先說明你要使用翻譯",
+          "text": "讓對方知道手機會收取雙方語音。將手機放在雙方看得到、麥克風不被遮住的位置，先從不含個人資料的短句開始。"
+        },
+        {
+          "title": "開啟即時翻譯",
+          "text": "在 Google 翻譯底部點「即時翻譯」，選「對話」，再選中文（繁體）與對方的語言。若系統詢問麥克風權限，依畫面授權。"
+        },
+        {
+          "title": "讓雙方都能讀到結果",
+          "text": "需要時點「面對面」，讓分割畫面各自顯示語音文字與翻譯。請一次只講一件事，雙方輪流說，等這句處理完再接下一句。"
+        },
+        {
+          "title": "停下來確認關鍵資訊",
+          "text": "點「說話」圖示可暫停或繼續；點譯文可重播。遇到時間、金額、樓層或地址，請對方在畫面上確認，或把數字另行寫出來。"
+        },
+        {
+          "title": "完成後結束收音",
+          "text": "對話結束後退出面對面畫面，並點頂端「返回」結束即時翻譯。不要只把手機收起，就以為翻譯已停止。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "example",
+      "text": "練習：把飯店早餐資訊確認完整",
+      "updatedDate": "2026-12-07",
+      "sourceIds": [
+        "google-translate-help-android",
+        "google-translate-help-ios"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "以下是自製練習情境，並非實測紀錄。請同伴扮演櫃檯人員，在「中文（繁體）↔ 英文」對話中輪流說出例句。你不必要求譯文逐字相同，而是檢查時間範圍與地點是否完整。"
+    },
+    {
+      "type": "code",
+      "label": "自製練習台詞與核對重點",
+      "text": "旅客：請問早餐幾點開始、幾點結束？在哪一層樓？\n櫃檯：Breakfast is served from 7 to 10 a.m. on the second floor.\n\n應保留的資訊：上午 7 點開始、上午 10 點結束、二樓。\n旅客追問：所以是上午 7 點到 10 點，在二樓，對嗎？"
+    },
+    {
+      "type": "paragraph",
+      "text": "先看螢幕是否完整顯示三項資訊，再用自己的話重述一次請對方確認。若只出現「十點」卻漏掉開始時間，就拆成兩個問題重問；如果「second floor」的理解有疑問，請對方直接指向樓層標示。這比只確認聲音有播出，更能檢查這段對話是否完成。"
+    },
+    {
+      "type": "heading",
+      "section": "limits",
+      "text": "聽不懂或功能沒出現時，怎麼處理",
+      "updatedDate": "2026-12-07",
+      "sourceIds": [
+        "google-gemini-live-20261202",
+        "google-translate-help-android",
+        "google-translate-help-ios"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        "沒有即時翻譯入口：先更新 App 並重新開啟。新版模型採逐步推出，看到公告不等於你的裝置已取得更新；出發前先確認實際入口。",
+        "聆聽選項呈灰色：先確認耳機已連上。iOS 官方說明對無耳機的聆聽方式有不同描述，本篇不保證各版本行為一致；面對面溝通可先選「對話」或「僅限文字」。",
+        "譯文漏字或意思不清：一次只讓一個人說話，將長句拆短，再請對方核對文字。人名、地址、數字和否定句尤其需要確認。",
+        "離線不能直接照搬：官方 Android 文件把離線即時翻譯限定於指定 Pixel 型號與語言組合。一般文字離線套件不代表本篇的繁中雙語即時對話可離線；請先安排連線及文字備案。",
+        "避免在練習中說出護照號碼、付款資料或其他不必要個資。需要正式承諾或複雜條件時，請對方提供可核對的書面資訊。"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ithome-180994",
+      "title": "iThome｜Gemini 4 Live 與即時翻譯報導",
+      "url": "https://www.ithome.com.tw/news/180994",
+      "checked": "2026-12-07",
+      "role": "original",
+      "published": "2026-12-03"
+    },
+    {
+      "id": "google-gemini-live-20261202",
+      "title": "Google｜Gemini 4 Live 與 Live Translate 公告",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "checked": "2026-12-07",
+      "role": "official",
+      "published": "2026-12-02"
+    },
+    {
+      "id": "google-translate-help-android",
+      "title": "Google｜Android 即時翻譯操作與離線限制",
+      "url": "https://support.google.com/translate/answer/6142474?co=GENIE.Platform%3DAndroid&hl=en",
+      "checked": "2026-12-07",
+      "role": "official"
+    },
+    {
+      "id": "google-translate-help-ios",
+      "title": "Google｜iPhone／iPad 即時翻譯操作",
+      "url": "https://support.google.com/translate/answer/6142474?co=GENIE.Platform%3DiOS&hl=en",
+      "checked": "2026-12-07",
+      "role": "official"
+    },
+    {
+      "id": "google-translate-appstore",
+      "title": "Google 翻譯｜台灣 App Store 費用與相容性",
+      "url": "https://apps.apple.com/tw/app/google-translate/id414706506",
+      "checked": "2026-12-07",
+      "role": "official"
+    },
+    {
+      "id": "google-translate-play",
+      "title": "Google 翻譯｜Google Play 與權限說明",
+      "url": "https://play.google.com/store/apps/details?hl=en_GB&id=com.google.android.apps.translate",
+      "checked": "2026-12-07",
+      "role": "official"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-07",
+      "summary": "由即時語音模型報導整理手機旅遊對話指南，補入模式選擇、飯店練習、費用及裝置限制。",
+      "sourceIds": [
+        "ithome-180994",
+        "google-gemini-live-20261202",
+        "google-translate-help-android",
+        "google-translate-help-ios",
+        "google-translate-appstore",
+        "google-translate-play"
+      ]
+    }
+  ]
+}
