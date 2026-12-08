@@ -1,0 +1,328 @@
+{
+  "id": "google-slides-full-deck-editing",
+  "topicKey": "google-slides-full-deck-editing",
+  "aliases": [
+    "Gemini整份簡報修改",
+    "Google Slides全簡報提示詞",
+    "Full-deck editing"
+  ],
+  "title": "用 Gemini 更新整份 Google Slides：先改資料，再統一版面",
+  "summary": "每週都要改同一份簡報時，可以讓 Gemini 依指定文件更新多頁內容，再統一標題與版面。這篇用五頁虛構週報示範兩輪指令、來源核對與復原方法；先確認帳號有功能入口，並留意目前電腦版、英文操作的限制。",
+  "category": "AI 簡報與設計",
+  "platforms": [
+    "Gemini",
+    "Google Slides"
+  ],
+  "cost": "付費",
+  "difficulty": "入門",
+  "date": "2026-12-08",
+  "originalDate": "2026-12-06",
+  "updatedDate": "2026-12-08",
+  "costChecked": "2026-12-08",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "簡報更新",
+    "Google Drive",
+    "來源核對",
+    "版面一致",
+    "週報"
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-08",
+    "score": 90,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "聚焦每週重複修改的簡報，將資料更新與全篇版面統一拆成兩輪，提供可直接練習的五頁週報。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "已讀原文、Google功能說明、方案表、12月公告與官方價格；保留電腦英文限制，不採20頁保證、講稿零風險或十分鐘完成宣稱。"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "交代編輯權、來源文件、Ask Gemini入口與具體Prompt，從製作副本到核對Sources與復原都有操作；尚未在實際帳號測試。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "核實Business Standard美元常態價、一年承諾、未稅及14天方案試用；不套用晚於查核日的促銷，也不保證每個試用帳號有全篇編輯。"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "以四階段流程對應輸入、兩輪修改與人工驗收；三欄表逐頁呈現原值、來源新值與驗收要求，尚待成品渲染。"
+      },
+      "readability": {
+        "score": 8,
+        "reason": "以用途與資格、費用、操作、練習、驗收五段推進，英文Prompt附繁中說明；沒有把新建簡報與更新現有簡報混成一套步驟。"
+      }
+    }
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "先確認你要更新的是一份可編輯的簡報",
+      "updatedDate": "2026-12-08",
+      "sourceIds": [
+        "s-aipost-slides-20261206",
+        "s-google-slides-edit",
+        "s-google-gemini-plans"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "適合的情境是：已有一份每週沿用的工作簡報，這週只想更新進度、日期，再讓各頁標題與文字量一致。官方已支援以一段指令修改指定幾頁或整份簡報；本文集中在更新既有檔案，不要求先生成一整套新簡報。"
+    },
+    {
+      "type": "list",
+      "items": [
+        "準備可編輯的Google Slides、可讀取的Drive參考文件，以及電腦瀏覽器。首次練習請製作副本，使用後文「練習」一節的虛構資料。",
+        "目前官方將此功能列為電腦版、英文限定，因此以下提供英文指令與英文練習資料。不能據此保證繁中簡報、手機或每種介面語言都有相同結果。",
+        "官方方案表列出Business Standard／Plus、Enterprise Standard／Plus及個人Google AI Pro／Ultra；使用者須年滿18歲。組織帳號也需符合管理員設定，先確認右上角可開啟Ask Gemini。"
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "cost",
+      "text": "先用現有方案確認入口，再決定是否試用",
+      "updatedDate": "2026-12-08",
+      "sourceIds": [
+        "s-google-gemini-plans",
+        "s-google-workspace-pricing",
+        "s-google-slides-edit"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "費用查核：2026-12-08。本文以已有Google Workspace Business Standard的工作帳號為例；官方美元價格頁列常態每位使用者每月14美元，採一年承諾、按月付款，未含稅。這是Workspace方案費，並非每修改一份簡報收14美元；地區與結帳方式可能不同，台灣實際金額以帳號結帳頁為準。"
+    },
+    {
+      "type": "paragraph",
+      "text": "官方方案頁標示14天試用，但試用資格與功能開放仍須看帳號；本文分類保留「付費」，不把所有免費帳號視為可用。頁面同時出現晚於查核日的促銷期間，這裡不採用其折扣價。已核實的官方文件沒有給出可套用所有帳號的「整份編輯」固定次數，因此依畫面額度與錯誤訊息處理，不拿生成簡報、圖片或其他功能的額度代替。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "分兩輪修改，讓資料與版面都能驗收",
+      "updatedDate": "2026-12-08",
+      "sourceIds": [
+        "s-google-slides-edit",
+        "s-google-workspace-drops"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "建立練習副本與資料文件",
+          "text": "先複製要修改的Slides。在Drive建立一份名為Cedar weekly facts的Google文件，貼入下一節虛構資料；確認你能開啟該文件，也能編輯簡報。正式使用時只放本次簡報需要且可分享的資訊。"
+        },
+        {
+          "title": "開啟Gemini並指定來源",
+          "text": "在Slides右上角開啟Ask Gemini。於側欄底部選Add sources → Add from Drive，選取Cedar weekly facts後按Add；也可用@搜尋並選取文件。檔名相似時先打開確認。"
+        },
+        {
+          "title": "第一輪只更新內容",
+          "text": "貼上第一段英文指令，範圍限定第2、3頁。送出後開啟Sources核對實際引用文件，再檢查30/50與日期是否放到正確頁面；數字不符就先復原或修正，不繼續美化錯誤內容。"
+        },
+        {
+          "title": "第二輪統一全篇樣式",
+          "text": "資料確認後才貼上第二段指令，要求統一五頁的標題與條列形式。將頁數、已核對數字和圖片列為保留項目；指令是要求，仍要逐頁確認模型是否遵守。"
+        },
+        {
+          "title": "逐頁核對並保留可回復版本",
+          "text": "查看變更摘要，依下一節表格檢查內容及版面。官方說明編輯後仍為可直接修改的投影片，支援復原及版本紀錄；發現誤刪或版面破壞時先Undo，必要時透過版本紀錄回復，再縮小修改範圍。"
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "caption": "週報修改流程：由左至右（窄螢幕由上至下）；輸入是原簡報與本週文件，最後輸出為人工核對過的可編輯簡報。",
+      "nodes": [
+        {
+          "title": "準備輸入",
+          "detail": "五頁副本＋一份本週事實文件"
+        },
+        {
+          "title": "核對新資料",
+          "detail": "只改第2、3頁，確認數字與日期"
+        },
+        {
+          "title": "統一版面",
+          "detail": "全篇樣式一致，保留已核對資訊"
+        },
+        {
+          "title": "逐頁驗收",
+          "detail": "查來源、溢位與誤刪；必要時復原"
+        }
+      ],
+      "updatedDate": "2026-12-08",
+      "sourceIds": [
+        "s-google-slides-edit",
+        "s-google-workspace-drops"
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "example",
+      "text": "練習：把五頁週報換成本週資料",
+      "updatedDate": "2026-12-08",
+      "sourceIds": [
+        "s-google-slides-edit",
+        "s-google-workspace-drops"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "這是本文設計的虛構案例，沒有宣稱已在Gemini執行。先手動建立五張簡單英文投影片，依序為Project Cedar、Progress、Next review、Risks、Decision needed。第2頁寫Completed: 28 of 50 items，第3頁寫Next review: December 10, 2026；第4頁寫Risk: Delivery date for the sample material is not confirmed；第5頁寫Choose between an online review and an in-person review. No decision has been made yet."
+    },
+    {
+      "type": "code",
+      "label": "貼入Drive文件Cedar weekly facts的練習資料",
+      "text": "Project Cedar — weekly facts\nStatus date: December 8, 2026\nCompleted: 30 of 50 items\nNext review: December 11, 2026\nRisk: Delivery date for the sample material is not confirmed.\nDecision needed: Choose between an online review and an in-person review.\nNo decision has been made yet."
+    },
+    {
+      "type": "paragraph",
+      "text": "第一輪只把進度與日期換新。下列指令中的文件名稱必須與實際加入的來源相符；按@選檔或Add sources完成附件，不是只在指令中打上檔名就算連接成功。"
+    },
+    {
+      "type": "code",
+      "label": "第一輪Prompt：指定頁面與可變動欄位",
+      "text": "Use only the attached Cedar weekly facts document as the source for this update.\nUpdate slide 2 with the completed-item count and slide 3 with the next-review date.\nKeep the presentation at 5 slides. Preserve all other slides and their content.\nDo not invent missing facts or mark any pending decision as approved.\nAfter editing, summarize what you changed and identify the source document used."
+    },
+    {
+      "type": "paragraph",
+      "text": "先確認第2頁成為30/50、第3頁日期為December 11, 2026，其他頁未被改寫，再處理樣式。下面的字級與條列上限是這個練習的設計要求，並非Google保證每個模板都適用的固定規格。"
+    },
+    {
+      "type": "code",
+      "label": "第二輪Prompt：全篇一致，不重新推算資料",
+      "text": "Apply consistent formatting across all 5 slides.\nUse 28-point slide titles and a dark navy title color.\nKeep body content concise with at most 3 bullets per slide.\nPreserve every verified number, date, source reference, image, and pending-decision status.\nDo not add or remove slides. Do not change chart data.\nIf a layout cannot fit the content without losing information, keep the information and flag the slide for manual review."
+    },
+    {
+      "type": "table",
+      "caption": "逐頁驗收表：數值來自上方虛構練習資料，用於檢查結果，並非模型實測輸出。",
+      "headers": [
+        "檢查位置",
+        "練習中的正確狀態",
+        "常見錯誤如何處理"
+      ],
+      "rows": [
+        [
+          "第2頁進度",
+          "由28/50更新為30/50，單位仍為items。",
+          "若分母、完成率或單位被自行改寫，回來源重查，不接受看似合理的推算。"
+        ],
+        [
+          "第3頁日期",
+          "由December 10更新為December 11, 2026。",
+          "若仍是舊日期，確認Gemini引用的是正確版本文件，再僅重改此頁。"
+        ],
+        [
+          "第5頁待決事項",
+          "仍維持尚未決定的狀態。",
+          "不能把版面上的精簡文字誤寫成已核准；回復待決語意。"
+        ],
+        [
+          "全篇版面",
+          "仍為五頁，標題樣式一致、文字未被裁切。",
+          "檢查圖表標籤、文字框與圖片比例；必要時逐頁手動調整。"
+        ]
+      ],
+      "updatedDate": "2026-12-08",
+      "sourceIds": [
+        "s-google-slides-edit",
+        "s-google-workspace-drops"
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "outcome",
+        "limits"
+      ],
+      "text": "交付前，確認這份簡報真的可以接手修改",
+      "updatedDate": "2026-12-08",
+      "sourceIds": [
+        "s-google-slides-edit",
+        "s-google-workspace-drops",
+        "s-aipost-slides-20261206"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期成果是一份保留可編輯元件、已換成本週資料且樣式一致的簡報。請把「可以逐項核對」當成完成標準：來源文件正確、數字與日期一致、待決事項沒有變成已決事項，再以簡報模式快速查看每一頁。"
+    },
+    {
+      "type": "list",
+      "items": [
+        "沒有Ask Gemini或全篇修改能力：先核對帳號、方案與組織設定，不要把反覆改寫Prompt當成能開通功能的方法。",
+        "來源完整不等於輸出一定正確。尤其表格、既有圖表和圖片中的文字，仍須對照原始資料；本例不要求AI重畫數據圖。",
+        "參考文件能讀取，不代表其中所有內容都適合分享給簡報收件者。正式分享前，逐頁檢查內文與講者備忘稿，移除不該公開的資料。",
+        "本文未驗證直接上傳本機文件、全篇自動補齊講者稿或繁中批次在地化的效果，因此不把這些列為已保證可重現的步驟。"
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "查核範圍與來源差異",
+      "text": "本篇由12月6日原文的整份簡報修改用途延伸，功能、操作、費用與限制於2026-12-08以官方文件核對。原文提到的固定頁數與節省時間未採作效果保證；本文是原創練習設計，資料已查核／未實測。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s-aipost-slides-20261206",
+      "title": "AI郵報：Google Slides全簡報單一提示詞改版教學",
+      "url": "https://www.aiposthub.com/google-slides-gemini-full-deck-prompt-editing-guide-20261206/",
+      "checked": "2026-12-08",
+      "role": "original"
+    },
+    {
+      "id": "s-google-slides-edit",
+      "title": "Google：Generate and edit slides with Gemini in Google Slides",
+      "url": "https://support.google.com/docs/answer/16961475",
+      "checked": "2026-12-08",
+      "role": "official"
+    },
+    {
+      "id": "s-google-gemini-plans",
+      "title": "Google：Gemini features and plans",
+      "url": "https://support.google.com/docs/answer/13952129",
+      "checked": "2026-12-08",
+      "role": "official"
+    },
+    {
+      "id": "s-google-workspace-pricing",
+      "title": "Google Workspace：方案與美元價格",
+      "url": "https://workspace.google.com/pricing.html",
+      "checked": "2026-12-08",
+      "role": "official"
+    },
+    {
+      "id": "s-google-workspace-drops",
+      "title": "Google Workspace：December Workspace Drops（整份簡報編輯）",
+      "url": "https://workspace.google.com/blog/product-announcements/december-workspace-drops-ai-inbox-in-gmail-longer-sharper-videos-in-vids-one-prompt-deck-editing-in-slides-and-more",
+      "checked": "2026-12-08",
+      "role": "official",
+      "published": "2026-12-02"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-08",
+      "summary": "建立現有簡報的兩輪更新流程，補入英文與方案前提、官方費用、五頁原創案例、來源核對與復原方法，收斂未核實的效果宣稱。",
+      "sourceIds": [
+        "s-aipost-slides-20261206",
+        "s-google-slides-edit",
+        "s-google-gemini-plans",
+        "s-google-workspace-pricing",
+        "s-google-workspace-drops"
+      ]
+    }
+  ]
+}
