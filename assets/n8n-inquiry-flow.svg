@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1030" viewBox="0 0 720 1030">
+<defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#dcd8cc" stroke-width="1"/></pattern><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#17443f"/></marker></defs>
+<rect width="720" height="1030" rx="28" fill="#fff6df"/><rect width="720" height="1030" rx="28" fill="url(#grid)"/>
+<g font-family="sans-serif" fill="#17443f"><text x="40" y="53" font-size="28" font-weight="bold">詢價草稿要經過兩次檢查</text><text x="40" y="87" font-size="19">先看欄位規則，再與原始需求比對</text>
+<g fill="#fffdf7" stroke="#17443f" stroke-width="3">
+<rect x="190" y="115" width="340" height="64" rx="16"/><rect x="150" y="217" width="420" height="88" rx="16"/>
+<path d="M360 345L565 418L360 491L155 418Z" fill="#ffe292"/>
+<rect x="35" y="559" width="280" height="110" rx="16" fill="#ffdfcc"/><rect x="405" y="559" width="280" height="110" rx="16" fill="#cbe8dc"/>
+</g>
+<g font-size="23" font-weight="bold" text-anchor="middle"><text x="360" y="155">Manual Trigger</text><text x="360" y="249">Edit Fields</text><text x="360" y="281" font-size="20" font-weight="normal">模擬 AI 草稿 JSON</text><text x="360" y="411">If　全部符合？</text><text x="360" y="441" font-size="18" font-weight="normal">品項／數量／草稿</text>
+<text x="175" y="596">待補件</text><text x="175" y="628" font-size="19" font-weight="normal">No Operation</text><text x="175" y="653" font-size="17" font-weight="normal">缺漏先修正再執行</text>
+<text x="545" y="596">人工核對</text><text x="545" y="628" font-size="19" font-weight="normal">No Operation</text><text x="545" y="653" font-size="17" font-weight="normal">在輸出查看完整草稿</text></g>
+<g fill="none" stroke="#17443f" stroke-width="3" marker-end="url(#arrow)"><path d="M360 179V209"/><path d="M360 305V337"/><path d="M155 418H175V550"/><path d="M565 418H545V550"/><path d="M545 669V736"/></g>
+<g font-size="21" font-weight="bold"><text x="59" y="522">false　不符</text><text x="570" y="522">true　符合</text></g>
+<rect x="28" y="730" width="664" height="267" rx="22" fill="#17443f"/>
+<g fill="#fff6df"><text x="55" y="771" font-size="24" font-weight="bold">流程執行後，由人逐項確認</text>
+<text x="55" y="813" font-size="22">原始需求　12 箱</text><text x="55" y="846" font-size="22">目前草稿　120 箱</text>
+<text x="55" y="894" font-size="24" font-weight="bold" fill="#ffdd7a">數量不符 → 退回修改</text><text x="55" y="938" font-size="20">核對無誤 → 由人另行採用草稿</text><text x="55" y="974" font-size="17">教學示意 · 沒有寄信節點或實際核准按鈕</text></g>
+</g></svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 588" width="720" height="588" role="img" lang="zh-Hant" aria-labelledby="title desc">
+<title id="title">同一場會議，兩種不同的語氣</title>
+<desc id="desc">小安問海報能否週五上線，這是提議。阿哲說自己十二月十七日交校稿表，這是承諾。</desc>
+<defs>
+ <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.5" fill="#625538" opacity=".12"/></pattern>
+ <style>
+ text{font-family:'PingFang TC','Noto Sans CJK TC','Microsoft JhengHei',sans-serif;fill:#1d3b3f;font-weight:800;stroke:none}
+ .sketch{stroke:#1d3b3f;stroke-linecap:round;stroke-linejoin:round;stroke-width:5;fill:none}.pen{stroke-width:3.6}.ink{fill:#1d3b3f}.skin{fill:#ffd19d}.page{fill:#fffefa}.stripe{stroke:#fbe8c5;stroke-width:4}
+ </style>
+</defs>
+<rect width="720" height="588" rx="26" fill="#fcf1d6"/>
+<rect width="720" height="588" rx="26" fill="url(#dots)"/>
+<path d="M0 359Q47 145 207 147T430 219Q621 50 720 276V421H0Z" fill="#c5e4d7"/>
+<g class="sketch">
+ <path d="M31 46Q32 26 57 24L304 20Q337 20 340 52L339 117Q337 145 312 146L172 149L194 175L128 148L59 149Q29 149 29 120Z" fill="#edc888" stroke="none" transform="translate(5 7)"/>
+ <path d="M31 46Q32 26 57 24L304 20Q337 20 340 52L339 117Q337 145 312 146L172 149L194 175L128 148L59 149Q29 149 29 120Z" class="page"/>
+ <path d="M380 51Q383 18 408 19L658 23Q692 25 690 57L691 117Q691 147 655 149L565 148L518 174L532 147L410 146Q381 145 380 117Z" fill="#edc888" stroke="none" transform="translate(6 8)"/>
+ <path d="M380 51Q383 18 408 19L658 23Q692 25 690 57L691 117Q691 147 655 149L565 148L518 174L532 147L410 146Q381 145 380 117Z" class="page"/>
+ <path d="M65 113Q145 109 251 112" stroke-width="16" stroke="#ffd788"/><path d="M443 112Q526 107 642 111" stroke-width="16" stroke="#a8e3c7"/>
+ <g text-anchor="middle" font-size="35"><text x="184" y="71">海報週五上線，</text><text x="184" y="118">好嗎？</text><text x="536" y="71">我 12/17</text><text x="536" y="118">交校稿表。</text></g>
+ <path d="M97 231C22 246 27 153 80 170Q110 172 115 210" class="ink"/>
+ <path d="M57 191Q70 176 89 193" stroke="#6f8d86" class="pen"/>
+ <path d="M77 216Q88 198 106 201" stroke-width="12" stroke="#e98562"/>
+ <path d="M66 285C39 215 134 155 190 198Q241 220 228 280L208 296L201 329L123 338Q82 321 66 285Z" class="ink"/>
+ <path class="skin" d="M127 304L132 334L174 366L189 339L178 308Q204 307 212 278L226 271Q231 265 214 252L207 229Q164 244 136 212Q135 252 106 256C86 234 72 274 105 282Q111 298 127 304Z"/>
+ <path d="M132 228Q136 246 155 249M161 241Q171 236 182 241M97 265L102 270M153 305Q164 310 179 308" class="pen"/>
+ <ellipse cx="178" cy="257" rx="4" ry="7" class="ink" stroke="none"/>
+ <ellipse cx="159" cy="275" rx="12" ry="6" fill="#eb9373" stroke="none"/>
+ <path d="M189 281Q181 285 178 279" class="pen"/>
+ <path d="M45 414Q43 349 122 319L162 345L182 325Q208 325 246 355L273 323L310 351L283 412Z" fill="#e87c57"/>
+ <path d="M130 321L153 344L137 367L108 330L119 314ZM164 344L177 321L195 334L183 362Z" fill="#fff4da"/>
+ <path d="M101 409L97 368M206 370L227 390L242 360" class="pen"/>
+ <path d="M270 322Q266 304 248 295Q236 281 249 280L269 288L258 245Q262 232 272 241L287 278L305 270Q318 267 321 287L325 305Q325 328 305 344Z" class="skin"/>
+ <path d="M285 278L289 289M298 273L302 284M311 272L314 282" class="pen"/>
+ <path d="M266 315L316 339L306 356L256 333Z" fill="#f9d69c"/>
+ <path d="M239 230l-9-13m24 2 2-14m18 14 13-8" stroke="#b25132"/>
+ <path d="M472 261Q438 239 452 204Q464 217 491 196C552 147 646 199 617 295L591 319L501 302Z" class="ink"/>
+ <path d="M560 198Q596 203 605 237" stroke="#709389" class="pen"/>
+ <path d="M472 236Q474 253 466 260L451 274Q449 279 465 281Q472 317 513 315L512 350L567 342L573 294Q596 300 597 274Q594 257 578 266L558 235Q526 253 507 225Q495 239 472 236Z" class="skin"/>
+ <path d="M482 293Q494 297 502 287M518 314L542 307M578 279L584 275" class="pen"/>
+ <g class="pen"><circle cx="462" cy="256" r="16"/><circle cx="516" cy="261" r="20"/><path d="M478 257L496 259M536 255L570 251"/></g>
+ <ellipse cx="513" cy="260" rx="4" ry="6" class="ink" stroke="none"/>
+ <ellipse cx="460" cy="255" rx="3" ry="5" class="ink" stroke="none"/>
+ <ellipse cx="546" cy="282" rx="11" ry="5" fill="#ef9b75" stroke="none"/>
+ <path d="M447 418Q442 367 505 329L539 345L573 311Q661 318 670 418Z" fill="#3e9686"/>
+ <path d="M505 326L498 348L518 368L536 346ZM538 345L566 370L599 322L573 306Z" class="page"/>
+ <path d="M599 413L615 371M630 363L636 405M545 363L550 397" class="pen"/>
+ <path d="M375 307L505 308L525 415L402 416Z" fill="#ffdd85"/>
+ <path d="M388 320L492 321L509 412L406 413Z" class="page pen"/>
+ <path d="M411 342L473 341M418 362L466 362M425 383L475 382" stroke="#8aaca2" class="pen"/>
+ <path d="M505 397Q466 385 459 368Q451 355 461 352L493 365L476 348Q475 333 492 342L529 369L542 398Z" class="skin"/>
+ <path d="M536 358L489 322L475 317L482 330L527 367Z" fill="#ed916f" class="pen"/>
+ <path d="M498 410L535 368L600 398L601 419Z" fill="#469e8b"/>
+ <path d="M336 211L342 231L361 238L342 245L334 263L327 244L308 237L328 230Z" fill="#ffcb58" class="pen"/>
+ <path d="M0 412Q387 408 720 414" stroke-width="7"/>
+</g>
+<path d="M0 415H720V563Q720 588 694 588H26Q0 588 0 563Z" fill="#193c3e"/>
+<path d="M361 441L361 556" stroke="#739896" stroke-width="3" stroke-dasharray="7 10"/>
+<g font-size="33" text-anchor="middle"><text x="180" y="477" style="fill:#ffcc78">？ 小安的提議</text><text x="541" y="477" style="fill:#a9e9d0">✓ 阿哲的承諾</text>
+<text x="180" y="541" style="fill:#fff9ea">等大家確認</text><text x="541" y="541" style="fill:#fff9ea">列入待辦</text></g>
+</svg>

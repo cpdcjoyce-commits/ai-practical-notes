@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 604" width="720" height="604" role="img" aria-labelledby="t d" lang="zh-Hant">
+<title id="t">多了一個零的詢價信</title><desc id="d">採購員核對原需求和草稿，發現 12 箱被寫成 120 箱。數量雖大於零，仍須退回修改。</desc>
+<defs>
+ <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 30V0H30" stroke="#426f67" stroke-width="1" fill="none" opacity=".17"/></pattern>
+ <style>
+ text{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;fill:#163f3c;stroke:none;font-weight:700}
+ .s{stroke:#173d3c;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+ .hair{fill:#183c3d}.skin{fill:#ffc79d}.teal{fill:#399781}.line{stroke:#173d3c;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+ </style>
+</defs>
+<rect width="720" height="604" rx="26" fill="#fff2da"/><rect width="720" height="604" rx="26" fill="url(#grid)"/>
+<path d="M0 335Q137 111 359 222T720 190V515H0Z" fill="#c6e7d8"/>
+<g class="s">
+ <path d="M26 53Q31 22 61 24L354 21Q386 22 389 51L392 162Q394 192 370 193L325 194L306 213L295 194L59 196Q28 193 29 171Z" fill="#fffefa"/>
+ <path d="M54 55L117 51L118 90L53 92Z" fill="#f9c464"/><path d="M56 56L85 75L113 54" class="line"/>
+ <text x="138" y="86" font-size="33">AI 詢價草稿</text>
+ <text x="54" y="157" font-size="42">影印紙</text><text x="196" y="159" font-size="56" fill="#b8402a" style="fill:#b8402a">120</text><text x="307" y="156" font-size="41">箱</text>
+ <path d="M276 97C338 103 303 188 265 172C212 146 277 67 303 117" stroke="#df553a" stroke-width="5" fill="none"/>
+ <path d="M410 45Q410 20 440 21L670 23Q699 22 695 57L696 114Q692 139 673 139L583 137L554 165L549 138H429Q409 137 410 108Z" fill="#ffe393"/>
+ <text x="443" y="68" font-size="31">先別寄！</text><text x="441" y="112" font-size="34">多了一個零</text>
+ <path d="M659 274C736 237 723 345 652 329Q625 354 652 383Q706 408 677 478L468 452L457 316Z" class="hair"/>
+ <path d="M457 307Q416 269 455 215C494 154 635 155 656 256Q669 305 638 351L529 386Z" class="hair"/>
+ <path d="M600 335L616 411L550 432L529 345Z" class="skin"/>
+ <path d="M448 273Q488 269 502 223Q525 275 597 274Q610 239 634 275Q648 303 608 311Q599 346 564 361Q506 389 461 339L436 306L450 301Z" class="skin"/>
+ <path d="M608 277Q624 266 621 288L610 297M472 268L455 272M520 262L543 252M482 345Q493 327 513 334" class="line"/>
+ <ellipse cx="471" cy="291" rx="5" ry="9" class="hair"/><ellipse cx="532" cy="286" rx="5" ry="9" class="hair"/>
+ <ellipse cx="554" cy="312" rx="19" ry="8" fill="#ef916f" stroke="none"/>
+ <path d="M477 207Q587 147 642 246" fill="none" stroke="#ffc652" stroke-width="10"/>
+ <path d="M451 526Q433 425 502 385L544 384Q567 430 615 370Q691 388 708 522Z" class="teal"/>
+ <path d="M527 378L564 403L527 431L509 384ZM564 403L604 428L636 382L615 366Z" fill="#fff9db"/>
+ <path d="M562 406L572 511M638 434L659 494" class="line"/>
+ <path d="M56 236L323 250L301 482L35 463Z" fill="#fffefa"/>
+ <path d="M46 286L321 302M65 418L275 430M64 443L175 449" stroke="#8ab7af" stroke-width="4"/>
+ <path d="M131 210L259 219L247 259L123 252Z" fill="#f8c65e" stroke-width="3"/>
+ <text x="85" y="330" font-size="32" transform="rotate(3 86 326)">原始需求</text><text x="84" y="398" font-size="51" transform="rotate(3 86 398)">12 箱</text>
+ <path d="M327 376L353 420Q353 433 366 455L397 474L438 427Q433 403 410 389L383 370Q377 358 366 367L341 347Q296 308 283 328Q277 342 327 376Z" class="skin"/>
+ <path d="M404 395Q380 379 374 391Q367 404 390 418M373 390Q349 364 340 380Q336 390 354 405" class="line"/>
+ <path d="M387 465L433 413L511 461L541 520L439 518Z" class="teal"/>
+ <path d="M369 461L425 395L448 412L389 483Z" fill="#fff7cf"/>
+ <path d="M379 251L408 255M403 218L423 233M390 295L414 282" stroke="#df553a" fill="none"/>
+</g>
+<path d="M0 499H720V576Q720 604 691 604H28Q0 604 0 576Z" fill="#163f3c"/>
+<path d="M42 548l12 13 25-28" stroke="#a4ebc6" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="98" y="565" font-size="34" style="fill:#fff7dc">欄位齊全</text>
+<path d="M273 550H369L355 537M369 550L355 564" fill="none" stroke="#ffca67" stroke-linecap="round" stroke-width="7"/>
+<text x="398" y="565" font-size="34" style="fill:#fff7dc">人工比對後退回</text>
+</svg>

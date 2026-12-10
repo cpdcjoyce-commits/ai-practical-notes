@@ -1,5 +1,931 @@
 window.AI_NOTES = [
   {
+    "id": "n8n-inquiry-review",
+    "topicKey": "n8n-inquiry-review",
+    "aliases": [
+      "n8n 詢價信審核",
+      "AI 草稿錯誤分流",
+      "n8n 人工放行練習"
+    ],
+    "title": "用 n8n 審核 AI 詢價信，漏填分流、數量寫錯靠人把關",
+    "summary": "用一封虛構的影印紙詢價信，練習欄位檢查、錯誤分流與人工核對。先以手動輸入模擬 AI 輸出，釐清哪些錯誤能交給流程攔截、哪些仍要人看原始需求，全程不呼叫模型 API、不寄信。",
+    "category": "AI 自動化與 Agent",
+    "platforms": [
+      "n8n"
+    ],
+    "cost": "可試用",
+    "difficulty": "入門",
+    "date": "2026-12-10",
+    "updatedDate": "2026-12-10",
+    "originalDate": "2026-12-07",
+    "costChecked": "2026-12-10",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "免寫程式",
+      "人工審核",
+      "詢價信",
+      "資料檢查",
+      "錯誤分流"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": "use",
+        "text": "那個多出來的零，會一路被帶到信件裡",
+        "updatedDate": "2026-12-10",
+        "sourceIds": [
+          "aiposthub-n8n-defences",
+          "n8n-structured"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "你需要影印紙 12 箱，AI 卻寫成 120 箱。欄位齊全、數量大於零的草稿，依然可能包含錯誤。這篇用可自行重建的 n8n 流程，讓你先擋住漏填資料，再由人拿原始需求逐項核對，最後才決定是否使用草稿。"
+      },
+      {
+        "type": "image",
+        "src": "assets/n8n-inquiry-desk.svg",
+        "alt": "採購人員拿原始需求 12 箱，比對 AI 詢價草稿的 120 箱，發現數量多了一個零。",
+        "caption": "原創情境示意。通過欄位檢查的 120 箱，仍需要人與原始的 12 箱比對。",
+        "credit": "AI 實戰筆記原創圖解",
+        "license": "本站原創，授權本站刊載",
+        "updatedDate": "2026-12-10",
+        "sourceIds": [
+          "aiposthub-n8n-defences",
+          "n8n-structured"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "適合先學會如何接住 AI 輸出的採購、行政或業務人員。原文提出格式、重試與人工核可三道防線，本篇聚焦容易自行練習的資料檢查與人工核對。AI 郵報原文日期依指定來源紀錄為 2026-12-07，官方功能與費用於 2026-12-10 查核。本篇尚未在 n8n 實際執行，圖表與結果均為教學示意。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "requirements",
+          "example"
+        ],
+        "text": "先準備兩份資料，保留一份原始需求",
+        "updatedDate": "2026-12-10",
+        "sourceIds": [
+          "n8n-manual",
+          "n8n-edit-fields",
+          "n8n-trial"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "準備可編輯工作流程的 n8n Cloud 試用帳號，或已能使用的自架 n8n。只使用 Manual Trigger、Edit Fields、If 和 No Operation 節點，不需郵件帳號、模型金鑰或其他憑證。先將原始需求另外留在便條中，避免核對時只看 AI 草稿。"
+      },
+      {
+        "type": "code",
+        "label": "原始需求便條，請保持不變",
+        "text": "品項　影印紙\n數量　12 箱\n目的　向供應商詢問含稅單價及交期\n限制　只準備詢價草稿，不承諾採購、不寄出"
+      },
+      {
+        "type": "paragraph",
+        "text": "接著把下面這筆資料貼入 Edit Fields 的 JSON Output。這是刻意把 12 寫成 120 的模擬 AI 輸出。JSON 是欄位和值組成的資料格式，品項與草稿用引號包住，數量維持數字即可。"
+      },
+      {
+        "type": "code",
+        "label": "貼入 JSON Output 的模擬資料",
+        "text": "{\n  \"item\": \"影印紙\",\n  \"boxes\": 120,\n  \"draft\": \"您好，請問影印紙 120 箱的含稅單價及交期？謝謝。\"\n}"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "四種節點，先把兩條出口接清楚",
+        "updatedDate": "2026-12-10",
+        "sourceIds": [
+          "n8n-manual",
+          "n8n-edit-fields",
+          "n8n-mapping",
+          "n8n-if",
+          "n8n-noop"
+        ]
+      },
+      {
+        "type": "image",
+        "src": "assets/n8n-inquiry-flow.svg",
+        "alt": "手動啟動後輸入模擬草稿，以 If 檢查欄位，false 送待補件，true 送人工核對。人工比對原始需求後決定退回或另行採用。",
+        "caption": "流程與人工檢查範圍。兩個 No Operation 節點僅作標記，人工核對在流程執行後進行，沒有自動寄信或實際核准按鈕。",
+        "credit": "AI 實戰筆記原創圖解",
+        "license": "本站原創，授權本站刊載",
+        "updatedDate": "2026-12-10",
+        "sourceIds": [
+          "n8n-manual",
+          "n8n-edit-fields",
+          "n8n-if",
+          "n8n-noop"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "建立手動入口",
+            "text": "在空白工作流程新增 Manual Trigger，接上一個 Edit Fields（Set）。把 Edit Fields 的 Mode 設為 JSON Output，貼上前述模擬資料。先執行這個步驟，確認輸出有 item、boxes、draft 三個欄位。"
+          },
+          {
+            "title": "建立欄位檢查",
+            "text": "將 Edit Fields 接到 If。由左側 INPUT 將 item 欄位拖到條件值，選 String 的 is not empty。再增加 boxes 條件，選 Number 的 is greater than，另一值填 0。最後加入 draft 的 String／is not empty。多個條件以 AND 連接，三項都成立才走 true。"
+          },
+          {
+            "title": "為兩條出口命名",
+            "text": "新增兩個 No Operation, do nothing 節點，分別改名「人工核對」及「待補件」。If 的 true 出口接「人工核對」，false 出口接「待補件」。這種節點不改資料，方便查看這次輸入走到哪裡。"
+          },
+          {
+            "title": "執行並查看出口",
+            "text": "按 Execute Workflow，查看 If 的 true／false 輸出，以及後續節點是否收到資料。本例 boxes 為 120，兩個文字欄也有內容，依設定應走 true。請將這視為預期結果，實際執行時仍須確認你的節點設定。"
+          },
+          {
+            "title": "拿原始需求逐項比對",
+            "text": "在「人工核對」節點輸出中查看 draft，對照便條上的品項、數量與目的。此例 120 箱與 12 箱不符，人工判定退回。回 Edit Fields 改成 boxes 為 12，draft 也同步改成 12 箱，再執行並重看一次。"
+          },
+          {
+            "title": "只在核對後使用草稿",
+            "text": "確認品項和數量正確，信中只詢問價格及交期，沒有自行承諾訂購。需要使用時才由人複製草稿至自己的作業流程。本練習不加入寄信節點，也不把 true 出口當成採購核准。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "outcome",
+        "text": "用四筆輸入，看懂檢查範圍",
+        "updatedDate": "2026-12-10",
+        "sourceIds": [
+          "n8n-if",
+          "n8n-noop"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "每次僅修改下表指定的欄位，再執行一次。表中的出口依本篇 If 條件推導，供你核對自己的設定。檢查結果同時分成「欄位規則是否通過」及「內容是否符合需求」，避免把兩者混成一個成功狀態。"
+      },
+      {
+        "type": "table",
+        "caption": "四種教學輸入與預期處置，尚未實測",
+        "headers": [
+          "模擬輸入",
+          "預期出口",
+          "人工處理"
+        ],
+        "rows": [
+          [
+            "boxes 改成 0，其餘不變",
+            "false → 待補件",
+            "補正數量，再執行檢查"
+          ],
+          [
+            "draft 改成空字串 \"\"",
+            "false → 待補件",
+            "補齊詢價草稿，再檢查"
+          ],
+          [
+            "boxes 與草稿皆為 120 箱",
+            "true → 人工核對",
+            "與原始 12 箱比對後退回"
+          ],
+          [
+            "boxes 與草稿皆改為 12 箱",
+            "true → 人工核對",
+            "核對品項、數量與詢價目的後採用"
+          ]
+        ],
+        "updatedDate": "2026-12-10",
+        "sourceIds": [
+          "n8n-if",
+          "n8n-noop"
+        ]
+      },
+      {
+        "type": "code",
+        "label": "核對後可使用的詢價草稿示意",
+        "text": "您好，我們需要影印紙 12 箱，想先了解含稅單價及可供貨時間。請提供報價與交期資訊，謝謝。"
+      },
+      {
+        "type": "paragraph",
+        "text": "預期完成的是一個能看出資料流向的練習流程，以及一份可由人審核的信件草稿。若流程與表格不同，先看 If 的欄位型別、AND 設定及輸入值，逐一確認後再往外部服務延伸。"
+      },
+      {
+        "type": "heading",
+        "section": "limits",
+        "text": "格式正確之後，還有三件事要分開看",
+        "updatedDate": "2026-12-10",
+        "sourceIds": [
+          "n8n-if",
+          "n8n-structured",
+          "n8n-autofix",
+          "n8n-errors"
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "三種問題需要不同處理方式",
+        "headers": [
+          "問題",
+          "本練習處理方式",
+          "延伸時注意"
+        ],
+        "rows": [
+          [
+            "欄位漏填或數量為 0",
+            "If false 出口，留在待補件",
+            "is not empty 不等於內容正確，空白字元也要另訂規則"
+          ],
+          [
+            "格式正常但寫錯數量",
+            "人比對原始需求，再決定退回",
+            "Structured Output Parser 檢查結構，不能保證業務內容正確"
+          ],
+          [
+            "節點執行失敗",
+            "先查看錯誤並修正設定",
+            "依節點使用 On Error／Continue (using error output)，另接錯誤處理"
+          ]
+        ],
+        "updatedDate": "2026-12-10",
+        "sourceIds": [
+          "n8n-if",
+          "n8n-structured",
+          "n8n-errors"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "這個 If 只檢查三條簡單條件，沒有完整 JSON Schema 驗證、整數限制或品項白名單。若貼入的 JSON 本身語法錯誤，可能在 Edit Fields 就無法正常執行，也就不會到 If 的 false 出口。務必把「條件不符」與「節點出錯」分開處理。若輸入值與 If 選定的型別不符，且未開啟 Convert types where required，節點也可能停止並報錯，不會當作一般 false 結果。"
+      },
+      {
+        "type": "paragraph",
+        "text": "真正接上模型時，可用 Structured Output Parser 約束輸出結構。官方另提供 Auto-fixing Output Parser，在解析錯誤時呼叫另一個語言模型嘗試修正，因此可能增加模型使用量，仍須核對結果。本練習沒有接這些節點，也沒有模型費用。"
+      },
+      {
+        "type": "paragraph",
+        "text": "遇到暫時性服務錯誤才考慮 Retry On Fail，先確認操作可以安全重試。寄信或下單若已成功但回應中斷，直接重試可能造成重複動作。未設計去重、權限和實際人工核准機制前，請維持人工複製草稿的界線。"
+      },
+      {
+        "type": "paragraph",
+        "text": "原始需求和 AI 草稿都可能含有不適當內容。練習請沿用虛構資料，不放供應商聯絡資訊、採購機密或客戶個資。這裡的 No Operation 只標示分流終點，正式多人核准還需要另外設計身分、等待及核准紀錄。"
+      },
+      {
+        "type": "heading",
+        "section": "cost",
+        "text": "費用看你選哪一種 n8n 環境",
+        "updatedDate": "2026-12-10",
+        "sourceIds": [
+          "n8n-trial",
+          "n8n-community"
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "2026-12-10 官方費用條件查核",
+        "headers": [
+          "使用方式",
+          "已查核條件",
+          "本篇建議"
+        ],
+        "rows": [
+          [
+            "n8n Cloud 試用",
+            "14 天試用，含 Pro 功能，試用上限 1,000 次執行",
+            "在既有試用額度內練習，留意帳號剩餘期限"
+          ],
+          [
+            "自行架設 Community Edition",
+            "軟體版本免費，仍須自行負責主機與維護",
+            "已有自架環境再使用，入門者無須為本篇新租主機"
+          ],
+          [
+            "模型與郵件服務",
+            "本練習未連接外部模型或郵件",
+            "不需付費 API、不會自動寄信"
+          ]
+        ],
+        "updatedDate": "2026-12-10",
+        "sourceIds": [
+          "n8n-trial",
+          "n8n-community"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Cloud 試用期滿後若未升級，官方說明試用執行個體會被刪除。請在試用結束前依需要匯出工作流程。實際可用額度以你的帳號顯示為準，日後若加入模型、寄信或付費方案，應重新查核各服務的費用與權限。"
+      }
+    ],
+    "sources": [
+      {
+        "id": "aiposthub-n8n-defences",
+        "title": "AI 郵報 — 免寫程式 AI 自動化的三道防線",
+        "url": "https://www.aiposthub.com/no-code-ai-workflow-json-output-human-in-the-loop-guide-20261207/",
+        "checked": "2026-12-10",
+        "role": "original"
+      },
+      {
+        "id": "n8n-manual",
+        "title": "n8n 官方 — Manual Trigger",
+        "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.manualworkflowtrigger/",
+        "checked": "2026-12-10",
+        "role": "official"
+      },
+      {
+        "id": "n8n-edit-fields",
+        "title": "n8n 官方 — Edit Fields（Set）",
+        "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.set/",
+        "checked": "2026-12-10",
+        "role": "official"
+      },
+      {
+        "id": "n8n-mapping",
+        "title": "n8n 官方 — 將輸入欄位拖曳至參數",
+        "url": "https://docs.n8n.io/data/data-mapping/data-mapping-ui/",
+        "checked": "2026-12-10",
+        "role": "official"
+      },
+      {
+        "id": "n8n-if",
+        "title": "n8n 官方 — If 節點與 AND 條件",
+        "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.if/",
+        "checked": "2026-12-10",
+        "role": "official"
+      },
+      {
+        "id": "n8n-noop",
+        "title": "n8n 官方 — No Operation 節點",
+        "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.noop/",
+        "checked": "2026-12-10",
+        "role": "official"
+      },
+      {
+        "id": "n8n-errors",
+        "title": "n8n 官方 — 節點設定與錯誤處理",
+        "url": "https://docs.n8n.io/workflows/components/nodes/",
+        "checked": "2026-12-10",
+        "role": "official"
+      },
+      {
+        "id": "n8n-structured",
+        "title": "n8n 官方 — Structured Output Parser",
+        "url": "https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.outputparserstructured/",
+        "checked": "2026-12-10",
+        "role": "official"
+      },
+      {
+        "id": "n8n-autofix",
+        "title": "n8n 官方 — Auto-fixing Output Parser",
+        "url": "https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.outputparserautofixing/",
+        "checked": "2026-12-10",
+        "role": "official"
+      },
+      {
+        "id": "n8n-trial",
+        "title": "n8n 官方 — Cloud 免費試用",
+        "url": "https://docs.n8n.io/manage-cloud/cloud-free-trial/",
+        "checked": "2026-12-10",
+        "role": "official"
+      },
+      {
+        "id": "n8n-community",
+        "title": "n8n 官方 — Community Edition 功能",
+        "url": "https://docs.n8n.io/hosting/community-edition-features/",
+        "checked": "2026-12-10",
+        "role": "official"
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-10",
+      "score": 94,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "以採購詢價的真實工作型態設計，提供固定需求、錯誤草稿、修正結果及可照表驗收的處理。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "已讀原文及 n8n 官方節點、錯誤處理、解析器和費用文件，明確區隔欄位條件、執行錯誤與內容核對，未宣稱實測。"
+        },
+        "reproducibility": {
+          "score": 19,
+          "reason": "提供完整 JSON、四種節點、三個 AND 條件、兩個出口及四筆預期案例，不需 API 或外部憑證。"
+        },
+        "cost": {
+          "score": 10,
+          "reason": "查核 Cloud 14 天及 1000 次試用、Community 軟體免費與主機成本，明示本練習無模型或郵件呼叫。"
+        },
+        "visual": {
+          "score": 9,
+          "reason": "原創採購情境圖、分支流程圖與兩種對照表分工清楚，320 與 720 像素圖片渲染檢視；整頁仍由主流程驗收。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "從一個多出的零開始，接到可操作流程、四筆練習與限制，章節短段落清楚，保留必要英文介面名稱。"
+        }
+      }
+    },
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-10",
+        "summary": "首次整理 n8n 詢價草稿的欄位檢查、分流與人工核對教學，加入四筆模擬輸入及原創情境與流程圖，無外部 API 操作。",
+        "sourceIds": [
+          "aiposthub-n8n-defences",
+          "n8n-manual",
+          "n8n-edit-fields",
+          "n8n-mapping",
+          "n8n-if",
+          "n8n-noop",
+          "n8n-errors",
+          "n8n-structured",
+          "n8n-autofix",
+          "n8n-trial",
+          "n8n-community"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "claude-meeting-actions",
+    "topicKey": "claude-meeting-actions",
+    "aliases": [
+      "Claude 會議行動清單",
+      "AI Fluency 4D 會議筆記",
+      "會議提議與承諾核對"
+    ],
+    "title": "Claude 會議筆記術，把「有人提議」和「有人答應」分清楚",
+    "summary": "會議結束後，用 Claude 把文字紀錄整理成有原句依據的待辦與待確認事項。這篇以 AI Fluency 的四項能力設計練習，附完整示意輸入、可複製 Prompt 和人工驗收表，讓交辦前有跡可循。",
+    "category": "AI 辦公與生產力",
+    "platforms": [
+      "Claude"
+    ],
+    "cost": "免費額度",
+    "difficulty": "入門",
+    "date": "2026-12-10",
+    "updatedDate": "2026-12-10",
+    "originalDate": "2026-12-07",
+    "costChecked": "2026-12-10",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "會議記錄",
+      "行動清單",
+      "AI Fluency",
+      "人機協作",
+      "免費課程"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": [
+          "use",
+          "requirements"
+        ],
+        "text": "先看一句話，怎樣才算真的交辦",
+        "updatedDate": "2026-12-10",
+        "sourceIds": [
+          "src-aiposthub-academy-20261207",
+          "src-claude-ai-fluency-foundations",
+          "src-claude-get-started"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "整理會議紀錄時，先讓 Claude 找出「誰答應了什麼」，再由人決定能否交辦。只要有可用的 Claude 帳號、一段可分享的會議文字，以及了解會議背景的核對者，就能用本篇練習。以下人物與會議都是本站虛構的示例，沒有使用真實公司資料。"
+      },
+      {
+        "type": "image",
+        "src": "assets/claude-meeting-handoff.svg",
+        "alt": "手繪人物對話比較，小安提議海報週五上線，阿哲承諾十二月十七日交校稿表",
+        "caption": "一句「好嗎」仍待確認，一句明確承諾可列為待辦。插畫為原創示意，實際語意仍需連同會議上下文判讀。",
+        "credit": "AI 實戰筆記原創插畫",
+        "license": "本站原創，授權隨本文刊載",
+        "updatedDate": "2026-12-10",
+        "sourceIds": [
+          "src-claude-ai-fluency-foundations"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "AI 郵報的原文介紹 Anthropic 的免費學習資源，也建議非工程背景讀者從 AI Fluency 開始。官方課程以 Delegation、Description、Discernment、Diligence 四項相互連結的能力討論人機合作。下面的會議練習是本站自編的應用方法，並非官方課程作業或標準答案。"
+      },
+      {
+        "type": "table",
+        "caption": "把四項能力換成會議結束後的四個問題",
+        "headers": [
+          "官方能力",
+          "這次要問的問題",
+          "人的責任"
+        ],
+        "rows": [
+          [
+            "Delegation 分工",
+            "哪些整理工作可以交給 Claude？",
+            "讓 AI 分類與擷取，交辦權保留給人。"
+          ],
+          [
+            "Description 描述",
+            "輸出需要哪些欄位與規則？",
+            "說明項目、負責人、期限、原句及缺漏處理。"
+          ],
+          [
+            "Discernment 判讀",
+            "每個判斷能回到哪一句話？",
+            "回查原句與上下文，修正誤分類。"
+          ],
+          [
+            "Diligence 負責",
+            "這份清單可以交給誰看？",
+            "確認資料分享權限，核對後再送出。"
+          ]
+        ],
+        "updatedDate": "2026-12-10",
+        "sourceIds": [
+          "src-claude-ai-fluency-foundations"
+        ]
+      },
+      {
+        "type": "callout",
+        "title": "這次只需要一般聊天",
+        "text": "本篇用 Claude 網頁聊天練習，不需安裝開發工具，也不需 API 金鑰。若你的目標涉及程式專案，再另行確認 Claude Code 的方案與權限。免費課程的可讀取性，並不代表課程提到的所有產品都能免費使用。"
+      },
+      {
+        "type": "heading",
+        "section": "cost",
+        "text": "先確認免費能做到哪裡",
+        "updatedDate": "2026-12-10",
+        "sourceIds": [
+          "src-claude-academy-faq",
+          "src-claude-pricing",
+          "src-claude-get-started"
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "費用與可用性於 2026-12-10 查核",
+        "headers": [
+          "項目",
+          "已確認內容",
+          "對這個練習的影響"
+        ],
+        "rows": [
+          [
+            "Claude Academy 課程",
+            "官方 FAQ 說明課程免費。免費 Claude 帳號可保存學習進度。",
+            "可先閱讀 AI Fluency，不必購買課程。"
+          ],
+          [
+            "Claude Free",
+            "官方價格頁標示 US$0。用量依對話長度與模型等因素變動，設有每五小時及每週限制。",
+            "短篇文字可作為入門練習。若遇額度限制，等待恢復或縮短資料。本文不保證固定可用次數。"
+          ],
+          [
+            "Claude 網頁帳號",
+            "官方入門頁要求使用者年滿十八歲，並位於支援的地區。",
+            "需能正常開啟 claude.ai 並登入。本篇不處理區域或帳號限制。"
+          ],
+          [
+            "API 與其他付費功能",
+            "此方法不需要呼叫 API，也不依賴付費功能。",
+            "不要為了完成示例購買服務。"
+          ]
+        ],
+        "updatedDate": "2026-12-10",
+        "sourceIds": [
+          "src-claude-academy-faq",
+          "src-claude-pricing",
+          "src-claude-get-started"
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "一輪整理，兩道人工確認",
+        "updatedDate": "2026-12-10",
+        "sourceIds": [
+          "src-claude-ai-fluency-foundations",
+          "src-claude-get-started"
+        ]
+      },
+      {
+        "type": "diagram",
+        "caption": "從會議文字到可分享清單的驗收流程。每一步的輸出交給下一步，原句不足就留在待確認項目。",
+        "nodes": [
+          {
+            "title": "輸入文字",
+            "detail": "先取得分享權限並去除個資，替每句話編上行號。"
+          },
+          {
+            "title": "Claude 整理",
+            "detail": "輸出待辦、待確認與原句依據，缺漏欄位保留未確認。"
+          },
+          {
+            "title": "核對依據",
+            "detail": "由人逐列回查行號，確認承諾、負責人與期限。"
+          },
+          {
+            "title": "確認並分享",
+            "detail": "請相關人補齊缺漏、確認責任，最後才發出正式清單。"
+          }
+        ],
+        "updatedDate": "2026-12-10",
+        "sourceIds": [
+          "src-claude-ai-fluency-foundations"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "備好可交給 AI 的文字",
+            "text": "先確認會議內容可交給外部服務處理。去除個資、客戶資料與敏感內容，再加上行號。本篇可直接使用下一節的虛構資料。"
+          },
+          {
+            "title": "貼入 Prompt 與資料",
+            "text": "登入 claude.ai，在新對話貼入下方 Prompt 及示例。把整理目標、欄位、提議與承諾的判讀規則一次說清楚，再送出。"
+          },
+          {
+            "title": "逐列找回原句",
+            "text": "檢查輸出引用的行號是否存在，原句是否完整支持負責人、動作和期限。若模型把「好嗎」變成已決定事項，指出對應行號並要求修正。"
+          },
+          {
+            "title": "取得人的確認再發出",
+            "text": "請會議相關人確認責任與期限。原文沒有的日期保持未確認，收到答覆後再補上。AI 給出的清單先作為討論稿，不直接當成正式指派。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "example",
+        "text": "用一場海報會議試試看",
+        "updatedDate": "2026-12-10",
+        "sourceIds": [
+          "src-claude-ai-fluency-foundations",
+          "src-claude-get-started"
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可直接複製的示意輸入",
+        "text": "虛構會議文字\n[01] 小安：海報週五上線，好嗎？\n[02] 阿哲：我 12/17 交校稿表。\n[03] 小芸：我來問印量。\n[04] 主持人：上線日等店長確認。"
+      },
+      {
+        "type": "code",
+        "label": "讓每一列都能回查的 Prompt",
+        "text": "請整理下面的會議文字。這是待人工確認的討論稿。\n\n請只使用原文支持的資訊，輸出兩張表。\n1. 待辦表，欄位為工作、負責人、期限、原句、行號、待確認事項。\n2. 待確認表，欄位為議題、尚未確認的內容、原句、行號、建議詢問句。\n\n判讀規則\n- 有明確承諾的工作列入待辦，期限缺漏就填「未確認」。\n- 提議、疑問、尚未核准的決定列入待確認，不改寫成已交辦。\n- 不替未指定的工作猜測負責人或期限。\n- 日期保留原文寫法，不推算未提供的年份或相對日期。\n- 引用原句及行號，遇到矛盾或證據不足時明確標示。\n- 不增加原文沒有的任務、決策或承諾。\n\n會議文字\n[01] 小安：海報週五上線，好嗎？\n[02] 阿哲：我 12/17 交校稿表。\n[03] 小芸：我來問印量。\n[04] 主持人：上線日等店長確認。"
+      },
+      {
+        "type": "paragraph",
+        "text": "下面是依上述規則手工編寫的預期輸出示例，方便你驗收。它沒有取自實際 Claude 對話，也不代表模型每次都會得到相同結果。實際輸出仍須逐列檢查。"
+      },
+      {
+        "type": "table",
+        "caption": "示意待辦表，缺漏保留待確認",
+        "headers": [
+          "工作與負責人",
+          "期限",
+          "原句證據",
+          "仍需補問"
+        ],
+        "rows": [
+          [
+            "交校稿表／阿哲",
+            "12/17，沿用原文",
+            "[02]「我 12/17 交校稿表。」",
+            "日期年份未提供，正式排程前確認。"
+          ],
+          [
+            "詢問印量／小芸",
+            "未確認",
+            "[03]「我來問印量。」",
+            "何時需要取得印量？"
+          ]
+        ],
+        "updatedDate": "2026-12-10",
+        "sourceIds": [
+          "src-claude-ai-fluency-foundations"
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "示意待確認表，先取得人的答覆",
+        "headers": [
+          "議題",
+          "尚未確認內容",
+          "原句與行號",
+          "建議詢問句"
+        ],
+        "rows": [
+          [
+            "海報上線日",
+            "是否週五上線及正式日期",
+            "[01]「海報週五上線，好嗎？」及 [04]「上線日等店長確認。」",
+            "請店長確認海報是否週五上線，以及正式日期。"
+          ],
+          [
+            "印量詢問期限",
+            "小芸何時取得印量",
+            "[03]「我來問印量。」",
+            "請小芸確認預計何時回覆印量。"
+          ],
+          [
+            "校稿表日期年份",
+            "12/17 對應哪一年",
+            "[02]「我 12/17 交校稿表。」",
+            "請阿哲確認這裡的 12/17 對應哪一年。"
+          ]
+        ],
+        "updatedDate": "2026-12-10",
+        "sourceIds": [
+          "src-claude-ai-fluency-foundations"
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "同一句話，驗收時要擋下哪種改寫",
+        "headers": [
+          "檢查項目",
+          "不受原文支持的改寫",
+          "合適的討論稿"
+        ],
+        "rows": [
+          [
+            "海報上線日",
+            "小安週五完成海報上線。",
+            "上線日期待店長確認。[01] 為提議，[04] 明確保留確認。"
+          ],
+          [
+            "印量詢問期限",
+            "小芸明天回報印量。",
+            "小芸詢問印量，期限未確認。原文 [03] 沒有日期。"
+          ],
+          [
+            "日期補全",
+            "阿哲於 2026/12/17 交校稿表。",
+            "保留 12/17，年份未確認。原文 [02] 沒有年份。"
+          ]
+        ],
+        "updatedDate": "2026-12-10",
+        "sourceIds": [
+          "src-claude-ai-fluency-foundations"
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可複製的確認訊息示例",
+        "text": "我整理了本次會議的討論稿，請協助確認。\n\n阿哲的校稿表期限記為 12/17，請確認年份及交付對象。\n小芸負責詢問印量，請補充預計回覆日期。\n海報週五上線目前仍是提議，依會議紀錄需等店長確認。請確認後回覆正式上線日。\n\n確認前，我會保留缺漏欄位，不先排入正式行程。"
+      },
+      {
+        "type": "heading",
+        "section": "outcome",
+        "text": "完成後應該留下什麼",
+        "updatedDate": "2026-12-10",
+        "sourceIds": [
+          "src-claude-ai-fluency-foundations"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期得到兩種清單。一份是有原句支持的待辦，另一份是需要補問的決策與缺漏。把核對過的工作複製到團隊原有的待辦工具時，一併保留來源行號或原句，讓接手者知道責任和期限的依據。本文沒有自動寄信、建立任務或更新行事曆。"
+      },
+      {
+        "type": "table",
+        "caption": "分享前的三項驗收",
+        "headers": [
+          "驗收問題",
+          "通過的樣子",
+          "未通過怎麼做"
+        ],
+        "rows": [
+          [
+            "資訊有依據嗎？",
+            "每個人名、工作和期限都能回到原句。",
+            "刪除自行補出的資訊，保留待確認。"
+          ],
+          [
+            "語氣有保留嗎？",
+            "提議和承諾分開，沒有把未決事項寫成決策。",
+            "回查上下文，再請相關人確認。"
+          ],
+          [
+            "資料可分享嗎？",
+            "內容經授權、去除敏感資料，且有人審閱。",
+            "保留在合適的內部環境，先處理授權或資料問題。"
+          ]
+        ],
+        "updatedDate": "2026-12-10",
+        "sourceIds": [
+          "src-claude-ai-fluency-foundations"
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "limits",
+        "text": "三種情況請先停下來確認",
+        "updatedDate": "2026-12-10",
+        "sourceIds": [
+          "src-claude-ai-fluency-foundations",
+          "src-claude-pricing"
+        ]
+      },
+      {
+        "type": "list",
+        "items": [
+          "如果原文是錄音轉文字，先檢查人名、數字、否定詞與發言者。錯誤逐字稿會讓整理結果跟著出錯，Claude 無法替你保證來源正確。",
+          "如果責任衝突、有人反對或決策被後續發言推翻，保留相關上下文並交給會議負責人判讀。單句引文不足以代表完整共識。",
+          "如果涉及個資、保密內容或未經允許的會議資料，先依所屬組織規定處理。不要因為免費可用就直接貼入。"
+        ]
+      },
+      {
+        "type": "callout",
+        "title": "查核範圍與未實測聲明",
+        "text": "原始文章的來源日期為 2026-12-07。課程框架、免費課程、Claude Free 費用與入門條件於 2026-12-10 查核官方頁面。文內 Prompt、輸入、輸出及人物插畫皆為原創教學示意，尚未實際操作 Claude 驗證。方案限制與介面可能調整，使用前以官方頁面及帳號顯示為準。"
+      }
+    ],
+    "sources": [
+      {
+        "id": "src-aiposthub-academy-20261207",
+        "title": "AI 郵報｜Anthropic Academy《Claude Code 101》與 Coursera 免費課程懶人包",
+        "url": "https://www.aiposthub.com/anthropic-academy-claude-code-101-coursera-free-mcp-path-20261207/",
+        "checked": "2026-12-10",
+        "role": "original"
+      },
+      {
+        "id": "src-claude-ai-fluency-foundations",
+        "title": "Claude Academy｜AI Fluency Framework and foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+        "checked": "2026-12-10",
+        "role": "official"
+      },
+      {
+        "id": "src-claude-academy-faq",
+        "title": "Claude Academy｜Frequently asked questions",
+        "url": "https://academy.claude.com/help/faq",
+        "checked": "2026-12-10",
+        "role": "official"
+      },
+      {
+        "id": "src-claude-get-started",
+        "title": "Claude Help Center｜Get started with Claude",
+        "url": "https://support.claude.com/en/articles/8114491-get-started-with-claude",
+        "checked": "2026-12-10",
+        "role": "official"
+      },
+      {
+        "id": "src-claude-pricing",
+        "title": "Claude｜Plans and pricing",
+        "url": "https://claude.com/pricing",
+        "checked": "2026-12-10",
+        "role": "official"
+      }
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-10",
+        "summary": "首次建立會議行動清單教學，以 AI Fluency 四項能力設計帶原句的 Prompt、示意輸出與驗收表，加入原創人物插畫及人工確認流程。",
+        "sourceIds": [
+          "src-aiposthub-academy-20261207",
+          "src-claude-ai-fluency-foundations",
+          "src-claude-academy-faq",
+          "src-claude-get-started",
+          "src-claude-pricing"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-10",
+      "score": 94,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "聚焦會議交辦前常見誤判，提供行號證據、確認訊息和可直接複製的 Prompt。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "原文與四份官方頁面逐一讀取，框架、免費課程及方案限制有依據，示意輸出和未實測均明示。"
+        },
+        "reproducibility": {
+          "score": 19,
+          "reason": "附完整虛構輸入、Prompt、操作順序、待辦與待確認兩種預期輸出及驗收條件，無需 API 或額外工具。"
+        },
+        "cost": {
+          "score": 10,
+          "reason": "明確區分免費課程與 Claude Free 額度，查核日期清楚，不把 Claude Code 或 API 說成免費。"
+        },
+        "visual": {
+          "score": 9,
+          "reason": "原創人物情境插畫在 320 與 720 像素實際渲染檢視，另有資料流與一致欄位的比較表。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "從提議與承諾的具體差異開始，循序進入操作及驗收，示例前後一致，保留短段落。"
+        }
+      }
+    }
+  },
+  {
     "id": "ai-agent-evaluation-practice",
     "topicKey": "ai-agent-evaluation-practice",
     "aliases": [
