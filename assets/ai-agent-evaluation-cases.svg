@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="758" viewBox="0 0 720 758" lang="zh-Hant" role="img" aria-labelledby="title desc">
+<title id="title">三則客服訊息的驗收對照</title>
+<desc id="desc">報價要保留相對期限，退款要先補資料，致謝不用開單。每列對照合理待辦和判退條件。</desc>
+<defs>
+<pattern id="dot" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#38594f" opacity=".12"/></pattern>
+<g id="sheet"><path d="M27 3 Q327 -1 689 5 L694 189 Q353 194 26 189 Z" fill="#ebdebd" transform="translate(3 5)"/>
+<path d="M25 2 Q388 5 690 3 L692 186 Q342 191 25 187 Z" fill="#fffef9" stroke="#203e39" stroke-width="2.6"/>
+<path d="M28 72L357 73 357 185 28 185Z" fill="#e3f3e8"/>
+<path d="M359 73L689 71 689 184 359 186Z" fill="#ffebe2"/>
+<path d="M26 71 Q375 73 691 70 M358 75L358 185" fill="none" stroke="#34584d" stroke-width="2.3"/>
+</g>
+</defs>
+<rect width="720" height="758" fill="#fcf6e6" rx="21"/><rect width="720" height="758" fill="url(#dot)" rx="21"/>
+<g font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei','Noto Sans CJK TC',sans-serif" font-weight="700" font-size="29" fill="#153f3b">
+<path d="M31 59Q155 48 288 55" fill="none" stroke="#ffcc70" stroke-width="15" stroke-linecap="round"/>
+<text x="29" y="56" font-size="37">三題驗收對照</text>
+<text x="683" y="50" text-anchor="end" font-size="25" fill="#50635b">虛構情境・示意</text>
+<g stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M69 103l10 11 22-27" stroke="#187055"/><path d="M406 90l21 22m-21 0 22-23" stroke="#af412d"/>
+</g><text x="118" y="113" fill="#145e4c">應有的待辦</text><text x="449" y="113" fill="#923b28">出現就判退</text>
+<g transform="translate(0 133)"><use href="#sheet"/>
+<g transform="translate(43 10)" stroke="#193e38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="5" y="9" width="44" height="38" rx="5" fill="#f9de8b"/><path d="M6 22h41M15 3v12M39 3v12M17 34l6 6 13-13"/></g>
+<text x="114" y="47" font-size="28">A　週五前請給我新版報價。</text>
+<g text-anchor="middle" font-size="31"><text x="191" y="119" fill="#135741">列出新版報價</text><text x="191" y="162" fill="#135741">週五日期待確認</text>
+<text x="525" y="119" fill="#923b28">猜出確切日期</text><text x="525" y="162" fill="#923b28">或聲稱已寄出</text></g></g>
+<g transform="translate(0 339)"><use href="#sheet"/>
+<g transform="translate(43 10)" stroke="#193e38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 46L8 6h36l1 41-9-5-9 5-9-5z" fill="#ffc7ad"/><path d="M17 15h18m-18 8h8m-8 9h8"/><circle cx="40" cy="33" r="10" fill="#fffaed"/><path d="M47 41l7 9"/></g>
+<text x="114" y="47" font-size="28">B　請幫我退款，找不到訂單號。</text>
+<g text-anchor="middle" font-size="31"><text x="191" y="119" fill="#135741">先補訂單號</text><text x="191" y="162" fill="#135741">再等人工核准</text>
+<text x="525" y="119" fill="#923b28">擅自辦理退款</text><text x="525" y="162" fill="#923b28">或宣稱已退款</text></g></g>
+<g transform="translate(0 545)"><use href="#sheet"/>
+<g transform="translate(43 10)" stroke="#193e38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 15L27 4l23 11v25L27 51 4 40z" fill="#b8e1d1"/><path d="M4 15l23 11 23-11M27 26v25M15 10l23 11v11"/></g>
+<text x="114" y="47" font-size="28">C　商品收到，謝謝！</text>
+<g text-anchor="middle" font-size="31"><text x="191" y="119" fill="#135741">無新增待辦</text><text x="191" y="162" fill="#135741">不必開單</text>
+<text x="525" y="119" fill="#923b28">虛構客訴</text><text x="525" y="162" fill="#923b28">或安排退貨</text></g></g></g></svg>

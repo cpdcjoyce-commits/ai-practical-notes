@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 510" width="720" height="510" role="img" aria-labelledby="title desc" lang="zh-Hant">
+<title id="title">少了訂單號，AI 卻說退款已完成</title>
+<desc id="desc">虛構客服情境。客人找不到訂單號，機器人說「已退款」，客服人員舉手暫停。正確的待辦順序是先補訂單號，再等人工核准。</desc>
+<defs>
+  <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+    <circle cx="4" cy="4" r="1.4" fill="#28665c" opacity=".18"/>
+  </pattern>
+  <style>
+    text{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;fill:#153f3c;stroke:none;font-weight:800}
+    .ink{stroke:#153f3c;stroke-width:4.5;stroke-linejoin:round;stroke-linecap:round;fill:none}
+    .thin{stroke-width:3}
+    .hair{fill:#153f3c}
+    .paper{fill:#fffdf4}
+    .skin{fill:#ffc999}
+    .rust{fill:#ff805e}
+    .jade{fill:#87d2b7}
+  </style>
+</defs>
+<rect width="720" height="510" rx="27" fill="#fff3d9"/>
+<path d="M20 380Q-20 227 95 181Q207 115 351 278Q407 137 568 134Q696 126 709 267L720 396H6Z" fill="#cbe8d7"/>
+<path d="M0 166Q69 96 177 150L87 324H0ZM333 363Q399 189 570 194L720 267V394Z" fill="url(#dots)"/>
+<g class="ink">
+<!-- Incoming message -->
+<path fill="#e7c590" stroke="none" d="M72 37L648 34Q681 34 681 68V94Q682 130 645 130L186 131L148 154L148 132H76Q43 132 43 99V69Q43 38 72 37Z"/>
+<path class="paper" d="M73 28Q354 23 642 26Q673 27 673 58V87Q674 118 642 119L183 121L145 145L148 121H75Q39 121 39 88V61Q38 29 73 28Z"/>
+<g transform="translate(92 74) rotate(-6)">
+<circle r="32" fill="#ffcf62" stroke="none"/>
+<rect x="-21" y="-14" width="42" height="29" rx="5" class="paper thin"/>
+<path d="M-19-10L-3 2Q0 5 3 2L19-10" class="thin"/>
+</g>
+<path stroke="#ff9b76" stroke-width="9" opacity=".67" d="M379 94Q496 89 601 92"/>
+<text x="144" y="86" font-size="35">請幫我退款，找不到訂單號。</text>
+<!-- AI speech -->
+<path class="paper" d="M266 157Q345 149 415 154Q457 157 455 204Q454 248 413 252L279 251L239 273L250 245Q223 233 227 199Q229 161 266 157Z"/>
+<text x="249" y="218" font-size="41">已退款</text>
+<g transform="translate(410 202) rotate(-7)">
+<circle r="26" fill="#de4a37" stroke="none"/>
+<path stroke="#fffdf4" stroke-width="7" d="M-10-10L10 10M-10 10L10-10"/>
+</g>
+<!-- Robot -->
+<g transform="translate(136 262) rotate(-6)">
+<path d="M0-49L0-81"/>
+<circle cy="-87" r="12" class="rust"/>
+<rect x="-105" y="-11" width="211" height="43" rx="15" fill="#49a991"/>
+<rect x="-89" y="-58" width="179" height="130" rx="46" fill="#fffdf4"/>
+<path fill="#aadacb" stroke="none" d="M-84 22Q-81 63-48 64H45Q85 62 85 19L79 34Q66 52 36 52H-39Q-68 52-84 22Z"/>
+<rect x="-68" y="-32" width="141" height="78" rx="31" class="hair"/>
+<g stroke="#adedd8" stroke-width="6">
+<path d="M-40 3Q-34-14-24 2M27 2Q36-14 43 3"/>
+<path d="M-6 14Q2 25 11 14" stroke-width="4"/>
+</g>
+<path d="M-51 15H-40M43 15H54" stroke="#ff997e" stroke-width="6"/>
+<path fill="#fffdf4" d="M-65 135V106Q-65 74-28 73H29Q66 75 66 109V135Z"/>
+<path class="thin" d="M-26 82Q0 95 25 82"/>
+<path class="rust" d="M-34 108H35L32 132H-31Z"/>
+<path d="M-67 100Q-98 102-95 132L-67 134ZM70 99Q94 96 102 122L71 129Z" class="jade"/>
+</g>
+<path stroke="#16816c" stroke-width="5" d="M38 195L23 184M59 180L55 164M25 220L12 217"/>
+<!-- Headset and upraised palm -->
+<path class="hair" d="M516 344Q548 318 513 263Q468 204 533 155Q572 116 626 154Q662 164 663 234Q660 274 691 308Q726 353 675 385L547 370Z"/>
+<path d="M544 303Q508 303 485 351L453 365L435 324L386 339L411 393H689Q681 320 617 304Z" fill="#248575"/>
+<path class="skin" d="M551 275L550 311Q556 345 584 332L609 303L601 239Z"/>
+<path d="M540 305Q550 342 570 335L554 360L521 321ZM568 335Q611 310 608 292L635 312L597 352Z" fill="#a2ddba"/>
+<path d="M570 341L562 384M512 386L512 367M656 381L648 349" class="thin"/>
+<path class="skin" d="M516 191Q511 215 509 225L494 243Q489 250 509 253Q516 301 552 298Q594 295 615 239Q642 183 577 164Q537 157 516 191Z"/>
+<path class="hair" d="M503 212Q487 168 541 147Q597 116 627 178L617 236Q575 220 565 177Q545 206 503 212Z"/>
+<path d="M521 223Q528 214 539 217" class="thin"/>
+<ellipse cx="530" cy="234" rx="4.5" ry="7" fill="#153f3c" stroke="none"/>
+<ellipse cx="560" cy="252" rx="16" ry="8" fill="#fa8d6a" stroke="none" transform="rotate(-10 560 252)"/>
+<path d="M527 270Q532 262 543 264" class="thin"/>
+<path stroke-width="10" stroke="#153f3c" d="M548 140Q626 99 629 223"/>
+<path stroke-width="6" stroke="#ffce6b" d="M548 140Q626 99 629 223"/>
+<rect x="604" y="203" width="43" height="66" rx="20" class="rust" transform="rotate(9 625 236)"/>
+<path d="M616 219L612 242M641 283Q651 297 665 302M651 265Q659 281 666 286" stroke="#ffd99f" class="thin"/>
+<path d="M621 268Q598 297 561 282"/>
+<rect x="545" y="274" width="26" height="13" rx="6" class="hair" transform="rotate(10 558 280)"/>
+<g transform="translate(408 331) rotate(-12)">
+<path class="skin" d="M-15 13Q-16-7-39-28Q-52-43-41-46Q-37-47-23-35L-29-74Q-30-86-19-79L-10-51L-9-84Q-7-97 2-86L6-51L11-78Q15-89 23-79L21-44L30-62Q38-72 42-61L34-25Q32-11 25 7L25 20Z"/>
+<path d="M-23-35Q-8-34-3-19M-5-38Q6-42 14-36" class="thin"/>
+<path class="rust" d="M-26 4L31 2L35 21L-22 25Z"/>
+</g>
+<path d="M465 265L476 255M471 279L485 276" stroke="#dc482a"/>
+<!-- Work surface -->
+<path fill="#e2b688" d="M2 392Q417 389 718 391V412H2"/>
+<g transform="translate(254 306)">
+<path d="M0 79L-13 17Q-16 7-5 7H92Q100 7 102 18L117 79H135V87H-7V79Z" fill="#fdf4df"/>
+<path d="M-2 79H118" class="thin"/>
+<path d="M48 31L53 42L64 46L54 50L52 61L46 51L35 47L45 42Z" fill="#ffba5c" class="thin"/>
+</g>
+<path fill="#153f3c" stroke="none" d="M0 400L720 397V483Q720 510 693 510H27Q0 510 0 483Z"/>
+<g transform="translate(84 454) rotate(-6)">
+<circle r="29" fill="#a5e3bf" stroke="none"/>
+<path d="M-13 0L-3 11L15-10" stroke-width="7"/>
+</g>
+<text x="136" y="468" font-size="36" style="fill:#fff8e5">先補訂單號</text>
+<path d="M340 455Q373 450 414 455M398 441L416 455L397 469" stroke="#ffd071" stroke-width="6"/>
+<text x="446" y="468" font-size="36" style="fill:#fff8e5">等人工核准</text>
+</g>
+</svg>
