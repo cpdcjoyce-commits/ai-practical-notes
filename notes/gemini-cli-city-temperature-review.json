@@ -1,0 +1,345 @@
+{
+  "id": "gemini-cli-city-temperature-review",
+  "topicKey": "gemini-cli-city-temperature-review",
+  "aliases": [
+    "Gemini CLI 氣溫資料分析",
+    "Open-Meteo 年均溫",
+    "ERA5 完整年份驗收"
+  ],
+  "title": "用 Gemini CLI 做城市氣溫筆記：先查完整年份，再畫年均溫",
+  "summary": "把一個城市的公開氣溫資料，整理成可重跑的年度表與圖。這份任務書讓 Gemini CLI 協助寫程式、留下原始資料；你用完整年份、單位與來源三道檢查，判斷圖表能不能採用。",
+  "category": "AI 知識管理與研究",
+  "platforms": [
+    "Gemini"
+  ],
+  "cost": "免費額度",
+  "difficulty": "中階",
+  "date": "2026-12-11",
+  "originalDate": "2026-12-09",
+  "updatedDate": "2026-12-11",
+  "costChecked": "2026-12-11",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "Gemini CLI",
+    "資料分析",
+    "Open-Meteo",
+    "ERA5",
+    "氣溫",
+    "科學素養",
+    "圖解"
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-11",
+    "score": 89,
+    "criteria": {
+      "practical": {
+        "score": 22,
+        "reason": "以城市公開氣溫練習資料分析，交付原始JSON、年度CSV、SVG圖與驗收紀錄，適合自學與課堂小專案。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "已讀原文及官方CLI登入、安裝、額度、Open-Meteo歷史API與OpenAPI；明確區分網格再分析、測站與因果，沒有捏造氣溫數值。"
+      },
+      "reproducibility": {
+        "score": 17,
+        "reason": "提供起始指令、固定查詢參數、完整Prompt與365/366天驗收規則；完整Gemini CLI資料流程未實測，保留此限制。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "2026-12-11查核Google個人登入免費額度與Open-Meteo非商業速率限制及長區間折算，未要求付費API或加購。"
+      },
+      "visual": {
+        "score": 9,
+        "reason": "兩張原創方法圖解分別交代任務邊界與通過/失敗分支，搭配驗收比較表；以720與320像素檢視文字、方向與框線。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "先說明能得到的成果，再以任務圖、執行步驟、可複製任務書與採用判準帶讀，白話解釋再分析且不堆砌科學結論。"
+      }
+    }
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "把城市觀察變成可重跑的小專案",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "kdnuggets-science-projects",
+        "gemini-cli-install",
+        "gemini-cli-auth",
+        "open-meteo-history"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "適合想練習 AI 輔助資料分析的學生、教師與自學者。本例選台北附近的一個示範座標（25.03, 121.56），觀察 1991–2025 年的每日平均氣溫；目標是學會取得、檢查與呈現資料，尚未產生任何氣溫結果。"
+    },
+    {
+      "type": "image",
+      "src": "assets/gemini-city-temperature-brief.svg",
+      "alt": "城市氣溫任務圖解，固定地圖座標、1991至2025完整年份及ERA5模型，沒有實測數據。",
+      "caption": "先把問題寫清楚：同一地點、同一模型、完整年份。圖為本筆記的方法示意。",
+      "credit": "AI 實戰筆記原創 SVG 圖解",
+      "license": "CC BY 4.0",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "kdnuggets-science-projects",
+        "open-meteo-history"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        "準備可登入 Gemini CLI 的個人 Google 帳號、網路、Node.js 20 以上與本機 Python 3。公司或學校帳號的 Cloud 專案與授權流程可能不同，本篇使用個人帳號路徑。",
+        "Open-Meteo 提供的是網格再分析：結合觀測與模型重建天氣。回傳網格座標可能與輸入座標不同，不能標成特定測站或代表整座城市。",
+        "資料期間停在 2025-12-31，因為查核日 2026-12-11 尚未走完 2026 年。跨年比較明確指定 ERA5，避免任由預設 Best Match 混接模型。"
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "先驗資料，再讓代理畫圖",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "gemini-cli-install",
+        "gemini-cli-auth",
+        "open-meteo-history",
+        "open-meteo-openapi"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "建立獨立練習資料夾",
+          "text": "先依官方安裝頁裝妥 Gemini CLI，再執行下方指令。進入空白資料夾後啟動 gemini，選 Sign in with Google，以個人帳號完成登入。"
+        },
+        {
+          "title": "貼任務書，核對代理的計畫",
+          "text": "使用下一節的完整 Prompt，先檢查座標、年份、ERA5、Asia/Taipei 與攝氏單位；確認只在目前資料夾寫檔，並閱讀代理請求執行的命令再決定。"
+        },
+        {
+          "title": "保留原始資料與查詢記錄",
+          "text": "讓程式先存 raw.json，再產生 daily.csv 與逐年的驗收結果。發生 HTTP、配額或資料問題時留下錯誤並停止，不讓代理改用虛構資料完成圖表。"
+        },
+        {
+          "title": "通過檢查後才看圖",
+          "text": "所有年份合格才計算年均溫，輸出 annual.csv 與 annual.svg。以本篇的驗收表核對資料列、圖軸及來源；需要重跑時優先讀取已保存的 raw.json。"
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "label": "在終端機建立工作資料夾（已安裝 Gemini CLI）",
+      "text": "mkdir city-temperature\ncd city-temperature\ngemini"
+    },
+    {
+      "type": "image",
+      "src": "assets/gemini-city-temperature-check.svg",
+      "alt": "每日資料先保存，核對日期完整、每日有效值及365或366天；任何失敗則停止，全部通過才計算年均溫並人工核對圖表。",
+      "caption": "「停止」也是正確結果。這是本筆記採用的嚴格練習規則，並非宣稱所有科學研究都必須使用相同缺值門檻。",
+      "credit": "AI 實戰筆記原創 SVG 圖解",
+      "license": "CC BY 4.0",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "open-meteo-history",
+        "open-meteo-openapi",
+        "kdnuggets-science-projects"
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "example",
+      "text": "可直接貼給 Gemini CLI 的任務書",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "kdnuggets-science-projects",
+        "open-meteo-history",
+        "open-meteo-openapi",
+        "open-meteo-pricing"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "以下是原創練習 Prompt。它指定資料與交付規格，實際程式仍須由你檢查；本文未執行 Gemini CLI 下載、計算或繪圖，不能把預期檔案當成已完成的成果。"
+    },
+    {
+      "type": "code",
+      "label": "公開氣溫資料分析 Prompt",
+      "text": "請在目前的 city-temperature 資料夾建立一個可重跑的 Python 3 專案，只用標準庫。\n用途：個人非商業學習，整理台北附近示範座標的年均溫。先列計畫，確認後再執行。\n\n資料只從 https://archive-api.open-meteo.com/v1/archive 取得。\n固定參數：\nlatitude=25.03\nlongitude=121.56\nstart_date=1991-01-01\nend_date=2025-12-31\ndaily=temperature_2m_mean\nmodels=era5\ntimezone=Asia/Taipei\ntemperature_unit=celsius\n\n請寫 analysis.py：\n1. 先保存原始 raw.json、查詢URL、取得時間、回傳座標與時區；已有raw.json就優先使用，不重複下載。\n2. 設定連線逾時；HTTP/配額/JSON錯誤就停止，不能換付費端點或無限重試。\n3. 檢查 daily.time 與 daily.temperature_2m_mean 等長，日期唯一且恰好覆蓋指定起訖日；確認 daily_units.temperature_2m_mean 是 °C。\n4. 每年日期集合須等於該年全部日曆日期；平年365天、閏年366天。每個溫度都須為有效有限數字。不可補值或默默略過缺漏。\n5. 先輸出 daily.csv 與 validation.csv；有問題列出年份、日期、原因並停止。不得用人造數值補成成功圖表。\n6. 全部通過後，按年對每日平均氣溫取算術平均，寫 annual.csv，欄位 year,valid_days,mean_temp_c；全年平均前不得先四捨五入。\n7. 依真實 annual.csv 產生 annual.svg：橫軸年份、縱軸年均溫°C、清楚刻度、資料期間及模型。使用實際數據，不產生示意走勢；不估計因果、不預測未來。\n8. 保存 README.md，記錄執行方法、Python版本、查詢參數、回傳網格座標、平均方法與驗收結果。\n9. 圖及README標註來源Open-Meteo、ERA5/ECMWF與CC BY 4.0連結；註明本專案做了年度彙整。\n10. 完成後列出真正寫出的檔案與未完成事項；沒有執行成功的部分明說未完成。\n\n若API拒絕長區間或有缺值，先回報具體錯誤與可選處理方案，等我決定。不要自動擴充資料來源、購買服務或讀取其他資料夾。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "outcome",
+        "limits"
+      ],
+      "text": "採用圖表前，對照這張驗收表",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "open-meteo-history",
+        "open-meteo-openapi",
+        "kdnuggets-science-projects"
+      ]
+    },
+    {
+      "type": "table",
+      "caption": "預期輸出與退回條件｜下列為檢查規則，非實測結果",
+      "headers": [
+        "檢查項目",
+        "可以往下用",
+        "先退回處理"
+      ],
+      "rows": [
+        [
+          "完整年份",
+          "1991–2025 共35列年度結果，每年365或366個有效日值。",
+          "少一年、日期重複或任何日值缺漏；未結束的2026年被加入。"
+        ],
+        [
+          "數值與圖軸",
+          "annual.csv 與圖的年份、攝氏單位一致；抽查一年的每日資料重新平均可對上。",
+          "圖使用日最高溫、不同單位、任意補值，或看不到數據來源。"
+        ],
+        [
+          "成果說法",
+          "描述這個網格、這段期間資料呈現的變化，清楚交代方法與限制。",
+          "把網格寫成測站，把單一地點當全球結論，或從折線直接推斷原因。"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期得到程式、原始資料、驗收表、年度表與圖，方便下次沿用相同方法。年度平均會掩蓋季節差異與極端高溫；本專案不能回答熱浪風險、健康安全或某項政策是否造成變化。需要正式氣候結論時，應再對照氣象機構的測站與專業分析。"
+    },
+    {
+      "type": "heading",
+      "section": "cost",
+      "text": "免費額度怎麼用，什麼情況先停下",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "gemini-cli-pricing",
+        "gemini-cli-auth",
+        "open-meteo-pricing",
+        "python-license"
+      ]
+    },
+    {
+      "type": "table",
+      "caption": "費用查核：2026-12-11｜此流程限個人非商業練習",
+      "headers": [
+        "項目",
+        "本篇使用方式",
+        "限制"
+      ],
+      "rows": [
+        [
+          "Gemini CLI",
+          "使用個人Google帳號的Gemini Code Assist免費額度。",
+          "官方列每日最多1,000次模型請求；一項任務可能消耗多次。額度用完先停止，使用 /stats model 查看；不切換付費API。"
+        ],
+        [
+          "Open-Meteo",
+          "免費歷史API，不需要API key。",
+          "免費限非商業，600次/分、5,000次/時、10,000次/日、300,000次/月；長於兩週的查詢會折算多次用量，35年下載不能當成只用一次。"
+        ],
+        [
+          "本機Python",
+          "使用開源Python與標準庫處理CSV、JSON及SVG。",
+          "仍需自己的電腦、網路與磁碟空間；不用雲端付費運算或額外付費套件。"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "分享圖表時，保留 Open-Meteo 與資料來源標示、CC BY 4.0 連結，以及已做年度彙整的說明。資料可再利用的授權，與免費 API 的非商業使用條件是兩回事；公司正式用途須另確認服務方案，不能沿用本篇的免費前提。"
+    },
+    {
+      "type": "callout",
+      "title": "查核與實作範圍",
+      "text": "原始文章發布於2026-12-09；本文於2026-12-11查核官方資料。圖解是方法示意，尚未跑完Gemini CLI氣溫分析，也沒有可引用的實測溫度或趨勢。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "kdnuggets-science-projects",
+      "title": "KDnuggets｜5 Science Projects You Can Run with AI Agents",
+      "url": "https://www.kdnuggets.com/5-science-projects-you-can-run-with-ai-agents",
+      "checked": "2026-12-11",
+      "published": "2026-12-09",
+      "role": "original"
+    },
+    {
+      "id": "gemini-cli-install",
+      "title": "Gemini CLI｜Installation, execution, and releases",
+      "url": "https://geminicli.com/docs/get-started/installation/",
+      "checked": "2026-12-11",
+      "role": "official"
+    },
+    {
+      "id": "gemini-cli-auth",
+      "title": "Gemini CLI｜Authentication setup",
+      "url": "https://geminicli.com/docs/get-started/authentication/",
+      "checked": "2026-12-11",
+      "role": "official"
+    },
+    {
+      "id": "gemini-cli-pricing",
+      "title": "Gemini CLI｜Quotas and pricing",
+      "url": "https://geminicli.com/docs/resources/quota-and-pricing/",
+      "checked": "2026-12-11",
+      "role": "official"
+    },
+    {
+      "id": "open-meteo-history",
+      "title": "Open-Meteo｜Historical Weather API",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "checked": "2026-12-11",
+      "role": "official"
+    },
+    {
+      "id": "open-meteo-openapi",
+      "title": "Open-Meteo 官方｜Historical Weather API OpenAPI 定義",
+      "url": "https://github.com/open-meteo/open-meteo/blob/main/openapi/historical-weather.yml",
+      "checked": "2026-12-11",
+      "role": "official"
+    },
+    {
+      "id": "open-meteo-pricing",
+      "title": "Open-Meteo｜Pricing、免費用途與資料授權",
+      "url": "https://open-meteo.com/en/pricing",
+      "checked": "2026-12-11",
+      "role": "official"
+    },
+    {
+      "id": "python-license",
+      "title": "Python 官方｜History and License",
+      "url": "https://docs.python.org/3/license.html",
+      "checked": "2026-12-11",
+      "role": "official"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-11",
+      "summary": "建立城市氣溫分析的Gemini CLI任務書，加入固定ERA5模型、完整年份驗收、兩張方法圖解、輸出比較表及免費額度邊界；未宣稱實測結果。",
+      "sourceIds": [
+        "kdnuggets-science-projects",
+        "gemini-cli-install",
+        "gemini-cli-auth",
+        "gemini-cli-pricing",
+        "open-meteo-history",
+        "open-meteo-openapi",
+        "open-meteo-pricing",
+        "python-license"
+      ]
+    }
+  ]
+}

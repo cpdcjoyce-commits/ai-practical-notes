@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="790" viewBox="0 0 720 790" lang="zh-Hant" role="img" aria-labelledby="title desc">
+<title id="title">把城市氣溫問題交給代理，先交代資料規則</title>
+<desc id="desc">上方城市與讀者提出觀察問題；下方三張任務卡固定地點、完整年份與ERA5模型。這是工作方法圖解，沒有實測溫度或趨勢。</desc>
+<defs><pattern id="dot" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#25493e" opacity=".12"/></pattern></defs>
+<rect width="720" height="790" rx="22" fill="#fbf5e7"/><rect width="720" height="790" rx="22" fill="url(#dot)"/>
+<g stroke="#25493e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M34 27 Q320 21 684 28 L688 261 Q364 268 32 260Z" fill="#fffdf7"/>
+<path d="M58 235V145L99 144V235M111 235V115L160 116V235M174 235V162L207 161V235" fill="#dbeadf"/>
+<path d="M124 133H146M124 153H146M124 174H146M68 166H88M68 187H88M56 236H218" fill="none"/>
+<circle cx="170" cy="83" r="26" fill="#f7cf7b"/>
+<path d="M253 65 Q440 60 653 67L653 175L431 175L404 199L405 176L253 177Z" fill="#e2f0e6"/>
+<path d="M356 284L356 322M344 310L356 323L369 310" fill="none"/>
+<path d="M35 344 Q320 340 683 344L685 463L33 462Z" fill="#fffdf7"/>
+<path d="M35 481 Q320 477 683 481L685 600L33 599Z" fill="#e2f0e6"/>
+<path d="M35 618 Q320 614 683 618L685 737L33 736Z" fill="#fffdf7"/>
+<circle cx="88" cy="401" r="31" fill="#f7cf7b"/><circle cx="88" cy="538" r="31" fill="#f7cf7b"/><circle cx="88" cy="675" r="31" fill="#f7cf7b"/>
+</g>
+<g font-family="'Noto Sans CJK TC','Microsoft JhengHei',sans-serif" fill="#183f35" font-weight="700" font-size="31">
+<text x="277" y="111">「想看長期氣溫，</text><text x="277" y="153">該怎麼查資料？」</text>
+<text x="245" y="238" font-size="27">先做可重跑的觀察筆記</text>
+<text x="78" y="412">1</text><text x="144" y="392">固定一個地圖座標</text><text x="144" y="436" font-size="27" font-weight="500">不是整座城市的每一個角落</text>
+<text x="78" y="549">2</text><text x="144" y="529">只用已結束的完整年份</text><text x="144" y="573" font-size="27" font-weight="500">本例設定：1991–2025 年</text>
+<text x="78" y="686">3</text><text x="144" y="666">同一模型，才方便比較</text><text x="144" y="710" font-size="27" font-weight="500">明確指定 ERA5，再查缺值</text>
+<text x="40" y="773" font-size="24" font-weight="500">方法圖解｜沒有繪製或宣稱任何氣溫結果</text>
+</g></svg>

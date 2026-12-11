@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1040" viewBox="0 0 720 1040" lang="zh-Hant" role="img" aria-labelledby="title desc">
+<title id="title">從每日資料走到年度圖的驗收流程</title>
+<desc id="desc">下載公開每日資料並保存原始回應，逐年核對日期、365或366天及數值。任一年缺漏或重複就停止，不補造；所有年份合格才計算並輸出年度表及圖，最後人工抽查與標註來源。</desc>
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#25493e" stroke-width="1.5"/></marker><pattern id="dot" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#25493e" opacity=".12"/></pattern></defs>
+<rect width="720" height="1040" rx="22" fill="#fbf5e7"/><rect width="720" height="1040" fill="url(#dot)"/>
+<g stroke="#25493e" stroke-width="3" stroke-linejoin="round" fill="#fffdf7">
+<path d="M36 95Q350 90 683 95L685 218L34 217Z"/>
+<path d="M36 271Q350 266 683 271L685 438L34 437Z" fill="#e2f0e6"/>
+<path d="M35 522Q170 517 339 523L340 704L34 704Z" fill="#fce4d8"/>
+<path d="M380 522Q520 517 684 523L685 704L379 704Z" fill="#dceee3"/>
+<path d="M380 795Q520 789 684 795L685 967L379 967Z"/>
+<g fill="none" marker-end="url(#arr)"><path d="M360 220V261"/><path d="M186 439V509"/><path d="M533 439V509"/><path d="M533 706V781"/></g>
+</g>
+<rect x="52" y="456" width="216" height="41" fill="#fbf5e7"/><rect x="421" y="456" width="183" height="41" fill="#fbf5e7"/>
+<g font-family="'Noto Sans CJK TC','Microsoft JhengHei',sans-serif" fill="#183f35" font-size="31" font-weight="700">
+<text x="37" y="55" font-size="34">資料先過關，圖才有意義</text>
+<text x="62" y="139">輸入：公開每日平均氣溫</text><text x="62" y="184" font-size="28" font-weight="500">保存原始 JSON、查詢參數與日期</text>
+<text x="62" y="316">逐年核對三件事</text><text x="62" y="361" font-size="28" font-weight="500">日期完整且不重複；365／366 天</text><text x="62" y="406" font-size="28" font-weight="500">每日數值皆有效，單位都是 °C</text>
+<text x="60" y="491" font-size="27">任何一項失敗</text><text x="430" y="491" font-size="27">全部通過</text>
+<text x="61" y="568">停止，不補造</text><text x="61" y="616" font-size="28" font-weight="500">列出問題日期</text><text x="61" y="658" font-size="28" font-weight="500">與失敗原因</text>
+<text x="404" y="568">計算年均溫</text><text x="404" y="616" font-size="28" font-weight="500">輸出年度表</text><text x="404" y="658" font-size="28" font-weight="500">再畫真實數據圖</text>
+<text x="404" y="842">人工抽查</text><text x="404" y="887" font-size="28" font-weight="500">核對表、圖、來源</text><text x="404" y="932" font-size="28" font-weight="500">保留分析限制</text>
+<text x="38" y="824" font-size="27">缺資料 ≠ 沒變化</text><text x="38" y="868" font-size="27">有圖表 ≠ 已解釋原因</text>
+<text x="37" y="1017" font-size="24" font-weight="500">本筆記的方法示意｜實際溫度必須來自成功取得的資料</text>
+</g></svg>

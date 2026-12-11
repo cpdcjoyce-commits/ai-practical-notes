@@ -1,0 +1,386 @@
+{
+  "id": "gemini-notebook-comic-instructions",
+  "topicKey": "gemini-notebook-comic-instructions",
+  "aliases": [
+    "Gemini Notebook 漫畫說明",
+    "Gemini Notebook Comic",
+    "借用規則漫畫",
+    "知識圖解漫畫"
+  ],
+  "title": "用 Gemini Notebook 把借用規則畫成漫畫，讓新人看懂例外怎麼辦",
+  "summary": "把一份借用規則轉成「借走前、歸還時、來不及歸還」三段漫畫，讓第一次借設備的人知道要做什麼。本篇提供可貼入的虛構來源、漫畫 Prompt 與逐格核對表，教你保留容易被畫面省略的配件、期限和例外。",
+  "category": "AI 知識管理與研究",
+  "platforms": [
+    "Gemini"
+  ],
+  "cost": "免費額度",
+  "difficulty": "入門",
+  "date": "2026-12-11",
+  "updatedDate": "2026-12-11",
+  "originalDate": "2026-12-08",
+  "costChecked": "2026-12-11",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "Gemini Notebook",
+    "Comic",
+    "漫畫教學",
+    "工作交接",
+    "規則圖解"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": "use",
+      "text": "讓新人先看懂，什麼時候要找人確認",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "google-gemini-notebook-comic",
+        "google-notebook-comic-help"
+      ]
+    },
+    {
+      "type": "image",
+      "src": "assets/gemini-notebook-comic-loan.svg",
+      "alt": "原創三格情境圖，借設備前登記歸還日並點收，歸還時請管理者確認，來不及歸還要事先聯絡且不能自行展延",
+      "caption": "這是本站繪製的分鏡示意，採用下文的虛構借用規則。三段情節是編輯目標，並非產品保證的頁數或實際生成結果。",
+      "credit": "AI 實戰筆記原創圖解",
+      "license": "本站原創，授權隨本文刊載",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "google-gemini-notebook-comic",
+        "google-notebook-comic-help"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Gemini Notebook 的 Comic 可把筆記本來源轉成漫畫，並讓你調整風格、語言、格式與長度。適合用在設備借用、活動報到或新手操作說明等有明確人物與動作的內容。本篇以共享相機為例，將正常流程和「趕不上期限」的情況一起交代。"
+    },
+    {
+      "type": "callout",
+      "title": "先保留規則，再設計故事",
+      "text": "漫畫可以幫助讀者理解順序，正式規則仍應一起保留。不要為了讓故事順暢，省略點收、等待確認等條件，或加上原文沒有的罰款與展延規定。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "requirements",
+        "cost"
+      ],
+      "text": "先確認帳號能用，再看這次會消耗多少額度",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "google-notebook-availability",
+        "google-notebook-plans",
+        "google-notebook-usage-limits",
+        "google-notebook-output-language"
+      ]
+    },
+    {
+      "type": "table",
+      "caption": "開始前的帳號與費用條件，2026-12-11 查核",
+      "headers": [
+        "檢查項目",
+        "官方已確認內容",
+        "本篇做法"
+      ],
+      "rows": [
+        [
+          "帳號與地區",
+          "網頁版需登入 Google 帳號，台灣列於支援地區。需符合所在地年齡規定，部分功能可能有額外年齡限制。",
+          "使用自己可正常登入、且 Studio 出現 Comic 的帳號。本文採電腦網頁版。"
+        ],
+        [
+          "免費使用",
+          "個人 Gmail 帳號可免費開始，無 AI 方案使用標準額度。漫畫生成亦受用量限制。",
+          "先在既有標準額度內練習，不需要付費 API。若入口或額度不可用，先查帳號顯示及官方說明。"
+        ],
+        [
+          "額度計算",
+          "依提示複雜度、使用的功能等計算，通常每五小時恢復，仍有每週上限。Studio 會顯示預估 AI 用量。",
+          "生成前看預估用量，右上 Settings → Usage 可查看。沒有可保證的固定免費漫畫篇數。"
+        ],
+        [
+          "公司或學校帳號",
+          "功能依授權方案而異，且組織管理員須啟用存取。",
+          "使用前確認管理員開放及資料處理規定，不把個人帳號條件套用到組織帳號。"
+        ]
+      ],
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "google-notebook-availability",
+        "google-notebook-plans",
+        "google-notebook-usage-limits"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "準備一份你有權使用、版本明確的短說明即可。這次直接採下文虛構來源，不需上傳真實人名、借用紀錄或設備序號。官方網頁輸出語言清單包含繁體中文，但各功能語言選項可能不同，漫畫設定仍以目前介面提供的選項為準。"
+    },
+    {
+      "type": "callout",
+      "title": "額度用完可以稍後生成",
+      "text": "網頁版支援 Generate later。這會延後處理，並不保證立即完成。若選擇等待，先確認目前顯示的恢復時間及每週上限，本篇不需要升級訂閱。"
+    },
+    {
+      "type": "heading",
+      "section": "example",
+      "text": "可直接貼入的來源與漫畫指令",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "google-notebook-add-sources",
+        "google-notebook-comic-help"
+      ]
+    },
+    {
+      "type": "code",
+      "label": "虛構來源，標題可用「共享相機借用規則」",
+      "text": "共享相機借用規則｜虛構教學資料\n\n1. 借用前登記預計歸還日，並點收相機一台、充電器一個。\n2. 歸還時把相機與充電器一同交給管理者。管理者點收完成後，才算完成歸還。\n3. 如果無法如期歸還，必須在原歸還期限前聯絡管理者、說明原因並等候回覆。尚未得到確認前，不可自行視為已獲准展延。\n\n本例沒有設定實際日期、罰款、聯絡方式或可展延天數。"
+    },
+    {
+      "type": "code",
+      "label": "在筆記本 Chat 使用的漫畫 Prompt",
+      "text": "請根據筆記本來源「共享相機借用規則」，生成給第一次借設備的成年人閱讀的教學漫畫。\n\n用三段情節說明借走前、如期歸還、來不及歸還。角色是一位借用者和一位管理者，人物造型保持一致，採簡潔手繪風，使用繁體中文短句。\n\n必須保留的資訊\n- 借用前先登記預計歸還日，點收相機一台與充電器一個。\n- 歸還時兩樣物品一起交回，管理者點收後才算完成。\n- 無法如期歸還時，在原期限前聯絡管理者，說明原因並等候回覆。\n- 不可把「已聯絡」畫成「已批准展延」。\n\n畫面與文字都要符合來源，不添加實際日期、罰款、聯絡方式或展延天數。請清楚呈現正常流程和例外情況。每段只保留必要的動作與對話，避免小字塞滿畫面。"
+    },
+    {
+      "type": "paragraph",
+      "text": "三段情節是你希望讀者理解的內容，實際頁數及畫面安排可能不同。即使模型將內容拆成更多格，也要保留相同條件。上方插畫由本站自行繪製，用來說明預期閱讀順序，尚未在 Gemini Notebook 生成或驗收這組 Prompt 的結果。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "從一份來源，走到可檢查的漫畫",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "google-gemini-notebook-comic",
+        "google-notebook-comic-help",
+        "google-notebook-add-sources",
+        "google-notebook-create"
+      ]
+    },
+    {
+      "type": "image",
+      "src": "assets/gemini-notebook-comic-review.svg",
+      "alt": "加入來源後在 Studio 選 Comic，逐格比對原始規則，有錯用 Revise 修改再核對，確認一致才下載並附上規則",
+      "caption": "生成與驗收流程。Revise 後要重新回查來源，下載成品時一併保留規則文字，方便接收者核對。",
+      "credit": "AI 實戰筆記原創圖解",
+      "license": "本站原創，授權隨本文刊載",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "google-gemini-notebook-comic",
+        "google-notebook-comic-help",
+        "google-notebook-add-sources"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "建立筆記本並加入來源",
+          "text": "開啟 notebook.google.com，登入後選 Create new notebook。用 Add sources 加入複製貼上的文字，貼入上述虛構規則，來源標題設為「共享相機借用規則」。確認來源清單內可看到全文。"
+        },
+        {
+          "title": "選擇一個漫畫入口",
+          "text": "一般操作可在 Studio 選 Comic，再選視覺風格、語言、格式與長度。若要直接套用上方詳細指令，也可在這個筆記本的 Chat 貼上 Prompt 要求生成漫畫，官方支援聊天生成。一次練習選一個入口即可，避免重複消耗額度。"
+        },
+        {
+          "title": "確認設定並生成",
+          "text": "若走 Studio 路徑，依畫面選好設定並查看預估用量，再選 Generate now。想在手機上閱讀，可試直式格式。生成可能需要等待，完成後開啟成品逐頁查看。"
+        },
+        {
+          "title": "回到來源逐格核對",
+          "text": "先看相機和充電器是否都有畫出，再讀期限與責任的文字。確認歸還須經管理者點收，例外情節保留「期限前聯絡」與「等候回覆」，不能把通知等同於批准。"
+        },
+        {
+          "title": "修正錯誤頁面",
+          "text": "在 Studio 開啟漫畫後選 Revise，於需要修改的頁面輸入具體修正要求，再選 Generate revised comic。例如可貼下方修訂指令。重新生成後，從頭核對所有頁面與人物、物品的一致性。"
+        },
+        {
+          "title": "下載核對後的成品",
+          "text": "確認內容可用後，在漫畫的 More 選單選 Download。先自行查看下載檔是否清楚，再與原始規則一同交給需要閱讀的人。下載格式以當下介面提供的內容為準。"
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "label": "在 Revise 的頁面提示框使用",
+      "text": "請修改這一頁的歸還例外情節。\n保留借用者在期限前聯絡管理者的畫面，把「已通知，所以自動延長三天」改成「我已說明原因，正在等管理者回覆」。\n刪除三天展延的設定，因為來源未規定展延天數。保持前後頁相同人物與相機造型，其他符合來源的內容維持不變。"
+    },
+    {
+      "type": "heading",
+      "section": "outcome",
+      "text": "看完的人，應該答得出這三個問題",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "google-notebook-comic-help"
+      ]
+    },
+    {
+      "type": "table",
+      "caption": "示意驗收表，用同一份來源檢查內容",
+      "headers": [
+        "讀者應理解的事",
+        "畫面或文字要呈現",
+        "需要退回修改的情況"
+      ],
+      "rows": [
+        [
+          "要還哪些物品？",
+          "相機一台與充電器一個，都需點收。",
+          "畫成只還相機，或隨意增加其他配件。"
+        ],
+        [
+          "何時算歸還完成？",
+          "管理者點收完成後。",
+          "只把設備放在桌上，就標成已完成。"
+        ],
+        [
+          "來不及歸還怎麼辦？",
+          "原期限前聯絡、說明原因並等待回覆。",
+          "自動延期、杜撰罰款，或漏掉等待確認。"
+        ]
+      ],
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "google-notebook-comic-help"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "合格的成品應讓第一次借設備的人說出三個答案，並知道去哪裡查看完整規則。這是本篇設定的驗收目標，沒有量測理解速度或學習成效。若畫面漂亮卻答不出這些問題，就回到分鏡和說明重新調整。"
+    },
+    {
+      "type": "heading",
+      "section": "limits",
+      "text": "圖畫會簡化內容，這幾處要自己補看",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "google-notebook-comic-help",
+        "google-notebook-add-sources",
+        "google-notebook-create",
+        "google-notebook-plans"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        "逐格檢查繁體中文字、人名、數量、物件與箭頭。AI 漫畫可能出現錯誤，提示寫得完整也不能替代核對。",
+        "來源修改後，已生成的 Studio 成品不會自動跟著改。規則更新時，重新生成或修訂漫畫，再確認新舊內容一致。",
+        "用漫畫連結分享時，官方流程先要求分享整個筆記本。筆記本分享會讓對方接觸相關來源與內容，送出前要確認存取範圍。若只需要交付成品，可先下載檔案並另附可分享的規則。",
+        "不要上傳沒有使用權的教材、第三方漫畫或真實私人紀錄。這裡的虛構示例和原創圖解可用來練習，正式資料仍依你的使用權與組織規定處理。"
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "發布與查核資訊",
+      "text": "Google 官方公告刊登於 2026-12-08。本篇於 2026-12-11 查核官方功能、帳號條件與免費額度，採「資料已查核／未實測」。人物、規則、Prompt 和圖解是本站原創教學示意，並未展示 Gemini Notebook 的實際生成畫面或保證輸出。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "google-gemini-notebook-comic",
+      "title": "Google 官方｜Create comics with Gemini Notebook",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/comic/",
+      "checked": "2026-12-11",
+      "published": "2026-12-08",
+      "role": "original_official"
+    },
+    {
+      "id": "google-notebook-comic-help",
+      "title": "Google 說明｜Generate comics in Gemini Notebook",
+      "url": "https://support.google.com/gemininotebook/answer/19048732?hl=zh-Hant",
+      "checked": "2026-12-11",
+      "role": "official"
+    },
+    {
+      "id": "google-notebook-usage-limits",
+      "title": "Google 說明｜Manage your Gemini Notebook usage limits",
+      "url": "https://support.google.com/gemininotebook/answer/17670842?hl=en",
+      "checked": "2026-12-11",
+      "role": "official"
+    },
+    {
+      "id": "google-notebook-plans",
+      "title": "Google 說明｜Learn about Gemini Notebook plans",
+      "url": "https://support.google.com/gemininotebook/answer/16213268?hl=en",
+      "checked": "2026-12-11",
+      "role": "official"
+    },
+    {
+      "id": "google-notebook-add-sources",
+      "title": "Google 說明｜Add or discover new sources for your notebook",
+      "url": "https://support.google.com/gemininotebook/answer/16215270?hl=en",
+      "checked": "2026-12-11",
+      "role": "official"
+    },
+    {
+      "id": "google-notebook-availability",
+      "title": "Google 說明｜Gemini Notebook 帳號與支援地區",
+      "url": "https://support.google.com/gemininotebook/answer/16164461",
+      "checked": "2026-12-11",
+      "role": "official"
+    },
+    {
+      "id": "google-notebook-create",
+      "title": "Google 說明｜Create a notebook in Gemini Notebook",
+      "url": "https://support.google.com/gemininotebook/answer/16206563",
+      "checked": "2026-12-11",
+      "role": "official"
+    },
+    {
+      "id": "google-notebook-output-language",
+      "title": "Google 說明｜Change output language in Gemini Notebook",
+      "url": "https://support.google.com/gemininotebook/answer/16261963",
+      "checked": "2026-12-11",
+      "role": "official"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-11",
+      "summary": "首次建立漫畫式規則教學，提供共享相機借用的虛構來源、生成及逐頁修訂 Prompt、三格情境圖、回查流程與驗收比較表。",
+      "sourceIds": [
+        "google-gemini-notebook-comic",
+        "google-notebook-comic-help",
+        "google-notebook-usage-limits",
+        "google-notebook-plans",
+        "google-notebook-add-sources",
+        "google-notebook-availability",
+        "google-notebook-create",
+        "google-notebook-output-language"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-11",
+    "score": 94,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "聚焦新人理解借用規則與例外，提供完整虛構來源、可複製指令、修正示例及清楚驗收問題。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "親讀官方公告及漫畫、方案、用量、地區與來源文件，保留官方發布日期，將自製插畫和未實測結果清楚區分。"
+      },
+      "reproducibility": {
+        "score": 19,
+        "reason": "操作涵蓋來源建立、Studio 或 Chat 入口、生成、Revise、下載及核對，未假設特定檔案格式或保證頁數。"
+      },
+      "cost": {
+        "score": 10,
+        "reason": "官方確認個人帳號可免費開始、標準計算量額度及五小時與每週限制，無須付費 API 或升級。"
+      },
+      "visual": {
+        "score": 9,
+        "reason": "三格情境圖與有回查分支的驗收流程皆為原創 SVG，320 與 720 像素實際渲染檢視，另有一致欄位比較表。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "圖解先呈現正常及例外情況，再說明帳號、輸入、操作與驗收，短段落並保留必要介面名稱。"
+      }
+    }
+  }
+}

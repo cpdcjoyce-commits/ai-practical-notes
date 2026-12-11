@@ -1,5 +1,1109 @@
 window.AI_NOTES = [
   {
+    "id": "gemini-poster-local-editing",
+    "topicKey": "gemini-poster-local-editing",
+    "aliases": [
+      "Gemini 海報修圖",
+      "Nano Banana 3 局部編輯",
+      "Gemini 逐輪圖片修改"
+    ],
+    "title": "用 Gemini 改小店海報：日期先改對，商品細節逐輪保留",
+    "summary": "活動延期時，先把海報日期改正，再逐項調整背景與配色。這篇用可下載的原創練習圖，示範 Gemini 的選區編輯、兩段可複製指令，以及每輪都能照著核對的交稿清單。",
+    "category": "AI 簡報與設計",
+    "platforms": [
+      "Gemini"
+    ],
+    "cost": "免費額度",
+    "difficulty": "入門",
+    "date": "2026-12-11",
+    "originalDate": "2026-12-08",
+    "updatedDate": "2026-12-11",
+    "costChecked": "2026-12-11",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "Nano Banana 3",
+      "海報修圖",
+      "局部編輯",
+      "圖片編輯",
+      "小店行銷"
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-11",
+      "score": 94,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "聚焦活動延期與海報換背景，提供可下載的原創輸入圖、逐輪指令及交稿檢查，讀者可直接套用自己的合法素材。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "親讀兩篇 Google 原文、英文編輯說明、台灣方案及用量說明，區分 Gemini 圖片續編與 API／Flow 的 SVG 功能；一致性只作官方能力描述，不保證結果。"
+        },
+        "reproducibility": {
+          "score": 19,
+          "reason": "由原圖下載、上傳、選區、修改、回復、保存到 Library 接續編輯均有官方對應；具體輸入與驗收條件完整，但未實際登入 Gemini 操作。"
+        },
+        "cost": {
+          "score": 10,
+          "reason": "台灣官方方案確認免費 NT$0／月，搭配運算量及五小時／每週限制；列明免費下載 1K，沒有杜撰每日可改張數或要求付費 API。"
+        },
+        "visual": {
+          "score": 9,
+          "reason": "原創人物情境比較圖、練習海報與有退回分支的流程圖相互對應；實際渲染檢視 320 與 720 像素，修正流程回線與標籤重疊。完整網站版面仍待主流程驗收。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "依用途、練習素材、逐輪操作、費用、交稿與界線安排，將可變與不可變部分放進對照表；從初學者角度重讀，移除模型宣傳與無關功能。"
+        }
+      }
+    },
+    "blocks": [
+      {
+        "type": "heading",
+        "section": "use",
+        "text": "活動延期，先救回這張海報",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "google-nano-banana3-app-20261208",
+          "google-nano-banana3-model-20261208"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "小店已做好活動海報，日期卻需要從 12 月 19 日改成 12 月 20 日。商品圖、店名和版面都想保留；日期確認後，再把背景換成薄荷綠。把需求拆成兩輪，可以清楚判斷是哪一次修改帶動了其他地方。"
+      },
+      {
+        "type": "image",
+        "src": "assets/gemini-poster-review.svg",
+        "alt": "店主逐項核對海報：左側日期為十二月十九日，右側目標為十二月二十日，奶油捲與標題保持相同。",
+        "caption": "本站原創的修改前後目標示意。右圖是想達到的狀態，並非 Gemini 的實際輸出；商品細節是否保留，要在每一輪自行比對。",
+        "credit": "AI 實戰筆記自製圖解",
+        "license": "本站原創，授權讀者閱讀、下載與練習使用",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "google-nano-banana3-app-20261208",
+          "google-nano-banana3-model-20261208"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Google 在 2026 年 12 月 8 日介紹 Nano Banana 3 的局部編輯與多輪修改能力，模型介紹頁於 12 月 9 日更新。本筆記於 12 月 11 日查核官方資料，將功能整理成可照做的海報修改流程，未登入 Gemini 實測。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "requirements",
+          "example"
+        ],
+        "text": "拿這張練習圖，先做一次只改日期",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "google-gemini-image-edit-help",
+          "google-nano-banana3-model-20261208"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "在電腦瀏覽器開啟 gemini.google.com，登入符合使用資格的 Google 帳號。官方說明 Nano Banana 3 與圖片編輯限年滿 18 歲使用，並受支援地區與語言限制。先用個人帳號的免費額度即可；本練習不需要串接 API 或購買服務。"
+      },
+      {
+        "type": "image",
+        "src": "assets/gemini-poster-practice.png",
+        "alt": "可供下載練習的原創暖暖市集海報，畫有奶油捲，活動日期為二〇二六年十二月十九日。",
+        "caption": "練習輸入圖：在電腦上對圖片按右鍵，另存為 PNG，再上傳至 Gemini。店名、商品活動與日期都是虛構示例；圖中已保留練習標示。",
+        "credit": "AI 實戰筆記原創繪製",
+        "license": "本站原創，授權讀者下載、修改及練習使用"
+      },
+      {
+        "type": "paragraph",
+        "text": "也可換成自己擁有權利的海報。先在電腦保留一份原圖，把真正需要改的文字寫清楚；商品照片、人物與商標是否允許上傳和修改，應在操作前確認。下方指令適用於本篇提供的練習海報。"
+      },
+      {
+        "type": "code",
+        "label": "第一輪｜只改日期",
+        "text": "請編輯我上傳的這張海報，只改日期這一處。\n把「2026/12/19」改成「2026/12/20」。\n保留「暖暖市集」「奶油捲限定日」與底部的練習標示。\n奶油捲的外形、線條、顏色、位置，以及海報尺寸和排版都維持原樣。\n不要新增文字、裝飾、價格或其他商品。請輸出修改後的圖片。"
+      },
+      {
+        "type": "code",
+        "label": "第二輪｜日期驗收後，再換背景",
+        "text": "請以目前已確認日期為「2026/12/20」的這一版繼續編輯。\n只把海報大面積的米黃色背景換成柔和薄荷綠，以 #CFE7DD 為目標色。\n保留奶油捲本身的所有顏色、形狀、線條與位置；不要把商品一起染綠。\n保留店名、活動名稱、日期、底部練習標示、文字顏色、尺寸和排版。\n請輸出修改後的圖片。"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "這輪要改",
+          "明確保留",
+          "看什麼才算符合"
+        ],
+        "rows": [
+          [
+            "日期 12/19 → 12/20",
+            "店名、商品、其他文字與版面",
+            "放大看數字，確認只改了指定日期，沒有遺漏或多出筆畫。"
+          ],
+          [
+            "米黃背景 → 薄荷綠",
+            "奶油捲本身及所有文字",
+            "核對背景範圍與商品邊緣；指定色碼是修改目標，仍需檢查實際色彩。"
+          ],
+          [
+            "下一輪可調整標題顏色",
+            "已確認日期、商品與背景",
+            "一次指定一組文字及目標顏色，完成後再與上一版比對。"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "從上傳到下一輪，沿用同一張圖",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "google-gemini-image-edit-help"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "存好原圖，再上傳",
+            "text": "下載上方練習 PNG，在電腦另留原始副本。到 Gemini 上傳這張圖片，確認選對檔案；這張圖就是本次編輯輸入，不需要先另行產生一張海報。"
+          },
+          {
+            "title": "選定日期，縮小修改範圍",
+            "text": "上傳圖片後，可附上第一輪指令送出修改。要使用選區時，點開圖片進入編輯器；官方英文介面提供 Select，可點選或按住選取特定物件與區域，再利用 Describe 描述修改。按鈕名稱可能隨介面語言不同，以帳號當下顯示為準。"
+          },
+          {
+            "title": "比對原圖，確認只改了日期",
+            "text": "把新圖與原圖並排，核對新日期、店名、奶油捲的線條和位置。若有連帶變動，使用編輯器的 Undo 回復，再縮小選區或把修改要求寫得更單純；不要在已變形的商品圖上繼續改背景。"
+          },
+          {
+            "title": "在合格版本上換背景",
+            "text": "第一輪確認後，沿用這張圖選取背景，貼上第二輪指令。完成後與已確認日期的版本比對，特別檢查商品邊緣是否染色、日期是否被改動。"
+          },
+          {
+            "title": "下載，留下可回溯的版本",
+            "text": "滑鼠移到圖片上，選 Download full size 下載。可分別命名為「海報-v1-日期.png」與「海報-v2-背景.png」，並依實際下載副檔名保存；每次都保留上一個合格版本。"
+          },
+          {
+            "title": "隔天接續，從圖片開啟對話",
+            "text": "要繼續修改時，官方說明可在 Library 找到圖片，點開後按圖片下方的 Chat，再輸入新的修改要求。回到已核對過的版本，一次處理一項變更，避免混用未驗收的草稿。"
+          }
+        ]
+      },
+      {
+        "type": "image",
+        "src": "assets/gemini-poster-flow.svg",
+        "alt": "局部修圖驗收流程：保存原圖，選區與單一修改，逐項比對，有連帶變動則復原重改，符合才另存。",
+        "caption": "本篇建議的人工驗收流程。箭頭左側是退回修改路徑，右側是通過後保存的路徑；這是操作方法圖解，不是 Gemini 自動保證的檢查。",
+        "credit": "AI 實戰筆記自製流程圖",
+        "license": "本站原創，授權讀者閱讀、下載與練習使用",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "google-gemini-image-edit-help"
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "cost",
+        "text": "先用免費額度做一張",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "google-gemini-plans-tw",
+          "src-google-gemini-limits-16275805",
+          "google-gemini-image-edit-help"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "費用查核日期為 2026 年 12 月 11 日。台灣官方方案頁列出免費方案 NT$0／月，包含圖片產生與編輯。這篇只操作 Gemini 網頁中的既有功能，不呼叫付費 API，也不要求升級訂閱。"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "項目",
+          "本次可用方式",
+          "要留意的限制"
+        ],
+        "rows": [
+          [
+            "入門費用",
+            "Google 帳號免費方案，NT$0／月",
+            "仍受帳號資格、地區與功能提供狀態限制。"
+          ],
+          [
+            "使用額度",
+            "在帳號當下可用額度內修改",
+            "依運算量計算，工作複雜度與使用功能會影響消耗；官方說明有每 5 小時及每週上限，沒有保證固定每日圖片張數。"
+          ],
+          [
+            "下載尺寸",
+            "免費方案可下載 1K 圖片",
+            "官方說明 Google AI Plus／Pro／Ultra 可下載 2K。本練習不要求訂閱；印刷前另看實際像素與印刷規格。"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "若畫面顯示額度已用完，依服務顯示的恢復時間再操作。把需求拆小有助人工核對，但不代表較省額度；不要把其他 Google 產品的每日張數當成 Gemini 的限制。"
+      },
+      {
+        "type": "heading",
+        "section": "outcome",
+        "text": "四個問題，決定這版能不能交稿",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "google-gemini-image-edit-help",
+          "google-nano-banana3-model-20261208"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期留下原圖、只改日期的版本，以及換背景後的版本。每一版都保留對應指令，出現問題時能回到上一個合格結果。下表是本篇設計的交稿檢查，不代表已產生或測試出任何合格成品。"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "檢查問題",
+          "合格條件",
+          "未符合時怎麼做"
+        ],
+        "rows": [
+          [
+            "日期完全正確嗎？",
+            "是 2026/12/20，沒有錯字、殘影或多餘字元。",
+            "回到前版，只選日期重改；日期未確認前不發布。"
+          ],
+          [
+            "商品仍是原來那個嗎？",
+            "奶油捲形狀、線條、顏色及位置與上一個合格版一致。",
+            "Undo 回復，縮小選區；仍改壞則保留原圖，另用可精準編排的工具修改。"
+          ],
+          [
+            "其餘文字與版面有變嗎？",
+            "店名、活動名稱與練習標示完整，字沒有被遮住或擠出邊界。",
+            "逐項指出差異，一次修正一處，再檢查整張圖。"
+          ],
+          [
+            "下載後仍清楚嗎？",
+            "打開本機檔案核對尺寸，放大確認字與商品邊緣可讀。",
+            "依實際用途調整輸出需求；1K 不等於適合所有印刷尺寸。"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "limits",
+        "text": "可接著修改，仍要留住自己的原圖",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "google-nano-banana3-app-20261208",
+          "google-nano-banana3-model-20261208",
+          "google-gemini-image-edit-help"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Google 說明新版改善局部控制與多輪主體一致性，這是官方功能描述，不能推論每次都會保留每一個像素。人物五官、商品包裝、商標與小字都要逐張檢查；有重要細節改壞，就不要把那一版當正式素材。"
+      },
+      {
+        "type": "paragraph",
+        "text": "這裡的「接續編輯」指在圖片編輯器或原圖對話中繼續修改，並保存每一輪成果。官方模型介紹提到的可編輯文字與 SVG 輸出，對應 API 或 Google Flow；本篇不宣稱 Gemini 網頁下載即可取得可編輯文字圖層或 SVG 原稿。"
+      },
+      {
+        "type": "callout",
+        "title": "圖解示意與查核範圍",
+        "text": "本篇的人物、海報與流程圖均為本站原創，沒有借用官方介面截圖。已閱讀原文與官方操作、費用說明，並渲染檢視圖解的 320／720 像素版本；未實際在 Gemini 產生或修改海報，因此不提供成功率或省時數字。"
+      }
+    ],
+    "sources": [
+      {
+        "id": "google-nano-banana3-app-20261208",
+        "title": "Google：Nano Banana 3 in the Gemini app",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+        "checked": "2026-12-11",
+        "role": "original_official",
+        "published": "2026-12-08"
+      },
+      {
+        "id": "google-nano-banana3-model-20261208",
+        "title": "Google：Introducing Nano Banana 3",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+        "checked": "2026-12-11",
+        "role": "original_official",
+        "published": "2026-12-08"
+      },
+      {
+        "id": "google-gemini-image-edit-help",
+        "title": "Gemini Apps Help：Generate and edit images with Gemini Apps（電腦版）",
+        "url": "https://support.google.com/gemini/answer/14286560?co=GENIE.Platform%3DDesktop\u0026hl=en",
+        "checked": "2026-12-11",
+        "role": "official"
+      },
+      {
+        "id": "google-gemini-plans-tw",
+        "title": "Gemini 台灣：Google AI 方案與訂閱",
+        "url": "https://gemini.google/tw/subscriptions/?hl=zh-TW",
+        "checked": "2026-12-11",
+        "role": "official"
+      },
+      {
+        "id": "src-google-gemini-limits-16275805",
+        "title": "Gemini 應用程式用量限制與升級",
+        "url": "https://support.google.com/gemini/answer/16275805?hl=zh-Hant",
+        "checked": "2026-12-11",
+        "role": "official"
+      }
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-11",
+        "summary": "首次整理 Gemini 局部海報修圖流程，加入原創可下載練習海報、人物比較圖、日期與背景指令、退回重改流程及免費額度與下載限制。",
+        "sourceIds": [
+          "google-nano-banana3-app-20261208",
+          "google-nano-banana3-model-20261208",
+          "google-gemini-image-edit-help",
+          "google-gemini-plans-tw",
+          "src-google-gemini-limits-16275805"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gemini-notebook-comic-instructions",
+    "topicKey": "gemini-notebook-comic-instructions",
+    "aliases": [
+      "Gemini Notebook 漫畫說明",
+      "Gemini Notebook Comic",
+      "借用規則漫畫",
+      "知識圖解漫畫"
+    ],
+    "title": "用 Gemini Notebook 把借用規則畫成漫畫，讓新人看懂例外怎麼辦",
+    "summary": "把一份借用規則轉成「借走前、歸還時、來不及歸還」三段漫畫，讓第一次借設備的人知道要做什麼。本篇提供可貼入的虛構來源、漫畫 Prompt 與逐格核對表，教你保留容易被畫面省略的配件、期限和例外。",
+    "category": "AI 知識管理與研究",
+    "platforms": [
+      "Gemini"
+    ],
+    "cost": "免費額度",
+    "difficulty": "入門",
+    "date": "2026-12-11",
+    "updatedDate": "2026-12-11",
+    "originalDate": "2026-12-08",
+    "costChecked": "2026-12-11",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "Gemini Notebook",
+      "Comic",
+      "漫畫教學",
+      "工作交接",
+      "規則圖解"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": "use",
+        "text": "讓新人先看懂，什麼時候要找人確認",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "google-gemini-notebook-comic",
+          "google-notebook-comic-help"
+        ]
+      },
+      {
+        "type": "image",
+        "src": "assets/gemini-notebook-comic-loan.svg",
+        "alt": "原創三格情境圖，借設備前登記歸還日並點收，歸還時請管理者確認，來不及歸還要事先聯絡且不能自行展延",
+        "caption": "這是本站繪製的分鏡示意，採用下文的虛構借用規則。三段情節是編輯目標，並非產品保證的頁數或實際生成結果。",
+        "credit": "AI 實戰筆記原創圖解",
+        "license": "本站原創，授權隨本文刊載",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "google-gemini-notebook-comic",
+          "google-notebook-comic-help"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Gemini Notebook 的 Comic 可把筆記本來源轉成漫畫，並讓你調整風格、語言、格式與長度。適合用在設備借用、活動報到或新手操作說明等有明確人物與動作的內容。本篇以共享相機為例，將正常流程和「趕不上期限」的情況一起交代。"
+      },
+      {
+        "type": "callout",
+        "title": "先保留規則，再設計故事",
+        "text": "漫畫可以幫助讀者理解順序，正式規則仍應一起保留。不要為了讓故事順暢，省略點收、等待確認等條件，或加上原文沒有的罰款與展延規定。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "requirements",
+          "cost"
+        ],
+        "text": "先確認帳號能用，再看這次會消耗多少額度",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "google-notebook-availability",
+          "google-notebook-plans",
+          "google-notebook-usage-limits",
+          "google-notebook-output-language"
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "開始前的帳號與費用條件，2026-12-11 查核",
+        "headers": [
+          "檢查項目",
+          "官方已確認內容",
+          "本篇做法"
+        ],
+        "rows": [
+          [
+            "帳號與地區",
+            "網頁版需登入 Google 帳號，台灣列於支援地區。需符合所在地年齡規定，部分功能可能有額外年齡限制。",
+            "使用自己可正常登入、且 Studio 出現 Comic 的帳號。本文採電腦網頁版。"
+          ],
+          [
+            "免費使用",
+            "個人 Gmail 帳號可免費開始，無 AI 方案使用標準額度。漫畫生成亦受用量限制。",
+            "先在既有標準額度內練習，不需要付費 API。若入口或額度不可用，先查帳號顯示及官方說明。"
+          ],
+          [
+            "額度計算",
+            "依提示複雜度、使用的功能等計算，通常每五小時恢復，仍有每週上限。Studio 會顯示預估 AI 用量。",
+            "生成前看預估用量，右上 Settings → Usage 可查看。沒有可保證的固定免費漫畫篇數。"
+          ],
+          [
+            "公司或學校帳號",
+            "功能依授權方案而異，且組織管理員須啟用存取。",
+            "使用前確認管理員開放及資料處理規定，不把個人帳號條件套用到組織帳號。"
+          ]
+        ],
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "google-notebook-availability",
+          "google-notebook-plans",
+          "google-notebook-usage-limits"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "準備一份你有權使用、版本明確的短說明即可。這次直接採下文虛構來源，不需上傳真實人名、借用紀錄或設備序號。官方網頁輸出語言清單包含繁體中文，但各功能語言選項可能不同，漫畫設定仍以目前介面提供的選項為準。"
+      },
+      {
+        "type": "callout",
+        "title": "額度用完可以稍後生成",
+        "text": "網頁版支援 Generate later。這會延後處理，並不保證立即完成。若選擇等待，先確認目前顯示的恢復時間及每週上限，本篇不需要升級訂閱。"
+      },
+      {
+        "type": "heading",
+        "section": "example",
+        "text": "可直接貼入的來源與漫畫指令",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "google-notebook-add-sources",
+          "google-notebook-comic-help"
+        ]
+      },
+      {
+        "type": "code",
+        "label": "虛構來源，標題可用「共享相機借用規則」",
+        "text": "共享相機借用規則｜虛構教學資料\n\n1. 借用前登記預計歸還日，並點收相機一台、充電器一個。\n2. 歸還時把相機與充電器一同交給管理者。管理者點收完成後，才算完成歸還。\n3. 如果無法如期歸還，必須在原歸還期限前聯絡管理者、說明原因並等候回覆。尚未得到確認前，不可自行視為已獲准展延。\n\n本例沒有設定實際日期、罰款、聯絡方式或可展延天數。"
+      },
+      {
+        "type": "code",
+        "label": "在筆記本 Chat 使用的漫畫 Prompt",
+        "text": "請根據筆記本來源「共享相機借用規則」，生成給第一次借設備的成年人閱讀的教學漫畫。\n\n用三段情節說明借走前、如期歸還、來不及歸還。角色是一位借用者和一位管理者，人物造型保持一致，採簡潔手繪風，使用繁體中文短句。\n\n必須保留的資訊\n- 借用前先登記預計歸還日，點收相機一台與充電器一個。\n- 歸還時兩樣物品一起交回，管理者點收後才算完成。\n- 無法如期歸還時，在原期限前聯絡管理者，說明原因並等候回覆。\n- 不可把「已聯絡」畫成「已批准展延」。\n\n畫面與文字都要符合來源，不添加實際日期、罰款、聯絡方式或展延天數。請清楚呈現正常流程和例外情況。每段只保留必要的動作與對話，避免小字塞滿畫面。"
+      },
+      {
+        "type": "paragraph",
+        "text": "三段情節是你希望讀者理解的內容，實際頁數及畫面安排可能不同。即使模型將內容拆成更多格，也要保留相同條件。上方插畫由本站自行繪製，用來說明預期閱讀順序，尚未在 Gemini Notebook 生成或驗收這組 Prompt 的結果。"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "從一份來源，走到可檢查的漫畫",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "google-gemini-notebook-comic",
+          "google-notebook-comic-help",
+          "google-notebook-add-sources",
+          "google-notebook-create"
+        ]
+      },
+      {
+        "type": "image",
+        "src": "assets/gemini-notebook-comic-review.svg",
+        "alt": "加入來源後在 Studio 選 Comic，逐格比對原始規則，有錯用 Revise 修改再核對，確認一致才下載並附上規則",
+        "caption": "生成與驗收流程。Revise 後要重新回查來源，下載成品時一併保留規則文字，方便接收者核對。",
+        "credit": "AI 實戰筆記原創圖解",
+        "license": "本站原創，授權隨本文刊載",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "google-gemini-notebook-comic",
+          "google-notebook-comic-help",
+          "google-notebook-add-sources"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "建立筆記本並加入來源",
+            "text": "開啟 notebook.google.com，登入後選 Create new notebook。用 Add sources 加入複製貼上的文字，貼入上述虛構規則，來源標題設為「共享相機借用規則」。確認來源清單內可看到全文。"
+          },
+          {
+            "title": "選擇一個漫畫入口",
+            "text": "一般操作可在 Studio 選 Comic，再選視覺風格、語言、格式與長度。若要直接套用上方詳細指令，也可在這個筆記本的 Chat 貼上 Prompt 要求生成漫畫，官方支援聊天生成。一次練習選一個入口即可，避免重複消耗額度。"
+          },
+          {
+            "title": "確認設定並生成",
+            "text": "若走 Studio 路徑，依畫面選好設定並查看預估用量，再選 Generate now。想在手機上閱讀，可試直式格式。生成可能需要等待，完成後開啟成品逐頁查看。"
+          },
+          {
+            "title": "回到來源逐格核對",
+            "text": "先看相機和充電器是否都有畫出，再讀期限與責任的文字。確認歸還須經管理者點收，例外情節保留「期限前聯絡」與「等候回覆」，不能把通知等同於批准。"
+          },
+          {
+            "title": "修正錯誤頁面",
+            "text": "在 Studio 開啟漫畫後選 Revise，於需要修改的頁面輸入具體修正要求，再選 Generate revised comic。例如可貼下方修訂指令。重新生成後，從頭核對所有頁面與人物、物品的一致性。"
+          },
+          {
+            "title": "下載核對後的成品",
+            "text": "確認內容可用後，在漫畫的 More 選單選 Download。先自行查看下載檔是否清楚，再與原始規則一同交給需要閱讀的人。下載格式以當下介面提供的內容為準。"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "label": "在 Revise 的頁面提示框使用",
+        "text": "請修改這一頁的歸還例外情節。\n保留借用者在期限前聯絡管理者的畫面，把「已通知，所以自動延長三天」改成「我已說明原因，正在等管理者回覆」。\n刪除三天展延的設定，因為來源未規定展延天數。保持前後頁相同人物與相機造型，其他符合來源的內容維持不變。"
+      },
+      {
+        "type": "heading",
+        "section": "outcome",
+        "text": "看完的人，應該答得出這三個問題",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "google-notebook-comic-help"
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "示意驗收表，用同一份來源檢查內容",
+        "headers": [
+          "讀者應理解的事",
+          "畫面或文字要呈現",
+          "需要退回修改的情況"
+        ],
+        "rows": [
+          [
+            "要還哪些物品？",
+            "相機一台與充電器一個，都需點收。",
+            "畫成只還相機，或隨意增加其他配件。"
+          ],
+          [
+            "何時算歸還完成？",
+            "管理者點收完成後。",
+            "只把設備放在桌上，就標成已完成。"
+          ],
+          [
+            "來不及歸還怎麼辦？",
+            "原期限前聯絡、說明原因並等待回覆。",
+            "自動延期、杜撰罰款，或漏掉等待確認。"
+          ]
+        ],
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "google-notebook-comic-help"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "合格的成品應讓第一次借設備的人說出三個答案，並知道去哪裡查看完整規則。這是本篇設定的驗收目標，沒有量測理解速度或學習成效。若畫面漂亮卻答不出這些問題，就回到分鏡和說明重新調整。"
+      },
+      {
+        "type": "heading",
+        "section": "limits",
+        "text": "圖畫會簡化內容，這幾處要自己補看",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "google-notebook-comic-help",
+          "google-notebook-add-sources",
+          "google-notebook-create",
+          "google-notebook-plans"
+        ]
+      },
+      {
+        "type": "list",
+        "items": [
+          "逐格檢查繁體中文字、人名、數量、物件與箭頭。AI 漫畫可能出現錯誤，提示寫得完整也不能替代核對。",
+          "來源修改後，已生成的 Studio 成品不會自動跟著改。規則更新時，重新生成或修訂漫畫，再確認新舊內容一致。",
+          "用漫畫連結分享時，官方流程先要求分享整個筆記本。筆記本分享會讓對方接觸相關來源與內容，送出前要確認存取範圍。若只需要交付成品，可先下載檔案並另附可分享的規則。",
+          "不要上傳沒有使用權的教材、第三方漫畫或真實私人紀錄。這裡的虛構示例和原創圖解可用來練習，正式資料仍依你的使用權與組織規定處理。"
+        ]
+      },
+      {
+        "type": "callout",
+        "title": "發布與查核資訊",
+        "text": "Google 官方公告刊登於 2026-12-08。本篇於 2026-12-11 查核官方功能、帳號條件與免費額度，採「資料已查核／未實測」。人物、規則、Prompt 和圖解是本站原創教學示意，並未展示 Gemini Notebook 的實際生成畫面或保證輸出。"
+      }
+    ],
+    "sources": [
+      {
+        "id": "google-gemini-notebook-comic",
+        "title": "Google 官方｜Create comics with Gemini Notebook",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/comic/",
+        "checked": "2026-12-11",
+        "published": "2026-12-08",
+        "role": "original_official"
+      },
+      {
+        "id": "google-notebook-comic-help",
+        "title": "Google 說明｜Generate comics in Gemini Notebook",
+        "url": "https://support.google.com/gemininotebook/answer/19048732?hl=zh-Hant",
+        "checked": "2026-12-11",
+        "role": "official"
+      },
+      {
+        "id": "google-notebook-usage-limits",
+        "title": "Google 說明｜Manage your Gemini Notebook usage limits",
+        "url": "https://support.google.com/gemininotebook/answer/17670842?hl=en",
+        "checked": "2026-12-11",
+        "role": "official"
+      },
+      {
+        "id": "google-notebook-plans",
+        "title": "Google 說明｜Learn about Gemini Notebook plans",
+        "url": "https://support.google.com/gemininotebook/answer/16213268?hl=en",
+        "checked": "2026-12-11",
+        "role": "official"
+      },
+      {
+        "id": "google-notebook-add-sources",
+        "title": "Google 說明｜Add or discover new sources for your notebook",
+        "url": "https://support.google.com/gemininotebook/answer/16215270?hl=en",
+        "checked": "2026-12-11",
+        "role": "official"
+      },
+      {
+        "id": "google-notebook-availability",
+        "title": "Google 說明｜Gemini Notebook 帳號與支援地區",
+        "url": "https://support.google.com/gemininotebook/answer/16164461",
+        "checked": "2026-12-11",
+        "role": "official"
+      },
+      {
+        "id": "google-notebook-create",
+        "title": "Google 說明｜Create a notebook in Gemini Notebook",
+        "url": "https://support.google.com/gemininotebook/answer/16206563",
+        "checked": "2026-12-11",
+        "role": "official"
+      },
+      {
+        "id": "google-notebook-output-language",
+        "title": "Google 說明｜Change output language in Gemini Notebook",
+        "url": "https://support.google.com/gemininotebook/answer/16261963",
+        "checked": "2026-12-11",
+        "role": "official"
+      }
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-11",
+        "summary": "首次建立漫畫式規則教學，提供共享相機借用的虛構來源、生成及逐頁修訂 Prompt、三格情境圖、回查流程與驗收比較表。",
+        "sourceIds": [
+          "google-gemini-notebook-comic",
+          "google-notebook-comic-help",
+          "google-notebook-usage-limits",
+          "google-notebook-plans",
+          "google-notebook-add-sources",
+          "google-notebook-availability",
+          "google-notebook-create",
+          "google-notebook-output-language"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-11",
+      "score": 94,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "聚焦新人理解借用規則與例外，提供完整虛構來源、可複製指令、修正示例及清楚驗收問題。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "親讀官方公告及漫畫、方案、用量、地區與來源文件，保留官方發布日期，將自製插畫和未實測結果清楚區分。"
+        },
+        "reproducibility": {
+          "score": 19,
+          "reason": "操作涵蓋來源建立、Studio 或 Chat 入口、生成、Revise、下載及核對，未假設特定檔案格式或保證頁數。"
+        },
+        "cost": {
+          "score": 10,
+          "reason": "官方確認個人帳號可免費開始、標準計算量額度及五小時與每週限制，無須付費 API 或升級。"
+        },
+        "visual": {
+          "score": 9,
+          "reason": "三格情境圖與有回查分支的驗收流程皆為原創 SVG，320 與 720 像素實際渲染檢視，另有一致欄位比較表。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "圖解先呈現正常及例外情況，再說明帳號、輸入、操作與驗收，短段落並保留必要介面名稱。"
+        }
+      }
+    }
+  },
+  {
+    "id": "gemini-cli-city-temperature-review",
+    "topicKey": "gemini-cli-city-temperature-review",
+    "aliases": [
+      "Gemini CLI 氣溫資料分析",
+      "Open-Meteo 年均溫",
+      "ERA5 完整年份驗收"
+    ],
+    "title": "用 Gemini CLI 做城市氣溫筆記：先查完整年份，再畫年均溫",
+    "summary": "把一個城市的公開氣溫資料，整理成可重跑的年度表與圖。這份任務書讓 Gemini CLI 協助寫程式、留下原始資料；你用完整年份、單位與來源三道檢查，判斷圖表能不能採用。",
+    "category": "AI 知識管理與研究",
+    "platforms": [
+      "Gemini"
+    ],
+    "cost": "免費額度",
+    "difficulty": "中階",
+    "date": "2026-12-11",
+    "originalDate": "2026-12-09",
+    "updatedDate": "2026-12-11",
+    "costChecked": "2026-12-11",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "Gemini CLI",
+      "資料分析",
+      "Open-Meteo",
+      "ERA5",
+      "氣溫",
+      "科學素養",
+      "圖解"
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-11",
+      "score": 89,
+      "criteria": {
+        "practical": {
+          "score": 22,
+          "reason": "以城市公開氣溫練習資料分析，交付原始JSON、年度CSV、SVG圖與驗收紀錄，適合自學與課堂小專案。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "已讀原文及官方CLI登入、安裝、額度、Open-Meteo歷史API與OpenAPI；明確區分網格再分析、測站與因果，沒有捏造氣溫數值。"
+        },
+        "reproducibility": {
+          "score": 17,
+          "reason": "提供起始指令、固定查詢參數、完整Prompt與365/366天驗收規則；完整Gemini CLI資料流程未實測，保留此限制。"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "2026-12-11查核Google個人登入免費額度與Open-Meteo非商業速率限制及長區間折算，未要求付費API或加購。"
+        },
+        "visual": {
+          "score": 9,
+          "reason": "兩張原創方法圖解分別交代任務邊界與通過/失敗分支，搭配驗收比較表；以720與320像素檢視文字、方向與框線。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "先說明能得到的成果，再以任務圖、執行步驟、可複製任務書與採用判準帶讀，白話解釋再分析且不堆砌科學結論。"
+        }
+      }
+    },
+    "blocks": [
+      {
+        "type": "heading",
+        "section": [
+          "use",
+          "requirements"
+        ],
+        "text": "把城市觀察變成可重跑的小專案",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "kdnuggets-science-projects",
+          "gemini-cli-install",
+          "gemini-cli-auth",
+          "open-meteo-history"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "適合想練習 AI 輔助資料分析的學生、教師與自學者。本例選台北附近的一個示範座標（25.03, 121.56），觀察 1991–2025 年的每日平均氣溫；目標是學會取得、檢查與呈現資料，尚未產生任何氣溫結果。"
+      },
+      {
+        "type": "image",
+        "src": "assets/gemini-city-temperature-brief.svg",
+        "alt": "城市氣溫任務圖解，固定地圖座標、1991至2025完整年份及ERA5模型，沒有實測數據。",
+        "caption": "先把問題寫清楚：同一地點、同一模型、完整年份。圖為本筆記的方法示意。",
+        "credit": "AI 實戰筆記原創 SVG 圖解",
+        "license": "CC BY 4.0",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "kdnuggets-science-projects",
+          "open-meteo-history"
+        ]
+      },
+      {
+        "type": "list",
+        "items": [
+          "準備可登入 Gemini CLI 的個人 Google 帳號、網路、Node.js 20 以上與本機 Python 3。公司或學校帳號的 Cloud 專案與授權流程可能不同，本篇使用個人帳號路徑。",
+          "Open-Meteo 提供的是網格再分析：結合觀測與模型重建天氣。回傳網格座標可能與輸入座標不同，不能標成特定測站或代表整座城市。",
+          "資料期間停在 2025-12-31，因為查核日 2026-12-11 尚未走完 2026 年。跨年比較明確指定 ERA5，避免任由預設 Best Match 混接模型。"
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "先驗資料，再讓代理畫圖",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "gemini-cli-install",
+          "gemini-cli-auth",
+          "open-meteo-history",
+          "open-meteo-openapi"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "建立獨立練習資料夾",
+            "text": "先依官方安裝頁裝妥 Gemini CLI，再執行下方指令。進入空白資料夾後啟動 gemini，選 Sign in with Google，以個人帳號完成登入。"
+          },
+          {
+            "title": "貼任務書，核對代理的計畫",
+            "text": "使用下一節的完整 Prompt，先檢查座標、年份、ERA5、Asia/Taipei 與攝氏單位；確認只在目前資料夾寫檔，並閱讀代理請求執行的命令再決定。"
+          },
+          {
+            "title": "保留原始資料與查詢記錄",
+            "text": "讓程式先存 raw.json，再產生 daily.csv 與逐年的驗收結果。發生 HTTP、配額或資料問題時留下錯誤並停止，不讓代理改用虛構資料完成圖表。"
+          },
+          {
+            "title": "通過檢查後才看圖",
+            "text": "所有年份合格才計算年均溫，輸出 annual.csv 與 annual.svg。以本篇的驗收表核對資料列、圖軸及來源；需要重跑時優先讀取已保存的 raw.json。"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "label": "在終端機建立工作資料夾（已安裝 Gemini CLI）",
+        "text": "mkdir city-temperature\ncd city-temperature\ngemini"
+      },
+      {
+        "type": "image",
+        "src": "assets/gemini-city-temperature-check.svg",
+        "alt": "每日資料先保存，核對日期完整、每日有效值及365或366天；任何失敗則停止，全部通過才計算年均溫並人工核對圖表。",
+        "caption": "「停止」也是正確結果。這是本筆記採用的嚴格練習規則，並非宣稱所有科學研究都必須使用相同缺值門檻。",
+        "credit": "AI 實戰筆記原創 SVG 圖解",
+        "license": "CC BY 4.0",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "open-meteo-history",
+          "open-meteo-openapi",
+          "kdnuggets-science-projects"
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "example",
+        "text": "可直接貼給 Gemini CLI 的任務書",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "kdnuggets-science-projects",
+          "open-meteo-history",
+          "open-meteo-openapi",
+          "open-meteo-pricing"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "以下是原創練習 Prompt。它指定資料與交付規格，實際程式仍須由你檢查；本文未執行 Gemini CLI 下載、計算或繪圖，不能把預期檔案當成已完成的成果。"
+      },
+      {
+        "type": "code",
+        "label": "公開氣溫資料分析 Prompt",
+        "text": "請在目前的 city-temperature 資料夾建立一個可重跑的 Python 3 專案，只用標準庫。\n用途：個人非商業學習，整理台北附近示範座標的年均溫。先列計畫，確認後再執行。\n\n資料只從 https://archive-api.open-meteo.com/v1/archive 取得。\n固定參數：\nlatitude=25.03\nlongitude=121.56\nstart_date=1991-01-01\nend_date=2025-12-31\ndaily=temperature_2m_mean\nmodels=era5\ntimezone=Asia/Taipei\ntemperature_unit=celsius\n\n請寫 analysis.py：\n1. 先保存原始 raw.json、查詢URL、取得時間、回傳座標與時區；已有raw.json就優先使用，不重複下載。\n2. 設定連線逾時；HTTP/配額/JSON錯誤就停止，不能換付費端點或無限重試。\n3. 檢查 daily.time 與 daily.temperature_2m_mean 等長，日期唯一且恰好覆蓋指定起訖日；確認 daily_units.temperature_2m_mean 是 °C。\n4. 每年日期集合須等於該年全部日曆日期；平年365天、閏年366天。每個溫度都須為有效有限數字。不可補值或默默略過缺漏。\n5. 先輸出 daily.csv 與 validation.csv；有問題列出年份、日期、原因並停止。不得用人造數值補成成功圖表。\n6. 全部通過後，按年對每日平均氣溫取算術平均，寫 annual.csv，欄位 year,valid_days,mean_temp_c；全年平均前不得先四捨五入。\n7. 依真實 annual.csv 產生 annual.svg：橫軸年份、縱軸年均溫°C、清楚刻度、資料期間及模型。使用實際數據，不產生示意走勢；不估計因果、不預測未來。\n8. 保存 README.md，記錄執行方法、Python版本、查詢參數、回傳網格座標、平均方法與驗收結果。\n9. 圖及README標註來源Open-Meteo、ERA5/ECMWF與CC BY 4.0連結；註明本專案做了年度彙整。\n10. 完成後列出真正寫出的檔案與未完成事項；沒有執行成功的部分明說未完成。\n\n若API拒絕長區間或有缺值，先回報具體錯誤與可選處理方案，等我決定。不要自動擴充資料來源、購買服務或讀取其他資料夾。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "outcome",
+          "limits"
+        ],
+        "text": "採用圖表前，對照這張驗收表",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "open-meteo-history",
+          "open-meteo-openapi",
+          "kdnuggets-science-projects"
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "預期輸出與退回條件｜下列為檢查規則，非實測結果",
+        "headers": [
+          "檢查項目",
+          "可以往下用",
+          "先退回處理"
+        ],
+        "rows": [
+          [
+            "完整年份",
+            "1991–2025 共35列年度結果，每年365或366個有效日值。",
+            "少一年、日期重複或任何日值缺漏；未結束的2026年被加入。"
+          ],
+          [
+            "數值與圖軸",
+            "annual.csv 與圖的年份、攝氏單位一致；抽查一年的每日資料重新平均可對上。",
+            "圖使用日最高溫、不同單位、任意補值，或看不到數據來源。"
+          ],
+          [
+            "成果說法",
+            "描述這個網格、這段期間資料呈現的變化，清楚交代方法與限制。",
+            "把網格寫成測站，把單一地點當全球結論，或從折線直接推斷原因。"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期得到程式、原始資料、驗收表、年度表與圖，方便下次沿用相同方法。年度平均會掩蓋季節差異與極端高溫；本專案不能回答熱浪風險、健康安全或某項政策是否造成變化。需要正式氣候結論時，應再對照氣象機構的測站與專業分析。"
+      },
+      {
+        "type": "heading",
+        "section": "cost",
+        "text": "免費額度怎麼用，什麼情況先停下",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "gemini-cli-pricing",
+          "gemini-cli-auth",
+          "open-meteo-pricing",
+          "python-license"
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "費用查核：2026-12-11｜此流程限個人非商業練習",
+        "headers": [
+          "項目",
+          "本篇使用方式",
+          "限制"
+        ],
+        "rows": [
+          [
+            "Gemini CLI",
+            "使用個人Google帳號的Gemini Code Assist免費額度。",
+            "官方列每日最多1,000次模型請求；一項任務可能消耗多次。額度用完先停止，使用 /stats model 查看；不切換付費API。"
+          ],
+          [
+            "Open-Meteo",
+            "免費歷史API，不需要API key。",
+            "免費限非商業，600次/分、5,000次/時、10,000次/日、300,000次/月；長於兩週的查詢會折算多次用量，35年下載不能當成只用一次。"
+          ],
+          [
+            "本機Python",
+            "使用開源Python與標準庫處理CSV、JSON及SVG。",
+            "仍需自己的電腦、網路與磁碟空間；不用雲端付費運算或額外付費套件。"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "分享圖表時，保留 Open-Meteo 與資料來源標示、CC BY 4.0 連結，以及已做年度彙整的說明。資料可再利用的授權，與免費 API 的非商業使用條件是兩回事；公司正式用途須另確認服務方案，不能沿用本篇的免費前提。"
+      },
+      {
+        "type": "callout",
+        "title": "查核與實作範圍",
+        "text": "原始文章發布於2026-12-09；本文於2026-12-11查核官方資料。圖解是方法示意，尚未跑完Gemini CLI氣溫分析，也沒有可引用的實測溫度或趨勢。"
+      }
+    ],
+    "sources": [
+      {
+        "id": "kdnuggets-science-projects",
+        "title": "KDnuggets｜5 Science Projects You Can Run with AI Agents",
+        "url": "https://www.kdnuggets.com/5-science-projects-you-can-run-with-ai-agents",
+        "checked": "2026-12-11",
+        "published": "2026-12-09",
+        "role": "original"
+      },
+      {
+        "id": "gemini-cli-install",
+        "title": "Gemini CLI｜Installation, execution, and releases",
+        "url": "https://geminicli.com/docs/get-started/installation/",
+        "checked": "2026-12-11",
+        "role": "official"
+      },
+      {
+        "id": "gemini-cli-auth",
+        "title": "Gemini CLI｜Authentication setup",
+        "url": "https://geminicli.com/docs/get-started/authentication/",
+        "checked": "2026-12-11",
+        "role": "official"
+      },
+      {
+        "id": "gemini-cli-pricing",
+        "title": "Gemini CLI｜Quotas and pricing",
+        "url": "https://geminicli.com/docs/resources/quota-and-pricing/",
+        "checked": "2026-12-11",
+        "role": "official"
+      },
+      {
+        "id": "open-meteo-history",
+        "title": "Open-Meteo｜Historical Weather API",
+        "url": "https://open-meteo.com/en/docs/historical-weather-api",
+        "checked": "2026-12-11",
+        "role": "official"
+      },
+      {
+        "id": "open-meteo-openapi",
+        "title": "Open-Meteo 官方｜Historical Weather API OpenAPI 定義",
+        "url": "https://github.com/open-meteo/open-meteo/blob/main/openapi/historical-weather.yml",
+        "checked": "2026-12-11",
+        "role": "official"
+      },
+      {
+        "id": "open-meteo-pricing",
+        "title": "Open-Meteo｜Pricing、免費用途與資料授權",
+        "url": "https://open-meteo.com/en/pricing",
+        "checked": "2026-12-11",
+        "role": "official"
+      },
+      {
+        "id": "python-license",
+        "title": "Python 官方｜History and License",
+        "url": "https://docs.python.org/3/license.html",
+        "checked": "2026-12-11",
+        "role": "official"
+      }
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-11",
+        "summary": "建立城市氣溫分析的Gemini CLI任務書，加入固定ERA5模型、完整年份驗收、兩張方法圖解、輸出比較表及免費額度邊界；未宣稱實測結果。",
+        "sourceIds": [
+          "kdnuggets-science-projects",
+          "gemini-cli-install",
+          "gemini-cli-auth",
+          "gemini-cli-pricing",
+          "open-meteo-history",
+          "open-meteo-openapi",
+          "open-meteo-pricing",
+          "python-license"
+        ]
+      }
+    ]
+  },
+  {
     "id": "n8n-inquiry-review",
     "topicKey": "n8n-inquiry-review",
     "aliases": [

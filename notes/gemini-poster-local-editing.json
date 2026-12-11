@@ -1,0 +1,373 @@
+{
+  "id": "gemini-poster-local-editing",
+  "topicKey": "gemini-poster-local-editing",
+  "aliases": [
+    "Gemini 海報修圖",
+    "Nano Banana 3 局部編輯",
+    "Gemini 逐輪圖片修改"
+  ],
+  "title": "用 Gemini 改小店海報：日期先改對，商品細節逐輪保留",
+  "summary": "活動延期時，先把海報日期改正，再逐項調整背景與配色。這篇用可下載的原創練習圖，示範 Gemini 的選區編輯、兩段可複製指令，以及每輪都能照著核對的交稿清單。",
+  "category": "AI 簡報與設計",
+  "platforms": [
+    "Gemini"
+  ],
+  "cost": "免費額度",
+  "difficulty": "入門",
+  "date": "2026-12-11",
+  "originalDate": "2026-12-08",
+  "updatedDate": "2026-12-11",
+  "costChecked": "2026-12-11",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "Nano Banana 3",
+    "海報修圖",
+    "局部編輯",
+    "圖片編輯",
+    "小店行銷"
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-11",
+    "score": 94,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "聚焦活動延期與海報換背景，提供可下載的原創輸入圖、逐輪指令及交稿檢查，讀者可直接套用自己的合法素材。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "親讀兩篇 Google 原文、英文編輯說明、台灣方案及用量說明，區分 Gemini 圖片續編與 API／Flow 的 SVG 功能；一致性只作官方能力描述，不保證結果。"
+      },
+      "reproducibility": {
+        "score": 19,
+        "reason": "由原圖下載、上傳、選區、修改、回復、保存到 Library 接續編輯均有官方對應；具體輸入與驗收條件完整，但未實際登入 Gemini 操作。"
+      },
+      "cost": {
+        "score": 10,
+        "reason": "台灣官方方案確認免費 NT$0／月，搭配運算量及五小時／每週限制；列明免費下載 1K，沒有杜撰每日可改張數或要求付費 API。"
+      },
+      "visual": {
+        "score": 9,
+        "reason": "原創人物情境比較圖、練習海報與有退回分支的流程圖相互對應；實際渲染檢視 320 與 720 像素，修正流程回線與標籤重疊。完整網站版面仍待主流程驗收。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "依用途、練習素材、逐輪操作、費用、交稿與界線安排，將可變與不可變部分放進對照表；從初學者角度重讀，移除模型宣傳與無關功能。"
+      }
+    }
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "section": "use",
+      "text": "活動延期，先救回這張海報",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "google-nano-banana3-app-20261208",
+        "google-nano-banana3-model-20261208"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "小店已做好活動海報，日期卻需要從 12 月 19 日改成 12 月 20 日。商品圖、店名和版面都想保留；日期確認後，再把背景換成薄荷綠。把需求拆成兩輪，可以清楚判斷是哪一次修改帶動了其他地方。"
+    },
+    {
+      "type": "image",
+      "src": "assets/gemini-poster-review.svg",
+      "alt": "店主逐項核對海報：左側日期為十二月十九日，右側目標為十二月二十日，奶油捲與標題保持相同。",
+      "caption": "本站原創的修改前後目標示意。右圖是想達到的狀態，並非 Gemini 的實際輸出；商品細節是否保留，要在每一輪自行比對。",
+      "credit": "AI 實戰筆記自製圖解",
+      "license": "本站原創，授權讀者閱讀、下載與練習使用",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "google-nano-banana3-app-20261208",
+        "google-nano-banana3-model-20261208"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Google 在 2026 年 12 月 8 日介紹 Nano Banana 3 的局部編輯與多輪修改能力，模型介紹頁於 12 月 9 日更新。本筆記於 12 月 11 日查核官方資料，將功能整理成可照做的海報修改流程，未登入 Gemini 實測。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "requirements",
+        "example"
+      ],
+      "text": "拿這張練習圖，先做一次只改日期",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "google-gemini-image-edit-help",
+        "google-nano-banana3-model-20261208"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "在電腦瀏覽器開啟 gemini.google.com，登入符合使用資格的 Google 帳號。官方說明 Nano Banana 3 與圖片編輯限年滿 18 歲使用，並受支援地區與語言限制。先用個人帳號的免費額度即可；本練習不需要串接 API 或購買服務。"
+    },
+    {
+      "type": "image",
+      "src": "assets/gemini-poster-practice.png",
+      "alt": "可供下載練習的原創暖暖市集海報，畫有奶油捲，活動日期為二〇二六年十二月十九日。",
+      "caption": "練習輸入圖：在電腦上對圖片按右鍵，另存為 PNG，再上傳至 Gemini。店名、商品活動與日期都是虛構示例；圖中已保留練習標示。",
+      "credit": "AI 實戰筆記原創繪製",
+      "license": "本站原創，授權讀者下載、修改及練習使用"
+    },
+    {
+      "type": "paragraph",
+      "text": "也可換成自己擁有權利的海報。先在電腦保留一份原圖，把真正需要改的文字寫清楚；商品照片、人物與商標是否允許上傳和修改，應在操作前確認。下方指令適用於本篇提供的練習海報。"
+    },
+    {
+      "type": "code",
+      "label": "第一輪｜只改日期",
+      "text": "請編輯我上傳的這張海報，只改日期這一處。\n把「2026/12/19」改成「2026/12/20」。\n保留「暖暖市集」「奶油捲限定日」與底部的練習標示。\n奶油捲的外形、線條、顏色、位置，以及海報尺寸和排版都維持原樣。\n不要新增文字、裝飾、價格或其他商品。請輸出修改後的圖片。"
+    },
+    {
+      "type": "code",
+      "label": "第二輪｜日期驗收後，再換背景",
+      "text": "請以目前已確認日期為「2026/12/20」的這一版繼續編輯。\n只把海報大面積的米黃色背景換成柔和薄荷綠，以 #CFE7DD 為目標色。\n保留奶油捲本身的所有顏色、形狀、線條與位置；不要把商品一起染綠。\n保留店名、活動名稱、日期、底部練習標示、文字顏色、尺寸和排版。\n請輸出修改後的圖片。"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "這輪要改",
+        "明確保留",
+        "看什麼才算符合"
+      ],
+      "rows": [
+        [
+          "日期 12/19 → 12/20",
+          "店名、商品、其他文字與版面",
+          "放大看數字，確認只改了指定日期，沒有遺漏或多出筆畫。"
+        ],
+        [
+          "米黃背景 → 薄荷綠",
+          "奶油捲本身及所有文字",
+          "核對背景範圍與商品邊緣；指定色碼是修改目標，仍需檢查實際色彩。"
+        ],
+        [
+          "下一輪可調整標題顏色",
+          "已確認日期、商品與背景",
+          "一次指定一組文字及目標顏色，完成後再與上一版比對。"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "從上傳到下一輪，沿用同一張圖",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "google-gemini-image-edit-help"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "存好原圖，再上傳",
+          "text": "下載上方練習 PNG，在電腦另留原始副本。到 Gemini 上傳這張圖片，確認選對檔案；這張圖就是本次編輯輸入，不需要先另行產生一張海報。"
+        },
+        {
+          "title": "選定日期，縮小修改範圍",
+          "text": "上傳圖片後，可附上第一輪指令送出修改。要使用選區時，點開圖片進入編輯器；官方英文介面提供 Select，可點選或按住選取特定物件與區域，再利用 Describe 描述修改。按鈕名稱可能隨介面語言不同，以帳號當下顯示為準。"
+        },
+        {
+          "title": "比對原圖，確認只改了日期",
+          "text": "把新圖與原圖並排，核對新日期、店名、奶油捲的線條和位置。若有連帶變動，使用編輯器的 Undo 回復，再縮小選區或把修改要求寫得更單純；不要在已變形的商品圖上繼續改背景。"
+        },
+        {
+          "title": "在合格版本上換背景",
+          "text": "第一輪確認後，沿用這張圖選取背景，貼上第二輪指令。完成後與已確認日期的版本比對，特別檢查商品邊緣是否染色、日期是否被改動。"
+        },
+        {
+          "title": "下載，留下可回溯的版本",
+          "text": "滑鼠移到圖片上，選 Download full size 下載。可分別命名為「海報-v1-日期.png」與「海報-v2-背景.png」，並依實際下載副檔名保存；每次都保留上一個合格版本。"
+        },
+        {
+          "title": "隔天接續，從圖片開啟對話",
+          "text": "要繼續修改時，官方說明可在 Library 找到圖片，點開後按圖片下方的 Chat，再輸入新的修改要求。回到已核對過的版本，一次處理一項變更，避免混用未驗收的草稿。"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "assets/gemini-poster-flow.svg",
+      "alt": "局部修圖驗收流程：保存原圖，選區與單一修改，逐項比對，有連帶變動則復原重改，符合才另存。",
+      "caption": "本篇建議的人工驗收流程。箭頭左側是退回修改路徑，右側是通過後保存的路徑；這是操作方法圖解，不是 Gemini 自動保證的檢查。",
+      "credit": "AI 實戰筆記自製流程圖",
+      "license": "本站原創，授權讀者閱讀、下載與練習使用",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "google-gemini-image-edit-help"
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "cost",
+      "text": "先用免費額度做一張",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "google-gemini-plans-tw",
+        "src-google-gemini-limits-16275805",
+        "google-gemini-image-edit-help"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "費用查核日期為 2026 年 12 月 11 日。台灣官方方案頁列出免費方案 NT$0／月，包含圖片產生與編輯。這篇只操作 Gemini 網頁中的既有功能，不呼叫付費 API，也不要求升級訂閱。"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "項目",
+        "本次可用方式",
+        "要留意的限制"
+      ],
+      "rows": [
+        [
+          "入門費用",
+          "Google 帳號免費方案，NT$0／月",
+          "仍受帳號資格、地區與功能提供狀態限制。"
+        ],
+        [
+          "使用額度",
+          "在帳號當下可用額度內修改",
+          "依運算量計算，工作複雜度與使用功能會影響消耗；官方說明有每 5 小時及每週上限，沒有保證固定每日圖片張數。"
+        ],
+        [
+          "下載尺寸",
+          "免費方案可下載 1K 圖片",
+          "官方說明 Google AI Plus／Pro／Ultra 可下載 2K。本練習不要求訂閱；印刷前另看實際像素與印刷規格。"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "若畫面顯示額度已用完，依服務顯示的恢復時間再操作。把需求拆小有助人工核對，但不代表較省額度；不要把其他 Google 產品的每日張數當成 Gemini 的限制。"
+    },
+    {
+      "type": "heading",
+      "section": "outcome",
+      "text": "四個問題，決定這版能不能交稿",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "google-gemini-image-edit-help",
+        "google-nano-banana3-model-20261208"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期留下原圖、只改日期的版本，以及換背景後的版本。每一版都保留對應指令，出現問題時能回到上一個合格結果。下表是本篇設計的交稿檢查，不代表已產生或測試出任何合格成品。"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "檢查問題",
+        "合格條件",
+        "未符合時怎麼做"
+      ],
+      "rows": [
+        [
+          "日期完全正確嗎？",
+          "是 2026/12/20，沒有錯字、殘影或多餘字元。",
+          "回到前版，只選日期重改；日期未確認前不發布。"
+        ],
+        [
+          "商品仍是原來那個嗎？",
+          "奶油捲形狀、線條、顏色及位置與上一個合格版一致。",
+          "Undo 回復，縮小選區；仍改壞則保留原圖，另用可精準編排的工具修改。"
+        ],
+        [
+          "其餘文字與版面有變嗎？",
+          "店名、活動名稱與練習標示完整，字沒有被遮住或擠出邊界。",
+          "逐項指出差異，一次修正一處，再檢查整張圖。"
+        ],
+        [
+          "下載後仍清楚嗎？",
+          "打開本機檔案核對尺寸，放大確認字與商品邊緣可讀。",
+          "依實際用途調整輸出需求；1K 不等於適合所有印刷尺寸。"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "limits",
+      "text": "可接著修改，仍要留住自己的原圖",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "google-nano-banana3-app-20261208",
+        "google-nano-banana3-model-20261208",
+        "google-gemini-image-edit-help"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Google 說明新版改善局部控制與多輪主體一致性，這是官方功能描述，不能推論每次都會保留每一個像素。人物五官、商品包裝、商標與小字都要逐張檢查；有重要細節改壞，就不要把那一版當正式素材。"
+    },
+    {
+      "type": "paragraph",
+      "text": "這裡的「接續編輯」指在圖片編輯器或原圖對話中繼續修改，並保存每一輪成果。官方模型介紹提到的可編輯文字與 SVG 輸出，對應 API 或 Google Flow；本篇不宣稱 Gemini 網頁下載即可取得可編輯文字圖層或 SVG 原稿。"
+    },
+    {
+      "type": "callout",
+      "title": "圖解示意與查核範圍",
+      "text": "本篇的人物、海報與流程圖均為本站原創，沒有借用官方介面截圖。已閱讀原文與官方操作、費用說明，並渲染檢視圖解的 320／720 像素版本；未實際在 Gemini 產生或修改海報，因此不提供成功率或省時數字。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "google-nano-banana3-app-20261208",
+      "title": "Google：Nano Banana 3 in the Gemini app",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+      "checked": "2026-12-11",
+      "role": "original_official",
+      "published": "2026-12-08"
+    },
+    {
+      "id": "google-nano-banana3-model-20261208",
+      "title": "Google：Introducing Nano Banana 3",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "checked": "2026-12-11",
+      "role": "original_official",
+      "published": "2026-12-08"
+    },
+    {
+      "id": "google-gemini-image-edit-help",
+      "title": "Gemini Apps Help：Generate and edit images with Gemini Apps（電腦版）",
+      "url": "https://support.google.com/gemini/answer/14286560?co=GENIE.Platform%3DDesktop&hl=en",
+      "checked": "2026-12-11",
+      "role": "official"
+    },
+    {
+      "id": "google-gemini-plans-tw",
+      "title": "Gemini 台灣：Google AI 方案與訂閱",
+      "url": "https://gemini.google/tw/subscriptions/?hl=zh-TW",
+      "checked": "2026-12-11",
+      "role": "official"
+    },
+    {
+      "id": "src-google-gemini-limits-16275805",
+      "title": "Gemini 應用程式用量限制與升級",
+      "url": "https://support.google.com/gemini/answer/16275805?hl=zh-Hant",
+      "checked": "2026-12-11",
+      "role": "official"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-11",
+      "summary": "首次整理 Gemini 局部海報修圖流程，加入原創可下載練習海報、人物比較圖、日期與背景指令、退回重改流程及免費額度與下載限制。",
+      "sourceIds": [
+        "google-nano-banana3-app-20261208",
+        "google-nano-banana3-model-20261208",
+        "google-gemini-image-edit-help",
+        "google-gemini-plans-tw",
+        "src-google-gemini-limits-16275805"
+      ]
+    }
+  ]
+}
