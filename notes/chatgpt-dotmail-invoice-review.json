@@ -1,0 +1,280 @@
+{
+  "id": "chatgpt-dotmail-invoice-review",
+  "topicKey": "chatgpt-dotmail-invoice-review",
+  "title": "ChatGPT Dot 專屬信箱：轉寄報價與請款，先私下找出差額",
+  "summary": "不必連接整個收件匣，也能把選定郵件交給 dot 核對。用虛構報價與請款資料練習，重點是只寄給 dot、保留原始證據、核對金額後才由人決定回覆。",
+  "category": "AI 自動化與 Agent",
+  "platforms": [
+    "ChatGPT"
+  ],
+  "cost": "付費",
+  "difficulty": "入門",
+  "date": "2026-12-11",
+  "updatedDate": "2026-12-11",
+  "originalDate": "2026-12-10",
+  "costChecked": "2026-12-11",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "Dotmail",
+    "報價核對",
+    "郵件收件人"
+  ],
+  "aliases": [
+    "ChatGPT Dot 專屬信箱",
+    "Dotmail 請款差額核對"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "兩份郵件，先不讓供應商看到 AI 的判斷",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "technews-dotmail",
+        "openai-dot-email"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Dotmail 的用途是用郵件交辦單次工作，和定時讀取行事曆的晨間追蹤不同。本篇練習核對報價與請款差額。需已有支援 Dotmail 的 dot、帳號綁定的寄件信箱，以及經授權可處理的文件。設定專屬地址不會自動授予整個收件匣的存取權。"
+    },
+    {
+      "type": "diagram",
+      "caption": "私下對帳的資料流（原創示意）",
+      "nodes": [
+        {
+          "title": "本人信箱",
+          "detail": "只挑報價與請款兩份資料"
+        },
+        {
+          "title": "只寄給 dot",
+          "detail": "收件人只有 dot，不加副本"
+        },
+        {
+          "title": "差額草稿",
+          "detail": "列出項目、金額與來源依據"
+        },
+        {
+          "title": "人工核對",
+          "detail": "確認後由本人另行回覆"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "caption": "寄件方式決定回覆範圍",
+      "headers": [
+        "寄出方式",
+        "可能收到 dot 回覆的人",
+        "適合情境"
+      ],
+      "rows": [
+        [
+          "只寄／轉寄給 dot",
+          "只有帳號擁有者",
+          "先核對、草擬回覆"
+        ],
+        [
+          "在 To／Cc 放其他人",
+          "你與其他列出的收件者",
+          "不適合未審查的差額"
+        ],
+        [
+          "別人回覆原信串",
+          "dot 不會自行讀取該回覆",
+          "本人再選擇是否轉寄"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "cost",
+      "text": "目前並非所有 dot 帳號都支援信箱",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "openai-dot-email",
+        "openai-pro-tiers",
+        "openai-business-cost"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-11 查核：Dotmail 目前向 Pro 與 Business 提供，Plus 尚待開放，Enterprise 管理員預覽預設關閉。Pro 官方月費為100、200或500美元；Business 標準席月繳每人25美元或年繳折算每月20美元。實際價格依地區及帳號而異。另有寄件限制，官方未保證固定次數；本篇使用既有合資格帳號，不必新增付費 API 或升級。沒有入口時可先在一般聊天練習同一份匿名資料，但這不是 Dotmail 實測。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "建立私人交辦路徑",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "openai-dot-email"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "確認信箱入口",
+          "text": "在網頁或桌面打開 dot 個人資料，選 Customize → Contact info → Email 的 Set up；手機可在對話中詢問設定。沒有入口就先停止。"
+        },
+        {
+          "title": "確認地址與寄件身分",
+          "text": "依畫面選定地址，帳號名稱設定後不能改。用綁定該 dot 的 ChatGPT 帳號信箱寄件。本文不要求實際建立新地址。"
+        },
+        {
+          "title": "建立測試郵件",
+          "text": "先用下方虛構文字組成一封信。To 僅放自己的 dot 地址，Cc 留空，不加供應商，也不要用 Reply all。"
+        },
+        {
+          "title": "核對並留存結果",
+          "text": "請 dot 按資料列出差額與需要確認的項目，再比對原始數字。可以在個人資料的 Customize → Contact info → Email 查看 Recent emails；寄出狀態不證明收件者已讀。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "example",
+      "text": "用兩筆報價與一筆新增費用練習",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "technews-dotmail",
+        "openai-dot-email"
+      ]
+    },
+    {
+      "type": "code",
+      "label": "可複製郵件正文（全為虛構）",
+      "text": "請只整理下方資料，回傳給我本人審核，不聯絡供應商、不付款、不修改外部資料。逐項比較未稅新台幣金額與品項；沒有出現在報價的項目標示待確認，不判定是否合法。\\n報價 Q1：紙箱 10個×50元；標籤 2包×100元。\\n請款 I1：紙箱 10個×50元；標籤 2包×100元；運費 80元。\\n請列報價合計、請款合計、差額、差異項目與證據，並草擬一封詢問運費依據的信。不要猜稅額。"
+    },
+    {
+      "type": "table",
+      "caption": "人工核算結果（示意）",
+      "headers": [
+        "項目",
+        "報價",
+        "請款"
+      ],
+      "rows": [
+        [
+          "紙箱",
+          "500元",
+          "500元"
+        ],
+        [
+          "標籤",
+          "200元",
+          "200元"
+        ],
+        [
+          "運費",
+          "未列",
+          "80元"
+        ],
+        [
+          "合計",
+          "700元",
+          "780元"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "差額應為80元，對應新增運費，而非直接判定請款錯誤。草稿可詢問：「請協助確認80元運費的約定或計價依據，謝謝。」先核對報價條件再自行決定是否寄送。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "outcome",
+        "limits"
+      ],
+      "text": "只寄給 dot 是收件人界線，不是保密保證",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "openai-dot-email"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期得到有依據的差額清單與待審回覆。若在郵件中加入其他收件人，通過自動檢查後可能無需本人再次核准就回覆，因此不能只靠 Prompt 說不要寄出，應先把 To／Cc 範圍設對。郵件與附件可能成為 ChatGPT 對話資料，依帳戶設定處理。避免上傳真實客戶、付款憑證或機密，正式對帳仍應依內部審核流程。本文未在真實信箱或 dot 實際寄信。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "technews-dotmail",
+      "title": "科技新報｜OpenAI 為 ChatGPT Dot 設置專屬信箱",
+      "url": "https://technews.tw/2026/12/10/openai_chatgpt_dot-mail/",
+      "role": "original",
+      "checked": "2026-12-11",
+      "published": "2026-12-10"
+    },
+    {
+      "id": "openai-dot-email",
+      "title": "OpenAI Help｜Set up and use your dot’s email",
+      "url": "https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email",
+      "role": "official",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "openai-pro-tiers",
+      "title": "OpenAI Help｜About ChatGPT Pro tiers",
+      "url": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+      "role": "official",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "openai-business-cost",
+      "title": "OpenAI Help｜ChatGPT Business overview",
+      "url": "https://help.openai.com/en/articles/8792828-chatgpt-business-overview",
+      "role": "official",
+      "checked": "2026-12-11"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-11",
+      "summary": "首次建立完整操作與驗收指南：ChatGPT Dot 專屬信箱：轉寄報價與請款，先私下找出差額",
+      "sourceIds": [
+        "technews-dotmail",
+        "openai-dot-email",
+        "openai-pro-tiers",
+        "openai-business-cost"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-11",
+    "score": 91,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "提供特定單次對帳用途、收件人界線及可核算差額，不重複晨間追蹤。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "已讀原文與官方郵件、方案文檔，清楚說明回覆及核准風險。"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "含設定入口、虛構信件、金額核對與郵件紀錄檢查。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "已查Pro與Business方案美元價格及Plus尚待開放，不保證用量。"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "四節點資料流與收件人對照及金額表協助實際判斷，未渲染。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "以私下對帳案例帶入功能，費用與限制清楚分段。"
+      }
+    }
+  }
+}

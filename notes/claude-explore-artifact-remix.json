@@ -1,0 +1,276 @@
+{
+  "id": "claude-explore-artifact-remix",
+  "topicKey": "claude-explore-artifact-remix",
+  "title": "Claude Explore 小工具不用重做：複製後先用假資料驗收",
+  "summary": "看到別人做好的互動工具時，不要直接輸入自己的工作資料。先辨認公開預覽與私人副本，再以任務追蹤器的小練習核對複製範圍、權限和資料保存。",
+  "category": "AI 辦公與生產力",
+  "platforms": [
+    "Claude"
+  ],
+  "cost": "免費額度",
+  "difficulty": "入門",
+  "date": "2026-12-11",
+  "updatedDate": "2026-12-11",
+  "originalDate": "2026-12-10",
+  "costChecked": "2026-12-11",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "Explore",
+    "Artifacts",
+    "小工具",
+    "資料權限"
+  ],
+  "aliases": [
+    "Claude Explore 改編小工具",
+    "Artifacts 私人副本"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "先分辨你正在看的，是誰的工具",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "technews-explore",
+        "claude-explore-help"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "同事做過的任務追蹤器不必每次從零設計；Explore 可讓人找到並建立自己的版本。先用電腦網頁版或 Claude Desktop，登入可使用 Explore 的帳號。這項功能仍是測試版，手機 App 不支援，部分地區及組織設定也有限制。"
+    },
+    {
+      "type": "diagram",
+      "caption": "從看見工具到私人練習（原創流程）",
+      "nodes": [
+        {
+          "title": "瀏覽原作",
+          "detail": "先看作者與功能，不輸入敏感資料"
+        },
+        {
+          "title": "建立副本",
+          "detail": "確認複製項目及來源"
+        },
+        {
+          "title": "用假資料",
+          "detail": "在副本改欄位並測試"
+        },
+        {
+          "title": "驗收後採用",
+          "detail": "核對資料、權限與分享範圍"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "caption": "三種畫面，資料的處理方式不同",
+      "headers": [
+        "畫面",
+        "可以做什麼",
+        "先注意"
+      ],
+      "rows": [
+        [
+          "Everyone 公開預覽",
+          "瀏覽作品，部分內容可互動查看",
+          "變更不保存、無連接器與 Claude 互動"
+        ],
+        [
+          "Your org",
+          "組織內依權限使用共享作品",
+          "有編輯權時可能改到大家共用的資料"
+        ],
+        [
+          "私人副本",
+          "按自己需求改檔案",
+          "組織原作可見的已存資料可能被複製"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "cost",
+      "text": "先用免費帳號確認入口",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "claude-explore-help",
+        "claude-pricing"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-11 查核：官方允許各方案的已登入帳號建立 Explore 作品的自己的版本，但 Team／Enterprise 仍需有建立 Artifacts 權限。Claude Free 為每月0美元，有五小時及每週用量限制；Pro 月繳20美元或年繳200美元。本文不需購買服務或 API；Your org 屬 Team／Enterprise 功能，不把免費帳號當作具有團隊分享能力。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "從原作複製到一個可以修改的版本",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "claude-explore-help",
+        "claude-explore-announcement"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "查看作品來源",
+          "text": "從 Explore 的 Everyone 或已啟用的 Your org 找可複製的簡單任務工具。先看作者、描述和工具用途，避免不明外連及資料要求。"
+        },
+        {
+          "title": "建立私人版本",
+          "text": "在 Explore 選 Make your own；組織作品可能在三點選單內。作品頁也可使用 Duplicate。外部作品先確認來源及它使用哪些功能再繼續。"
+        },
+        {
+          "title": "先看帶進來的資料",
+          "text": "複製後查看檔案和已存資料，組織作品可能帶入你原本能看到的資料；留言不複製，有些上傳檔案也不會複製。不要直接分享副本。"
+        },
+        {
+          "title": "開 Chat 修改",
+          "text": "在副本選 Chat，貼入下方需求，要求保留必要功能。用虛構資料驗收，確認副本能保存且原作沒有被修改。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "example",
+      "text": "把簡單待辦工具改成行政追蹤器",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "claude-explore-help"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "請選一個實際可複製、沒有要求連線的任務類小工具。如果沒有合適的原作，就先停止此練習，不假設每件作品都可複製。以下是自行設計的需求及驗收情境。"
+    },
+    {
+      "type": "code",
+      "label": "改編需求 Prompt",
+      "text": "請在我的私人副本上調整這個任務工具：欄位為任務、負責人代號、期限、狀態。狀態只允許未開始、進行中、完成。未填期限顯示待確認，不要自動補日期。保留新增、編輯與完成切換功能。不要接外部應用、寄送通知或發布作品。先移除不必要的示例內容（只在本副本），提供三筆虛構資料及測試方式。"
+    },
+    {
+      "type": "table",
+      "caption": "用三筆虛構任務驗收，非實測",
+      "headers": [
+        "輸入",
+        "預期",
+        "人工檢查"
+      ],
+      "rows": [
+        [
+          "A：準備會議資料，期限空白",
+          "待確認",
+          "不自行補今天日期"
+        ],
+        [
+          "B：校對附件，進行中",
+          "切換完成",
+          "只改B這一列"
+        ],
+        [
+          "C：核對清單，未開始",
+          "重新打開副本仍有資料",
+          "確認保存位置及原作未變"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "outcome",
+        "limits"
+      ],
+      "text": "副本是私人起點，不是安全認證",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "claude-explore-help"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期得到可自行調整的工作工具。官方說明 Anthropic 不逐一驗證 Explore 作品；即使可複製也不等於可信。某些外部作品類型不能複製，免費方案可用功能亦不同。先以假資料測試，檢查它是否會要求連接器、外部傳輸或權限；有疑慮就不使用。正式分享前清掉敏感資料並核對存取權，尤其組織內的 Contributor 可能改動共享資料。本文未操作實際帳號或作品。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "technews-explore",
+      "title": "科技新報｜Anthropic 推出 Claude Explore 頁面",
+      "url": "https://technews.tw/2026/12/10/anthropics-new-explore-page-turns-claude-into-a-showroom-for-homemade-ai-apps/",
+      "role": "original",
+      "checked": "2026-12-11",
+      "published": "2026-12-10"
+    },
+    {
+      "id": "claude-explore-help",
+      "title": "Claude Help｜Use Explore to find and make your own artifacts",
+      "url": "https://support.claude.com/en/articles/18944521-use-explore-to-find-and-make-your-own-artifacts",
+      "role": "official",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "claude-explore-announcement",
+      "title": "Anthropic｜Find and build on artifacts your coworkers share",
+      "url": "https://claude.com/resources/articles/explore-artifacts",
+      "role": "official",
+      "checked": "2026-12-11",
+      "published": "2026-12-09"
+    },
+    {
+      "id": "claude-pricing",
+      "title": "Claude｜Plans & pricing",
+      "url": "https://claude.com/pricing",
+      "role": "official",
+      "checked": "2026-12-11"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-11",
+      "summary": "首次建立完整操作與驗收指南：Claude Explore 小工具不用重做：複製後先用假資料驗收",
+      "sourceIds": [
+        "technews-explore",
+        "claude-explore-help",
+        "claude-explore-announcement",
+        "claude-pricing"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-11",
+    "score": 91,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "聚焦行政追蹤器改編，區分原作及私人副本的實際操作。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "已讀科技新報原文、官方公告、Explore 操作文件與價格。"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "提供入口、複製、檢查資料、修改及三筆驗收案例。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "查核免費與Pro價格，說明組織功能及額度邊界。"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "流程及比較表清楚區分資料責任與保存狀態，未做頁面渲染。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "由資料風險導向可立即練習的小工具，章節不重複。"
+      }
+    }
+  }
+}

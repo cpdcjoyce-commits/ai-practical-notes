@@ -1,0 +1,259 @@
+{
+  "id": "gemini-event-seating-plan",
+  "topicKey": "gemini-event-seating-plan",
+  "title": "用 Gemini 排活動座位：先守住硬條件，再處理人情偏好",
+  "summary": "婚宴或小型聚餐要安排座位時，先把桌數、容量與必須遵守的條件列清楚，再讓 Gemini 提出分桌草案。用八位虛構來賓練習，逐桌驗收，不交出真實個資。",
+  "category": "AI 生活與學習",
+  "platforms": [
+    "Gemini"
+  ],
+  "cost": "免費額度",
+  "difficulty": "入門",
+  "date": "2026-12-11",
+  "updatedDate": "2026-12-11",
+  "originalDate": "2026-12-09",
+  "costChecked": "2026-12-11",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "活動規劃",
+    "座位表",
+    "條件核對"
+  ],
+  "aliases": [
+    "Gemini 婚禮座位安排",
+    "AI 分桌規劃"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "先把必須遵守的條件寫清楚",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "google-wedding"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "安排婚宴、家庭聚餐或小型讀書會時，最難的不是畫桌子，而是確保每個人都有座位、不能拆開的人坐在一起。準備桌數、容量、匿名來賓代號，以及場地已確認的無障礙條件。Google 原文於 2026-12-09 發布，來源收錄日期為 12/10。"
+    },
+    {
+      "type": "diagram",
+      "caption": "從匿名名單到人工確認的分桌流程（原創示意）",
+      "nodes": [
+        {
+          "title": "準備資料",
+          "detail": "桌數、容量、匿名名單"
+        },
+        {
+          "title": "區分條件",
+          "detail": "必須遵守與可協商偏好"
+        },
+        {
+          "title": "提出草案",
+          "detail": "每桌人數及未滿足偏好"
+        },
+        {
+          "title": "逐桌驗收",
+          "detail": "查漏人、重複、容量，再採用"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "caption": "條件不能混為一談",
+      "headers": [
+        "類型",
+        "本例",
+        "處理"
+      ],
+      "rows": [
+        [
+          "硬條件",
+          "每桌最多4人、A與B同桌",
+          "不符合即退回"
+        ],
+        [
+          "偏好",
+          "E希望與F同桌",
+          "可調整，但要說明"
+        ],
+        [
+          "未確認",
+          "實際動線是否無障礙",
+          "詢問場地，不猜測"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "cost",
+      "text": "不需要付費功能就能練習",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "google-gemini-limits",
+        "google-tw-plans"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-11 查核：台灣個人 Gemini 免費方案為每月新台幣0元，需 Google 帳戶。一般文字聊天有用量限制，依提示詞與對話長度等因素變動，且有五小時及每週上限。本文只貼短文字，不需要付費 API、圖片生成、外掛或試算表整合；若用量用完，等待重置。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "把座位表當成一張待驗收的草案",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "google-wedding"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "開新對話",
+          "text": "登入 gemini.google.com，先準備匿名來賓代號，不使用真實姓名與聯絡資料。"
+        },
+        {
+          "title": "貼入條件",
+          "text": "將下面的練習指令整段貼上，請它先檢查條件是否矛盾，若無解就不要硬排。"
+        },
+        {
+          "title": "逐桌人工驗收",
+          "text": "對照原名單逐一勾選，確認每人恰好一次、每桌容量及所有硬條件。"
+        },
+        {
+          "title": "再處理偏好",
+          "text": "如果要交換人員，要求重新列完整分桌表與違反的條件，再做一次相同驗收。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "example",
+      "text": "八位來賓、兩張桌子的小練習",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "google-wedding"
+      ]
+    },
+    {
+      "type": "code",
+      "label": "可複製 Prompt（虛構資料）",
+      "text": "請用繁體中文安排來賓 A、B、C、D、E、F、G、H，桌1與桌2各最多4人。硬條件：A與B同桌；C與D不同桌；G必須在桌1（已確認桌1可無障礙到達）。偏好：E與F同桌。每位來賓只能出現一次。先檢查條件是否可行，再輸出每桌名單、人數、每個硬條件的核對，以及未滿足偏好。若條件衝突請指出，不要捏造座位。不要聯絡、預訂或修改外部資料。"
+    },
+    {
+      "type": "table",
+      "caption": "人工推導的合理輸出，非模型實測",
+      "headers": [
+        "桌別",
+        "代號",
+        "人數"
+      ],
+      "rows": [
+        [
+          "桌1",
+          "A、B、C、G",
+          "4"
+        ],
+        [
+          "桌2",
+          "D、E、F、H",
+          "4"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "這個安排讓 A、B 同桌，C、D 分開，G 位於桌1，E、F 也同桌。若把桌2的H再加入桌1，便同時出現重複和超容量；這類錯誤應在採用前退回。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "outcome",
+        "limits"
+      ],
+      "text": "座位清單正確，仍不等於場地已安排",
+      "updatedDate": "2026-12-11",
+      "sourceIds": [
+        "google-wedding"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期成果是可複製到活動表格的匿名座位草案，並附可逐條檢查的理由。使用正式名單前先取得資料處理權限，勿上傳健康資訊、關係衝突或聯絡資料。場地動線、實際桌型、兒童座椅與餐食需求應由主辦者或場地方確認。這篇未實際操作 Gemini，所有示例都是自行設計。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "google-wedding",
+      "title": "Google｜7 ways to take the stress out of wedding planning with Gemini",
+      "url": "https://blog.google/products-and-platforms/products/gemini/wedding-planning-gemini/",
+      "role": "original_official",
+      "checked": "2026-12-11",
+      "published": "2026-12-09"
+    },
+    {
+      "id": "google-gemini-limits",
+      "title": "Google｜Gemini 使用限制與方案",
+      "url": "https://support.google.com/gemini/answer/16275805?hl=zh-Hant",
+      "role": "official",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "google-tw-plans",
+      "title": "Google｜台灣 Gemini 訂閱方案",
+      "url": "https://gemini.google/tw/subscriptions/?hl=zh-TW",
+      "role": "official",
+      "checked": "2026-12-11"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-11",
+      "summary": "首次建立完整操作與驗收指南：用 Gemini 排活動座位：先守住硬條件，再處理人情偏好",
+      "sourceIds": [
+        "google-wedding",
+        "google-gemini-limits",
+        "google-tw-plans"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-11",
+    "score": 91,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "以兩桌八人安排解決具體活動需求，硬條件與偏好分開。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "已讀官方原文及方案限制，原文日期與來源表日期分開。"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "提供完整匿名輸入、操作與可人工驗算的結果，不依賴外掛。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "已查台灣0元方案及用量重置，不承諾免費不限量。"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "原生流程圖與條件、座位兩張短表直接協助讀者驗收，未渲染。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "以條件分類帶入練習，避免婚宴規劃的其他不必要功能。"
+      }
+    }
+  }
+}

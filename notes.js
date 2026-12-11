@@ -759,6 +759,265 @@ window.AI_NOTES = [
     }
   },
   {
+    "id": "gemini-event-seating-plan",
+    "topicKey": "gemini-event-seating-plan",
+    "title": "用 Gemini 排活動座位：先守住硬條件，再處理人情偏好",
+    "summary": "婚宴或小型聚餐要安排座位時，先把桌數、容量與必須遵守的條件列清楚，再讓 Gemini 提出分桌草案。用八位虛構來賓練習，逐桌驗收，不交出真實個資。",
+    "category": "AI 生活與學習",
+    "platforms": [
+      "Gemini"
+    ],
+    "cost": "免費額度",
+    "difficulty": "入門",
+    "date": "2026-12-11",
+    "updatedDate": "2026-12-11",
+    "originalDate": "2026-12-09",
+    "costChecked": "2026-12-11",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "活動規劃",
+      "座位表",
+      "條件核對"
+    ],
+    "aliases": [
+      "Gemini 婚禮座位安排",
+      "AI 分桌規劃"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": [
+          "use",
+          "requirements"
+        ],
+        "text": "先把必須遵守的條件寫清楚",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "google-wedding"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "安排婚宴、家庭聚餐或小型讀書會時，最難的不是畫桌子，而是確保每個人都有座位、不能拆開的人坐在一起。準備桌數、容量、匿名來賓代號，以及場地已確認的無障礙條件。Google 原文於 2026-12-09 發布，來源收錄日期為 12/10。"
+      },
+      {
+        "type": "diagram",
+        "caption": "從匿名名單到人工確認的分桌流程（原創示意）",
+        "nodes": [
+          {
+            "title": "準備資料",
+            "detail": "桌數、容量、匿名名單"
+          },
+          {
+            "title": "區分條件",
+            "detail": "必須遵守與可協商偏好"
+          },
+          {
+            "title": "提出草案",
+            "detail": "每桌人數及未滿足偏好"
+          },
+          {
+            "title": "逐桌驗收",
+            "detail": "查漏人、重複、容量，再採用"
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "條件不能混為一談",
+        "headers": [
+          "類型",
+          "本例",
+          "處理"
+        ],
+        "rows": [
+          [
+            "硬條件",
+            "每桌最多4人、A與B同桌",
+            "不符合即退回"
+          ],
+          [
+            "偏好",
+            "E希望與F同桌",
+            "可調整，但要說明"
+          ],
+          [
+            "未確認",
+            "實際動線是否無障礙",
+            "詢問場地，不猜測"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "cost",
+        "text": "不需要付費功能就能練習",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "google-gemini-limits",
+          "google-tw-plans"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "2026-12-11 查核：台灣個人 Gemini 免費方案為每月新台幣0元，需 Google 帳戶。一般文字聊天有用量限制，依提示詞與對話長度等因素變動，且有五小時及每週上限。本文只貼短文字，不需要付費 API、圖片生成、外掛或試算表整合；若用量用完，等待重置。"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "把座位表當成一張待驗收的草案",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "google-wedding"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "開新對話",
+            "text": "登入 gemini.google.com，先準備匿名來賓代號，不使用真實姓名與聯絡資料。"
+          },
+          {
+            "title": "貼入條件",
+            "text": "將下面的練習指令整段貼上，請它先檢查條件是否矛盾，若無解就不要硬排。"
+          },
+          {
+            "title": "逐桌人工驗收",
+            "text": "對照原名單逐一勾選，確認每人恰好一次、每桌容量及所有硬條件。"
+          },
+          {
+            "title": "再處理偏好",
+            "text": "如果要交換人員，要求重新列完整分桌表與違反的條件，再做一次相同驗收。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "example",
+        "text": "八位來賓、兩張桌子的小練習",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "google-wedding"
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可複製 Prompt（虛構資料）",
+        "text": "請用繁體中文安排來賓 A、B、C、D、E、F、G、H，桌1與桌2各最多4人。硬條件：A與B同桌；C與D不同桌；G必須在桌1（已確認桌1可無障礙到達）。偏好：E與F同桌。每位來賓只能出現一次。先檢查條件是否可行，再輸出每桌名單、人數、每個硬條件的核對，以及未滿足偏好。若條件衝突請指出，不要捏造座位。不要聯絡、預訂或修改外部資料。"
+      },
+      {
+        "type": "table",
+        "caption": "人工推導的合理輸出，非模型實測",
+        "headers": [
+          "桌別",
+          "代號",
+          "人數"
+        ],
+        "rows": [
+          [
+            "桌1",
+            "A、B、C、G",
+            "4"
+          ],
+          [
+            "桌2",
+            "D、E、F、H",
+            "4"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "這個安排讓 A、B 同桌，C、D 分開，G 位於桌1，E、F 也同桌。若把桌2的H再加入桌1，便同時出現重複和超容量；這類錯誤應在採用前退回。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "outcome",
+          "limits"
+        ],
+        "text": "座位清單正確，仍不等於場地已安排",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "google-wedding"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期成果是可複製到活動表格的匿名座位草案，並附可逐條檢查的理由。使用正式名單前先取得資料處理權限，勿上傳健康資訊、關係衝突或聯絡資料。場地動線、實際桌型、兒童座椅與餐食需求應由主辦者或場地方確認。這篇未實際操作 Gemini，所有示例都是自行設計。"
+      }
+    ],
+    "sources": [
+      {
+        "id": "google-wedding",
+        "title": "Google｜7 ways to take the stress out of wedding planning with Gemini",
+        "url": "https://blog.google/products-and-platforms/products/gemini/wedding-planning-gemini/",
+        "role": "original_official",
+        "checked": "2026-12-11",
+        "published": "2026-12-09"
+      },
+      {
+        "id": "google-gemini-limits",
+        "title": "Google｜Gemini 使用限制與方案",
+        "url": "https://support.google.com/gemini/answer/16275805?hl=zh-Hant",
+        "role": "official",
+        "checked": "2026-12-11"
+      },
+      {
+        "id": "google-tw-plans",
+        "title": "Google｜台灣 Gemini 訂閱方案",
+        "url": "https://gemini.google/tw/subscriptions/?hl=zh-TW",
+        "role": "official",
+        "checked": "2026-12-11"
+      }
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-11",
+        "summary": "首次建立完整操作與驗收指南：用 Gemini 排活動座位：先守住硬條件，再處理人情偏好",
+        "sourceIds": [
+          "google-wedding",
+          "google-gemini-limits",
+          "google-tw-plans"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-11",
+      "score": 91,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "以兩桌八人安排解決具體活動需求，硬條件與偏好分開。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "已讀官方原文及方案限制，原文日期與來源表日期分開。"
+        },
+        "reproducibility": {
+          "score": 18,
+          "reason": "提供完整匿名輸入、操作與可人工驗算的結果，不依賴外掛。"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "已查台灣0元方案及用量重置，不承諾免費不限量。"
+        },
+        "visual": {
+          "score": 8,
+          "reason": "原生流程圖與條件、座位兩張短表直接協助讀者驗收，未渲染。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "以條件分類帶入練習，避免婚宴規劃的其他不必要功能。"
+        }
+      }
+    }
+  },
+  {
     "id": "gemini-cli-city-temperature-review",
     "topicKey": "gemini-cli-city-temperature-review",
     "aliases": [
@@ -1102,6 +1361,562 @@ window.AI_NOTES = [
         ]
       }
     ]
+  },
+  {
+    "id": "claude-explore-artifact-remix",
+    "topicKey": "claude-explore-artifact-remix",
+    "title": "Claude Explore 小工具不用重做：複製後先用假資料驗收",
+    "summary": "看到別人做好的互動工具時，不要直接輸入自己的工作資料。先辨認公開預覽與私人副本，再以任務追蹤器的小練習核對複製範圍、權限和資料保存。",
+    "category": "AI 辦公與生產力",
+    "platforms": [
+      "Claude"
+    ],
+    "cost": "免費額度",
+    "difficulty": "入門",
+    "date": "2026-12-11",
+    "updatedDate": "2026-12-11",
+    "originalDate": "2026-12-10",
+    "costChecked": "2026-12-11",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "Explore",
+      "Artifacts",
+      "小工具",
+      "資料權限"
+    ],
+    "aliases": [
+      "Claude Explore 改編小工具",
+      "Artifacts 私人副本"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": [
+          "use",
+          "requirements"
+        ],
+        "text": "先分辨你正在看的，是誰的工具",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "technews-explore",
+          "claude-explore-help"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "同事做過的任務追蹤器不必每次從零設計；Explore 可讓人找到並建立自己的版本。先用電腦網頁版或 Claude Desktop，登入可使用 Explore 的帳號。這項功能仍是測試版，手機 App 不支援，部分地區及組織設定也有限制。"
+      },
+      {
+        "type": "diagram",
+        "caption": "從看見工具到私人練習（原創流程）",
+        "nodes": [
+          {
+            "title": "瀏覽原作",
+            "detail": "先看作者與功能，不輸入敏感資料"
+          },
+          {
+            "title": "建立副本",
+            "detail": "確認複製項目及來源"
+          },
+          {
+            "title": "用假資料",
+            "detail": "在副本改欄位並測試"
+          },
+          {
+            "title": "驗收後採用",
+            "detail": "核對資料、權限與分享範圍"
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "三種畫面，資料的處理方式不同",
+        "headers": [
+          "畫面",
+          "可以做什麼",
+          "先注意"
+        ],
+        "rows": [
+          [
+            "Everyone 公開預覽",
+            "瀏覽作品，部分內容可互動查看",
+            "變更不保存、無連接器與 Claude 互動"
+          ],
+          [
+            "Your org",
+            "組織內依權限使用共享作品",
+            "有編輯權時可能改到大家共用的資料"
+          ],
+          [
+            "私人副本",
+            "按自己需求改檔案",
+            "組織原作可見的已存資料可能被複製"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "cost",
+        "text": "先用免費帳號確認入口",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "claude-explore-help",
+          "claude-pricing"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "2026-12-11 查核：官方允許各方案的已登入帳號建立 Explore 作品的自己的版本，但 Team／Enterprise 仍需有建立 Artifacts 權限。Claude Free 為每月0美元，有五小時及每週用量限制；Pro 月繳20美元或年繳200美元。本文不需購買服務或 API；Your org 屬 Team／Enterprise 功能，不把免費帳號當作具有團隊分享能力。"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "從原作複製到一個可以修改的版本",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "claude-explore-help",
+          "claude-explore-announcement"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "查看作品來源",
+            "text": "從 Explore 的 Everyone 或已啟用的 Your org 找可複製的簡單任務工具。先看作者、描述和工具用途，避免不明外連及資料要求。"
+          },
+          {
+            "title": "建立私人版本",
+            "text": "在 Explore 選 Make your own；組織作品可能在三點選單內。作品頁也可使用 Duplicate。外部作品先確認來源及它使用哪些功能再繼續。"
+          },
+          {
+            "title": "先看帶進來的資料",
+            "text": "複製後查看檔案和已存資料，組織作品可能帶入你原本能看到的資料；留言不複製，有些上傳檔案也不會複製。不要直接分享副本。"
+          },
+          {
+            "title": "開 Chat 修改",
+            "text": "在副本選 Chat，貼入下方需求，要求保留必要功能。用虛構資料驗收，確認副本能保存且原作沒有被修改。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "example",
+        "text": "把簡單待辦工具改成行政追蹤器",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "claude-explore-help"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "請選一個實際可複製、沒有要求連線的任務類小工具。如果沒有合適的原作，就先停止此練習，不假設每件作品都可複製。以下是自行設計的需求及驗收情境。"
+      },
+      {
+        "type": "code",
+        "label": "改編需求 Prompt",
+        "text": "請在我的私人副本上調整這個任務工具：欄位為任務、負責人代號、期限、狀態。狀態只允許未開始、進行中、完成。未填期限顯示待確認，不要自動補日期。保留新增、編輯與完成切換功能。不要接外部應用、寄送通知或發布作品。先移除不必要的示例內容（只在本副本），提供三筆虛構資料及測試方式。"
+      },
+      {
+        "type": "table",
+        "caption": "用三筆虛構任務驗收，非實測",
+        "headers": [
+          "輸入",
+          "預期",
+          "人工檢查"
+        ],
+        "rows": [
+          [
+            "A：準備會議資料，期限空白",
+            "待確認",
+            "不自行補今天日期"
+          ],
+          [
+            "B：校對附件，進行中",
+            "切換完成",
+            "只改B這一列"
+          ],
+          [
+            "C：核對清單，未開始",
+            "重新打開副本仍有資料",
+            "確認保存位置及原作未變"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "outcome",
+          "limits"
+        ],
+        "text": "副本是私人起點，不是安全認證",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "claude-explore-help"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期得到可自行調整的工作工具。官方說明 Anthropic 不逐一驗證 Explore 作品；即使可複製也不等於可信。某些外部作品類型不能複製，免費方案可用功能亦不同。先以假資料測試，檢查它是否會要求連接器、外部傳輸或權限；有疑慮就不使用。正式分享前清掉敏感資料並核對存取權，尤其組織內的 Contributor 可能改動共享資料。本文未操作實際帳號或作品。"
+      }
+    ],
+    "sources": [
+      {
+        "id": "technews-explore",
+        "title": "科技新報｜Anthropic 推出 Claude Explore 頁面",
+        "url": "https://technews.tw/2026/12/10/anthropics-new-explore-page-turns-claude-into-a-showroom-for-homemade-ai-apps/",
+        "role": "original",
+        "checked": "2026-12-11",
+        "published": "2026-12-10"
+      },
+      {
+        "id": "claude-explore-help",
+        "title": "Claude Help｜Use Explore to find and make your own artifacts",
+        "url": "https://support.claude.com/en/articles/18944521-use-explore-to-find-and-make-your-own-artifacts",
+        "role": "official",
+        "checked": "2026-12-11"
+      },
+      {
+        "id": "claude-explore-announcement",
+        "title": "Anthropic｜Find and build on artifacts your coworkers share",
+        "url": "https://claude.com/resources/articles/explore-artifacts",
+        "role": "official",
+        "checked": "2026-12-11",
+        "published": "2026-12-09"
+      },
+      {
+        "id": "claude-pricing",
+        "title": "Claude｜Plans \u0026 pricing",
+        "url": "https://claude.com/pricing",
+        "role": "official",
+        "checked": "2026-12-11"
+      }
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-11",
+        "summary": "首次建立完整操作與驗收指南：Claude Explore 小工具不用重做：複製後先用假資料驗收",
+        "sourceIds": [
+          "technews-explore",
+          "claude-explore-help",
+          "claude-explore-announcement",
+          "claude-pricing"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-11",
+      "score": 91,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "聚焦行政追蹤器改編，區分原作及私人副本的實際操作。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "已讀科技新報原文、官方公告、Explore 操作文件與價格。"
+        },
+        "reproducibility": {
+          "score": 18,
+          "reason": "提供入口、複製、檢查資料、修改及三筆驗收案例。"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "查核免費與Pro價格，說明組織功能及額度邊界。"
+        },
+        "visual": {
+          "score": 8,
+          "reason": "流程及比較表清楚區分資料責任與保存狀態，未做頁面渲染。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "由資料風險導向可立即練習的小工具，章節不重複。"
+        }
+      }
+    }
+  },
+  {
+    "id": "chatgpt-dotmail-invoice-review",
+    "topicKey": "chatgpt-dotmail-invoice-review",
+    "title": "ChatGPT Dot 專屬信箱：轉寄報價與請款，先私下找出差額",
+    "summary": "不必連接整個收件匣，也能把選定郵件交給 dot 核對。用虛構報價與請款資料練習，重點是只寄給 dot、保留原始證據、核對金額後才由人決定回覆。",
+    "category": "AI 自動化與 Agent",
+    "platforms": [
+      "ChatGPT"
+    ],
+    "cost": "付費",
+    "difficulty": "入門",
+    "date": "2026-12-11",
+    "updatedDate": "2026-12-11",
+    "originalDate": "2026-12-10",
+    "costChecked": "2026-12-11",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "Dotmail",
+      "報價核對",
+      "郵件收件人"
+    ],
+    "aliases": [
+      "ChatGPT Dot 專屬信箱",
+      "Dotmail 請款差額核對"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": [
+          "use",
+          "requirements"
+        ],
+        "text": "兩份郵件，先不讓供應商看到 AI 的判斷",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "technews-dotmail",
+          "openai-dot-email"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Dotmail 的用途是用郵件交辦單次工作，和定時讀取行事曆的晨間追蹤不同。本篇練習核對報價與請款差額。需已有支援 Dotmail 的 dot、帳號綁定的寄件信箱，以及經授權可處理的文件。設定專屬地址不會自動授予整個收件匣的存取權。"
+      },
+      {
+        "type": "diagram",
+        "caption": "私下對帳的資料流（原創示意）",
+        "nodes": [
+          {
+            "title": "本人信箱",
+            "detail": "只挑報價與請款兩份資料"
+          },
+          {
+            "title": "只寄給 dot",
+            "detail": "收件人只有 dot，不加副本"
+          },
+          {
+            "title": "差額草稿",
+            "detail": "列出項目、金額與來源依據"
+          },
+          {
+            "title": "人工核對",
+            "detail": "確認後由本人另行回覆"
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "寄件方式決定回覆範圍",
+        "headers": [
+          "寄出方式",
+          "可能收到 dot 回覆的人",
+          "適合情境"
+        ],
+        "rows": [
+          [
+            "只寄／轉寄給 dot",
+            "只有帳號擁有者",
+            "先核對、草擬回覆"
+          ],
+          [
+            "在 To／Cc 放其他人",
+            "你與其他列出的收件者",
+            "不適合未審查的差額"
+          ],
+          [
+            "別人回覆原信串",
+            "dot 不會自行讀取該回覆",
+            "本人再選擇是否轉寄"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "cost",
+        "text": "目前並非所有 dot 帳號都支援信箱",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "openai-dot-email",
+          "openai-pro-tiers",
+          "openai-business-cost"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "2026-12-11 查核：Dotmail 目前向 Pro 與 Business 提供，Plus 尚待開放，Enterprise 管理員預覽預設關閉。Pro 官方月費為100、200或500美元；Business 標準席月繳每人25美元或年繳折算每月20美元。實際價格依地區及帳號而異。另有寄件限制，官方未保證固定次數；本篇使用既有合資格帳號，不必新增付費 API 或升級。沒有入口時可先在一般聊天練習同一份匿名資料，但這不是 Dotmail 實測。"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "建立私人交辦路徑",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "openai-dot-email"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "確認信箱入口",
+            "text": "在網頁或桌面打開 dot 個人資料，選 Customize → Contact info → Email 的 Set up；手機可在對話中詢問設定。沒有入口就先停止。"
+          },
+          {
+            "title": "確認地址與寄件身分",
+            "text": "依畫面選定地址，帳號名稱設定後不能改。用綁定該 dot 的 ChatGPT 帳號信箱寄件。本文不要求實際建立新地址。"
+          },
+          {
+            "title": "建立測試郵件",
+            "text": "先用下方虛構文字組成一封信。To 僅放自己的 dot 地址，Cc 留空，不加供應商，也不要用 Reply all。"
+          },
+          {
+            "title": "核對並留存結果",
+            "text": "請 dot 按資料列出差額與需要確認的項目，再比對原始數字。可以在個人資料的 Customize → Contact info → Email 查看 Recent emails；寄出狀態不證明收件者已讀。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "example",
+        "text": "用兩筆報價與一筆新增費用練習",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "technews-dotmail",
+          "openai-dot-email"
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可複製郵件正文（全為虛構）",
+        "text": "請只整理下方資料，回傳給我本人審核，不聯絡供應商、不付款、不修改外部資料。逐項比較未稅新台幣金額與品項；沒有出現在報價的項目標示待確認，不判定是否合法。\\n報價 Q1：紙箱 10個×50元；標籤 2包×100元。\\n請款 I1：紙箱 10個×50元；標籤 2包×100元；運費 80元。\\n請列報價合計、請款合計、差額、差異項目與證據，並草擬一封詢問運費依據的信。不要猜稅額。"
+      },
+      {
+        "type": "table",
+        "caption": "人工核算結果（示意）",
+        "headers": [
+          "項目",
+          "報價",
+          "請款"
+        ],
+        "rows": [
+          [
+            "紙箱",
+            "500元",
+            "500元"
+          ],
+          [
+            "標籤",
+            "200元",
+            "200元"
+          ],
+          [
+            "運費",
+            "未列",
+            "80元"
+          ],
+          [
+            "合計",
+            "700元",
+            "780元"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "差額應為80元，對應新增運費，而非直接判定請款錯誤。草稿可詢問：「請協助確認80元運費的約定或計價依據，謝謝。」先核對報價條件再自行決定是否寄送。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "outcome",
+          "limits"
+        ],
+        "text": "只寄給 dot 是收件人界線，不是保密保證",
+        "updatedDate": "2026-12-11",
+        "sourceIds": [
+          "openai-dot-email"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期得到有依據的差額清單與待審回覆。若在郵件中加入其他收件人，通過自動檢查後可能無需本人再次核准就回覆，因此不能只靠 Prompt 說不要寄出，應先把 To／Cc 範圍設對。郵件與附件可能成為 ChatGPT 對話資料，依帳戶設定處理。避免上傳真實客戶、付款憑證或機密，正式對帳仍應依內部審核流程。本文未在真實信箱或 dot 實際寄信。"
+      }
+    ],
+    "sources": [
+      {
+        "id": "technews-dotmail",
+        "title": "科技新報｜OpenAI 為 ChatGPT Dot 設置專屬信箱",
+        "url": "https://technews.tw/2026/12/10/openai_chatgpt_dot-mail/",
+        "role": "original",
+        "checked": "2026-12-11",
+        "published": "2026-12-10"
+      },
+      {
+        "id": "openai-dot-email",
+        "title": "OpenAI Help｜Set up and use your dot’s email",
+        "url": "https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email",
+        "role": "official",
+        "checked": "2026-12-11"
+      },
+      {
+        "id": "openai-pro-tiers",
+        "title": "OpenAI Help｜About ChatGPT Pro tiers",
+        "url": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+        "role": "official",
+        "checked": "2026-12-11"
+      },
+      {
+        "id": "openai-business-cost",
+        "title": "OpenAI Help｜ChatGPT Business overview",
+        "url": "https://help.openai.com/en/articles/8792828-chatgpt-business-overview",
+        "role": "official",
+        "checked": "2026-12-11"
+      }
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-11",
+        "summary": "首次建立完整操作與驗收指南：ChatGPT Dot 專屬信箱：轉寄報價與請款，先私下找出差額",
+        "sourceIds": [
+          "technews-dotmail",
+          "openai-dot-email",
+          "openai-pro-tiers",
+          "openai-business-cost"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-11",
+      "score": 91,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "提供特定單次對帳用途、收件人界線及可核算差額，不重複晨間追蹤。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "已讀原文與官方郵件、方案文檔，清楚說明回覆及核准風險。"
+        },
+        "reproducibility": {
+          "score": 18,
+          "reason": "含設定入口、虛構信件、金額核對與郵件紀錄檢查。"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "已查Pro與Business方案美元價格及Plus尚待開放，不保證用量。"
+        },
+        "visual": {
+          "score": 8,
+          "reason": "四節點資料流與收件人對照及金額表協助實際判斷，未渲染。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "以私下對帳案例帶入功能，費用與限制清楚分段。"
+        }
+      }
+    }
   },
   {
     "id": "n8n-inquiry-review",
