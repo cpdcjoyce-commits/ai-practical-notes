@@ -9,8 +9,8 @@
   ],
   "cost": "付費",
   "difficulty": "入門",
-  "date": "2026-12-11",
-  "updatedDate": "2026-12-11",
+  "date": "2026-12-13",
+  "updatedDate": "2026-12-13",
   "originalDate": "2026-12-10",
   "costChecked": "2026-12-11",
   "verification": "資料已查核／未實測",
@@ -31,7 +31,7 @@
         "requirements"
       ],
       "text": "兩份郵件，先不讓供應商看到 AI 的判斷",
-      "updatedDate": "2026-12-11",
+      "updatedDate": "2026-12-13",
       "sourceIds": [
         "technews-dotmail",
         "openai-dot-email"
@@ -93,7 +93,7 @@
       "type": "heading",
       "section": "cost",
       "text": "目前並非所有 dot 帳號都支援信箱",
-      "updatedDate": "2026-12-11",
+      "updatedDate": "2026-12-13",
       "sourceIds": [
         "openai-dot-email",
         "openai-pro-tiers",
@@ -108,7 +108,7 @@
       "type": "heading",
       "section": "steps",
       "text": "建立私人交辦路徑",
-      "updatedDate": "2026-12-11",
+      "updatedDate": "2026-12-13",
       "sourceIds": [
         "openai-dot-email"
       ]
@@ -138,7 +138,7 @@
       "type": "heading",
       "section": "example",
       "text": "用兩筆報價與一筆新增費用練習",
-      "updatedDate": "2026-12-11",
+      "updatedDate": "2026-12-13",
       "sourceIds": [
         "technews-dotmail",
         "openai-dot-email"
@@ -147,7 +147,7 @@
     {
       "type": "code",
       "label": "可複製郵件正文（全為虛構）",
-      "text": "請只整理下方資料，回傳給我本人審核，不聯絡供應商、不付款、不修改外部資料。逐項比較未稅新台幣金額與品項；沒有出現在報價的項目標示待確認，不判定是否合法。\\n報價 Q1：紙箱 10個×50元；標籤 2包×100元。\\n請款 I1：紙箱 10個×50元；標籤 2包×100元；運費 80元。\\n請列報價合計、請款合計、差額、差異項目與證據，並草擬一封詢問運費依據的信。不要猜稅額。"
+      "text": "請只整理下方資料，回傳給我本人審核，不聯絡供應商、不付款、不修改外部資料。逐項比較未稅新台幣金額與品項；沒有出現在報價的項目標示待確認，不判定是否合法。\n報價 Q1：紙箱 10個×50元；標籤 2包×100元。\n請款 I1：紙箱 10個×50元；標籤 2包×100元；運費 80元。\n請列報價合計、請款合計、差額、差異項目與證據，並草擬一封詢問運費依據的信。不要猜稅額。"
     },
     {
       "type": "table",
@@ -191,7 +191,7 @@
         "limits"
       ],
       "text": "只寄給 dot 是收件人界線，不是保密保證",
-      "updatedDate": "2026-12-11",
+      "updatedDate": "2026-12-13",
       "sourceIds": [
         "openai-dot-email"
       ]
@@ -236,7 +236,7 @@
     {
       "version": 1,
       "type": "created",
-      "date": "2026-12-11",
+      "date": "2026-12-13",
       "summary": "首次建立完整操作與驗收指南：ChatGPT Dot 專屬信箱：轉寄報價與請款，先私下找出差額",
       "sourceIds": [
         "technews-dotmail",

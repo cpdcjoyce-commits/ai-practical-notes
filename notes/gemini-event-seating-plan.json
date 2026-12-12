@@ -9,8 +9,8 @@
   ],
   "cost": "免費額度",
   "difficulty": "入門",
-  "date": "2026-12-11",
-  "updatedDate": "2026-12-11",
+  "date": "2026-12-13",
+  "updatedDate": "2026-12-13",
   "originalDate": "2026-12-09",
   "costChecked": "2026-12-11",
   "verification": "資料已查核／未實測",
@@ -31,7 +31,7 @@
         "requirements"
       ],
       "text": "先把必須遵守的條件寫清楚",
-      "updatedDate": "2026-12-11",
+      "updatedDate": "2026-12-13",
       "sourceIds": [
         "google-wedding"
       ]
@@ -92,7 +92,7 @@
       "type": "heading",
       "section": "cost",
       "text": "不需要付費功能就能練習",
-      "updatedDate": "2026-12-11",
+      "updatedDate": "2026-12-13",
       "sourceIds": [
         "google-gemini-limits",
         "google-tw-plans"
@@ -106,7 +106,7 @@
       "type": "heading",
       "section": "steps",
       "text": "把座位表當成一張待驗收的草案",
-      "updatedDate": "2026-12-11",
+      "updatedDate": "2026-12-13",
       "sourceIds": [
         "google-wedding"
       ]
@@ -136,7 +136,7 @@
       "type": "heading",
       "section": "example",
       "text": "八位來賓、兩張桌子的小練習",
-      "updatedDate": "2026-12-11",
+      "updatedDate": "2026-12-13",
       "sourceIds": [
         "google-wedding"
       ]
@@ -178,7 +178,7 @@
         "limits"
       ],
       "text": "座位清單正確，仍不等於場地已安排",
-      "updatedDate": "2026-12-11",
+      "updatedDate": "2026-12-13",
       "sourceIds": [
         "google-wedding"
       ]
@@ -216,7 +216,7 @@
     {
       "version": 1,
       "type": "created",
-      "date": "2026-12-11",
+      "date": "2026-12-13",
       "summary": "首次建立完整操作與驗收指南：用 Gemini 排活動座位：先守住硬條件，再處理人情偏好",
       "sourceIds": [
         "google-wedding",

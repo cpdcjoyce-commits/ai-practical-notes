@@ -9,8 +9,8 @@
   ],
   "cost": "免費額度",
   "difficulty": "入門",
-  "date": "2026-12-11",
-  "updatedDate": "2026-12-11",
+  "date": "2026-12-13",
+  "updatedDate": "2026-12-13",
   "originalDate": "2026-12-10",
   "costChecked": "2026-12-11",
   "verification": "資料已查核／未實測",
@@ -32,7 +32,7 @@
         "requirements"
       ],
       "text": "先分辨你正在看的，是誰的工具",
-      "updatedDate": "2026-12-11",
+      "updatedDate": "2026-12-13",
       "sourceIds": [
         "technews-explore",
         "claude-explore-help"
@@ -94,7 +94,7 @@
       "type": "heading",
       "section": "cost",
       "text": "先用免費帳號確認入口",
-      "updatedDate": "2026-12-11",
+      "updatedDate": "2026-12-13",
       "sourceIds": [
         "claude-explore-help",
         "claude-pricing"
@@ -108,7 +108,7 @@
       "type": "heading",
       "section": "steps",
       "text": "從原作複製到一個可以修改的版本",
-      "updatedDate": "2026-12-11",
+      "updatedDate": "2026-12-13",
       "sourceIds": [
         "claude-explore-help",
         "claude-explore-announcement"
@@ -139,7 +139,7 @@
       "type": "heading",
       "section": "example",
       "text": "把簡單待辦工具改成行政追蹤器",
-      "updatedDate": "2026-12-11",
+      "updatedDate": "2026-12-13",
       "sourceIds": [
         "claude-explore-help"
       ]
@@ -186,7 +186,7 @@
         "limits"
       ],
       "text": "副本是私人起點，不是安全認證",
-      "updatedDate": "2026-12-11",
+      "updatedDate": "2026-12-13",
       "sourceIds": [
         "claude-explore-help"
       ]
@@ -232,7 +232,7 @@
     {
       "version": 1,
       "type": "created",
-      "date": "2026-12-11",
+      "date": "2026-12-13",
       "summary": "首次建立完整操作與驗收指南：Claude Explore 小工具不用重做：複製後先用假資料驗收",
       "sourceIds": [
         "technews-explore",
