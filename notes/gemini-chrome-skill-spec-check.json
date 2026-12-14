@@ -1,0 +1,272 @@
+{
+  "id": "gemini-chrome-skill-spec-check",
+  "title": "把網頁規格審查做成 Gemini Chrome 技能：先手動跑，再開自動套用",
+  "summary": "每次比較設備或審查公開規格，都要重寫同一套條件嗎？把檢核規則存成技能，用公開網頁驗證缺漏、證據及預算，再決定是否自動套用。",
+  "category": "AI 辦公與生產力",
+  "platforms": [
+    "Gemini"
+  ],
+  "cost": "免費額度",
+  "tags": [
+    "Chrome",
+    "Skills",
+    "規格審查"
+  ],
+  "aliases": [
+    "Gemini in Chrome 技能",
+    "Chrome Skills 規格比較"
+  ],
+  "sources": [
+    {
+      "id": "ithome",
+      "title": "iThome｜Gemini in Chrome 技能更新",
+      "url": "https://www.ithome.com.tw/news/181233",
+      "role": "original",
+      "checked": "2026-12-14",
+      "published": "2026-12-11"
+    },
+    {
+      "id": "google-update",
+      "title": "Google｜Chrome skills 三項更新",
+      "url": "https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/",
+      "role": "official",
+      "checked": "2026-12-14",
+      "published": "2026-12-10"
+    },
+    {
+      "id": "google-skills",
+      "title": "Chrome Help｜自訂 Gemini in Chrome",
+      "url": "https://support.google.com/chrome/answer/16988996?hl=en-global",
+      "role": "official",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "google-region",
+      "title": "Chrome Help｜Gemini in Chrome 使用條件",
+      "url": "https://support.google.com/chrome/answer/16283624?hl=en",
+      "role": "official",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "google-product",
+      "title": "Google｜Gemini in Chrome 功能與訂閱限制",
+      "url": "https://www.google.com/chrome/ai-innovations/gemini-in-chrome/",
+      "role": "official",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "free-access",
+      "title": "9to5Google｜Chrome 基本 Gemini 開放免費用戶",
+      "url": "https://9to5google.com/2025/09/18/gemini-in-chrome/",
+      "role": "additional",
+      "checked": "2026-12-14",
+      "published": "2025-09-18"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "同一張檢核表，拿去看不同網頁",
+      "updatedDate": "2026-12-14",
+      "sourceIds": [
+        "ithome",
+        "google-update",
+        "google-region"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "行政採購常要比較公開規格：先列必要條件，再比價格，而不是一看到便宜就選。Chrome 的技能能把這套閱讀規則保留下來；12/10 官方更新加入對話建立、參考檔案及自動套用。請先準備最新版桌面 Chrome、登入可用帳號，使用非無痕視窗及公開頁面。"
+    },
+    {
+      "type": "diagram",
+      "caption": "把一次性的提示詞變成可驗收的技能（原創）",
+      "nodes": [
+        {
+          "title": "公開頁面",
+          "detail": "只開要審查的規格"
+        },
+        {
+          "title": "技能",
+          "detail": "固定欄位與判準"
+        },
+        {
+          "title": "檢核表",
+          "detail": "證據、符合與缺漏"
+        },
+        {
+          "title": "人工決定",
+          "detail": "回頁核對後再採用"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "cost",
+      "text": "先確認自己帳號的入口，不為練習升級",
+      "updatedDate": "2026-12-14",
+      "sourceIds": [
+        "google-skills",
+        "google-product",
+        "google-region",
+        "free-access"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-14 查核：基本 Gemini in Chrome 已開放符合資格的免費用戶，最新 Chrome 技能說明列的是地區、語言、最新版及帳號資格，未列額外訂閱門檻；技能更新仍分批推出，不能保證每個台灣免費帳號已有入口或固定額度。台灣列於成人支援地區。付費的自動瀏覽（Auto browse）是不同功能，本文不用它，也不購買服務。管理式帳號須依管理員設定。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "先建立規則，再用兩個頁面試跑",
+      "updatedDate": "2026-12-14",
+      "sourceIds": [
+        "google-update",
+        "google-skills"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "建立參考清單",
+          "text": "在本機建立純文字檔，寫下：預算不超過3000元、至少兩個USB-A、保固至少一年；未知欄位不猜。不要放公司內規或個資。"
+        },
+        {
+          "title": "用對話建立技能",
+          "text": "在 Chrome 點 Ask Gemini，附上這份文字檔，請它建立名為「規格檢核」的技能；若尚無附件入口，可先貼文字要求建立。到 chrome://skills 檢視保存的指令。"
+        },
+        {
+          "title": "關閉自動套用",
+          "text": "先在 chrome://skills 開啟該技能，關閉相關對話自動啟用選項。用斜線 / 或加號手動選取技能，在公開規格頁逐頁執行。"
+        },
+        {
+          "title": "核對兩種輸出",
+          "text": "比對原網頁列出的價格、接口及保固，確認未知資料仍是待查。測過符合與不符合的頁面後，才考慮開啟自動套用。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "example",
+      "text": "用兩款虛構產品找出缺少的證據",
+      "updatedDate": "2026-12-14",
+      "sourceIds": [
+        "google-update",
+        "google-skills"
+      ]
+    },
+    {
+      "type": "code",
+      "label": "建立技能的 Prompt",
+      "text": "請建立一個名為「規格檢核」的技能，適用於公開設備規格頁。只依當前頁面與我選擇的頁面；輸出產品、標示價格（含幣別）、USB-A數量、保固及每項證據原句或位置。硬條件為新台幣3000元以下或等於3000元、至少2個USB-A、保固至少1年。缺欄標待查，不從其他型號補值。全數符合才列通過；有一項不符合即退回。只整理，不下單、不登入、不修改網站。"
+    },
+    {
+      "type": "table",
+      "caption": "示意：不是實際商品或模型輸出",
+      "headers": [
+        "規格",
+        "甲款",
+        "乙款"
+      ],
+      "rows": [
+        [
+          "價格",
+          "2800元",
+          "2500元"
+        ],
+        [
+          "USB-A",
+          "2",
+          "1"
+        ],
+        [
+          "保固",
+          "頁面未列",
+          "1年"
+        ],
+        [
+          "判斷",
+          "待查保固",
+          "退回：接口不足"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "outcome",
+        "limits"
+      ],
+      "text": "技能不是審核責任的替代品",
+      "updatedDate": "2026-12-14",
+      "sourceIds": [
+        "google-skills",
+        "google-product"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期得到同欄位的規格比較表，能明確區分不符合與資訊不足。測試時先檢查技能有沒有因其他網頁內容或舊參考檔而擅自補值；自動啟用時看回覆的技能標籤，若錯套就關閉。外部頁面可能含惡意指令，即使官方有掃描也不是安全保證。敏感文件不要上傳，不把提示詞當成權限控制。本文僅查核文件，沒有操作實際帳號。"
+    }
+  ],
+  "topicKey": "gemini-chrome-skill-spec-check",
+  "date": "2026-12-14",
+  "updatedDate": "2026-12-14",
+  "originalDate": "2026-12-11",
+  "costChecked": "2026-12-14",
+  "verification": "資料已查核／未實測",
+  "difficulty": "入門",
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-14",
+    "score": 90,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "固定採購判準和兩款示意產品具直接工作用途。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "iThome原文、Chrome官方更新、操作及台灣可用性文件交叉核對；自動瀏覽區分。"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "提供參考檔、手動測試步驟、可複製Prompt和缺欄驗收。"
+      },
+      "cost": {
+        "score": 8,
+        "reason": "基本免費資格、分批推出與付費自動瀏覽區分；未承諾固定免費額度。"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "流程圖及對照表用於辨識缺資料與退回，不假稱完成整頁渲染。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "依準備、操作、例子與風險排列，繁中用語精簡。"
+      }
+    }
+  },
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-14",
+      "summary": "初版：把網頁規格審查做成 Gemini Chrome 技能：先手動跑，再開自動套用",
+      "sourceIds": [
+        "ithome",
+        "google-update",
+        "google-skills",
+        "google-region",
+        "google-product",
+        "free-access"
+      ]
+    }
+  ]
+}

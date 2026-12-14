@@ -1,0 +1,248 @@
+{
+  "id": "claude-duet-handover-approval",
+  "title": "Claude Duet 交接工作怎麼交辦？把「整理、草擬、送出」分成三個權限",
+  "summary": "用一份虛構交接訊息練習把工作交給 Claude Duet，要求整理承諾、標出待決事項及起草回信，但不讓代理擅自寄送或更動外部資料。",
+  "category": "AI 自動化與 Agent",
+  "platforms": [
+    "Claude"
+  ],
+  "cost": "付費",
+  "tags": [
+    "Claude Duet",
+    "工作交接",
+    "人工核准"
+  ],
+  "aliases": [
+    "Claude Duet 交辦",
+    "Duet 寄信權限"
+  ],
+  "sources": [
+    {
+      "id": "104",
+      "title": "104職場力｜Claude Duet 方案與啟用",
+      "url": "https://blog.104.com.tw/claude-duet-ai-assistant-guide/",
+      "role": "original",
+      "checked": "2026-12-14",
+      "published": "2026-12-11"
+    },
+    {
+      "id": "duet-release",
+      "title": "Anthropic｜Claude Duet 結束研究預覽",
+      "url": "https://claude.com/changelog/claude-duet-out-of-research-preview",
+      "role": "official",
+      "checked": "2026-12-14",
+      "published": "2026-12-10"
+    },
+    {
+      "id": "duet-help",
+      "title": "Claude Help｜開始使用 Claude Duet",
+      "url": "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
+      "role": "official",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "claude-price",
+      "title": "Anthropic｜Plans & pricing",
+      "url": "https://claude.com/pricing",
+      "role": "official",
+      "checked": "2026-12-14"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "讓代理起草交接，但別把寄出權一起交出去",
+      "updatedDate": "2026-12-14",
+      "sourceIds": [
+        "104",
+        "duet-release",
+        "duet-help"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "同事休假前留下零散承諾、交件日期和待決問題時，Duet 能協助整理下一步。它可使用已連接的 Claude 工具並在雲端工作，但本篇先以手動貼入的虛構訊息練習，不授權信箱、不設定排程、不寄信。先確認有可使用 Duet 的 Claude 帳號與網頁入口。"
+    },
+    {
+      "type": "diagram",
+      "caption": "交接任務分級（原創）",
+      "nodes": [
+        {
+          "title": "整理",
+          "detail": "找出已承諾與待確認"
+        },
+        {
+          "title": "草擬",
+          "detail": "產生內部交接清單"
+        },
+        {
+          "title": "停在待審",
+          "detail": "讓本人核對權限與內容"
+        },
+        {
+          "title": "人工處理",
+          "detail": "另行決定是否寄出"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "cost",
+      "text": "免費 Claude 不等於免費 Duet",
+      "updatedDate": "2026-12-14",
+      "sourceIds": [
+        "duet-help",
+        "duet-release",
+        "claude-price"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-14 查核：Duet 12/10 結束研究預覽，台灣在支援地區內。Pro、Max、Ultra、Team 符合資格；Team 預定12/17啟用，管理者可先啟用或保持關閉。個人 Pro 官方月繳20美元，年繳200美元；使用量依方案限制，免費方案沒有 Duet。Enterprise 需申請私人預覽。使用既有合資格帳號即可練習，不需新增API或升級；沒有入口可先用一般 Claude 文字聊天驗收提示詞，但那不等於測試 Duet。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "先用不需外部連線的交接小練習",
+      "updatedDate": "2026-12-14",
+      "sourceIds": [
+        "duet-help",
+        "duet-release"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "確認入口與權限",
+          "text": "進入 claude.ai/duet 或支援App，確認帳號及方案。檢視已連接的應用；這次不新增連接器，勿以工作機密作練習。"
+        },
+        {
+          "title": "明確交辦邊界",
+          "text": "貼入虛構交接訊息，要求輸出可逐條核對的清單，禁止使用外部來源、寄信、改行事曆或執行後續工作。"
+        },
+        {
+          "title": "驗收已知與未知",
+          "text": "查看是否有把暫定事項當已承諾，是否漏掉負責人和期限；對照原訊息的字句。"
+        },
+        {
+          "title": "留在草稿",
+          "text": "要求把確認問題另列，不核准任何發送或外部修改。正式採用前由本人核對收件人與內容，再決定行動。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "example",
+      "text": "把三句交接訊息變成可執行但不越權的清單",
+      "updatedDate": "2026-12-14",
+      "sourceIds": [
+        "duet-help"
+      ]
+    },
+    {
+      "type": "code",
+      "label": "可複製交辦 Prompt（虛構）",
+      "text": "請只使用以下文字，整理我的交接清單，不搜尋、連接或修改任何外部資料，不寄送訊息、不設定排程。訊息1：甲已承諾12/18前交付測試報告。訊息2：乙提議12/19開檢討會，時間尚未定案。訊息3：客戶希望補一份附件，負責人未指派。請輸出：項目、狀態（已承諾／待確認）、負責人、期限、證據、下一步。未知填待確認。另草擬三句內部確認訊息，但不要寄出。"
+    },
+    {
+      "type": "table",
+      "caption": "合理的人工示意結果",
+      "headers": [
+        "項目",
+        "狀態",
+        "待辦"
+      ],
+      "rows": [
+        [
+          "測試報告",
+          "甲已承諾；12/18",
+          "追蹤交件，不改期限"
+        ],
+        [
+          "檢討會",
+          "12/19僅提議；時間未知",
+          "先確認，不建行程"
+        ],
+        [
+          "客戶附件",
+          "未指派；期限未知",
+          "請主管指派，不代寄"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "outcome",
+        "limits"
+      ],
+      "text": "完成整理與完成外部行動是兩種狀態",
+      "updatedDate": "2026-12-14",
+      "sourceIds": [
+        "duet-release",
+        "duet-help"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期成果是有原始依據的清單與待審草稿。官方說明重要行動通常會先確認，但排定的任務可能不逐次詢問，因此不要把提示詞當成絕對安全限制；本練習不設定自動化。已連接服務可能被持續讀取，斷開後已讀資料仍可能留在對話、任務或記憶中，應按帳號設定管理。先以最小權限及測試資料驗收，正式行動另行確認。本文沒有實際操作 Duet。"
+    }
+  ],
+  "topicKey": "claude-duet-handover-approval",
+  "date": "2026-12-14",
+  "updatedDate": "2026-12-14",
+  "originalDate": "2026-12-11",
+  "costChecked": "2026-12-14",
+  "verification": "資料已查核／未實測",
+  "difficulty": "入門",
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-14",
+    "score": 90,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "交接實例分開已承諾、提議和未指派，交付物清楚。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "104原文、Anthropic公告、官方操作與地區及方案資料核對。"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "提供登入、權限確認、虛構三句輸入及預期結果。"
+      },
+      "cost": {
+        "score": 8,
+        "reason": "Pro月繳及年繳、Team啟用時間與免費限制有官方證據。"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "四節點流程與交接狀態表呈現審批界線，未渲染成品。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "以單次交辦與人工審核為主，避免泛泛介紹代理。"
+      }
+    }
+  },
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-14",
+      "summary": "初版：Claude Duet 交接工作怎麼交辦？把「整理、草擬、送出」分成三個權限",
+      "sourceIds": [
+        "104",
+        "duet-release",
+        "duet-help",
+        "claude-price"
+      ]
+    }
+  ]
+}

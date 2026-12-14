@@ -1,0 +1,259 @@
+{
+  "id": "meta-muse-event-expense-sheet",
+  "title": "用 Meta Muse 整理活動支出：先做本機試算表，再查重複與取消項目",
+  "summary": "把活動支出的零散文字變成可下載的試算表。不連接郵件或雲端硬碟，先用四筆虛構資料測試重複單號、取消費用與未確認金額。",
+  "category": "AI 辦公與生產力",
+  "platforms": [
+    "Meta Muse"
+  ],
+  "cost": "免費額度",
+  "tags": [
+    "Muse",
+    "試算表",
+    "支出核對"
+  ],
+  "aliases": [
+    "Meta Muse 試算表",
+    "Muse 活動費用整理"
+  ],
+  "sources": [
+    {
+      "id": "esor",
+      "title": "電腦玩物｜Meta Muse AI 個人助理免費版應用",
+      "url": "https://www.playpcesor.com/2026/12/meta-muse-ai-assistant-10-use-cases.html",
+      "role": "original",
+      "checked": "2026-12-14",
+      "published": "2026-12-11"
+    },
+    {
+      "id": "meta-artifacts",
+      "title": "Meta Help｜Muse 檔案與成果物",
+      "url": "https://www.meta.com/help/superintelligence/2074655449783957/",
+      "role": "official",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "meta-start",
+      "title": "Meta Help｜開始使用 Muse",
+      "url": "https://www.meta.com/help/superintelligence/1331373868832401/",
+      "role": "official",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "meta-plan",
+      "title": "Meta Help｜Muse 訂閱與額度",
+      "url": "https://www.meta.com/hu-hu/help/subscriptions/1021145227643680/",
+      "role": "official",
+      "checked": "2026-12-14"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "先整理一張小表，不必先授權整個帳戶",
+      "updatedDate": "2026-12-14",
+      "sourceIds": [
+        "esor",
+        "meta-artifacts"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "活動結束後，支出可能分散在便條、訊息和收據；將它們集中到同一個可核對的表格，才方便報銷。原文作者示範了多服務整理與試算表。這裡刻意縮小成單次檔案練習：使用有 Muse 入口的 Meta 帳戶、虛構支出及可開啟 XLSX 的試算表軟體，不必先連接 Gmail 或雲端硬碟。"
+    },
+    {
+      "type": "diagram",
+      "caption": "費用文字變成可查核表格（原創）",
+      "nodes": [
+        {
+          "title": "四筆原始資料",
+          "detail": "保留單號與原始金額"
+        },
+        {
+          "title": "分類",
+          "detail": "正常、重複、取消"
+        },
+        {
+          "title": "產出 XLSX",
+          "detail": "明細＋有效合計"
+        },
+        {
+          "title": "人工驗收",
+          "detail": "核對列數與公式"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "cost",
+      "text": "免費有用量上限，不需要升級才能開始練習",
+      "updatedDate": "2026-12-14",
+      "sourceIds": [
+        "meta-start",
+        "meta-plan"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-14 查核：Meta 官方說明 Muse 提供有限免費額度；用完可等重置或訂閱。官方列 Power 每月20美元、Maximum 每月100美元，區域及帳號權益可能不同，實際顯示以帳號為準。台灣可用情形有原文作者的實測紀錄，但不代表所有帳號都已開通。本文不承諾特定免費次數，也不用付費API。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "把原始資料和計算結果分開",
+      "updatedDate": "2026-12-14",
+      "sourceIds": [
+        "meta-artifacts",
+        "meta-start"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "開啟獨立對話",
+          "text": "在 muse.ai 或可用的 Muse App 開新對話；不額外連接外部服務。先用下面的四筆資料練習。"
+        },
+        {
+          "title": "要求明細與總計",
+          "text": "貼入提示詞，要求產生一個 XLSX 檔，包含原始明細、採計金額、狀態及加總公式；未確認項目保留原值，不直接覆寫。"
+        },
+        {
+          "title": "下載後檢查",
+          "text": "若介面產出檔案，下載並以試算表軟體開啟。檢查有效金額欄是數字、取消和重複列沒有被計入、加總公式引用正確範圍。"
+        },
+        {
+          "title": "用人工計算驗收",
+          "text": "核對預期總額與四筆原始資料，若不符要求更正後重新驗收。若未產出 XLSX，先要求 CSV 或文字表做對照，不假稱檔案已完成。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "example",
+      "text": "四筆原始資料，兩筆有效支出",
+      "updatedDate": "2026-12-14",
+      "sourceIds": [
+        "meta-artifacts"
+      ]
+    },
+    {
+      "type": "code",
+      "label": "可複製 Prompt（全部虛構）",
+      "text": "請依以下四筆活動支出製作 XLSX，不連接任何外部服務、不寄信、不付款。A01 場地 1200元 已確認；A02 印刷 300元 已確認；A02 印刷 300元 重複；A03 茶點 450元 已取消。保留原始四列；欄位：單號、項目、原始金額、狀態、採計金額、理由。相同單號只在明確重複時排除；取消列採計0，未確認列標待查且不得算進已確認合計。請在表尾用 SUM 加總採計金額，另列需人工確認的例外。不要覆蓋任何外部檔案。"
+    },
+    {
+      "type": "table",
+      "caption": "人工驗算的示意輸出",
+      "headers": [
+        "單號／狀態",
+        "原始金額",
+        "採計"
+      ],
+      "rows": [
+        [
+          "A01 已確認",
+          "1200",
+          "1200"
+        ],
+        [
+          "A02 已確認",
+          "300",
+          "300"
+        ],
+        [
+          "A02 重複",
+          "300",
+          "0"
+        ],
+        [
+          "A03 取消",
+          "450",
+          "0"
+        ],
+        [
+          "合計（新台幣）",
+          "2250",
+          "1500"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "應保留四列，原始加總2250元並不等於有效費用1500元。差額750元來自重複300元和取消450元。若同一單號有不同品項，不應只因單號相同就排除。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "outcome",
+        "limits"
+      ],
+      "text": "可下載不等於可直接報銷",
+      "updatedDate": "2026-12-14",
+      "sourceIds": [
+        "meta-artifacts",
+        "meta-start"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期是一張可編輯、可追溯的支出表。下載後檢查公式及數字格式；若檔案缺公式，不把文字合計冒充公式。正式憑證仍須依內部權限與會計流程驗證。不要上傳真實付款資訊、個資或機密，也不允許代理改動既有帳務。本文未實際執行 Muse，所有金額與表格為自行設計。"
+    }
+  ],
+  "topicKey": "meta-muse-event-expense-sheet",
+  "date": "2026-12-14",
+  "updatedDate": "2026-12-14",
+  "originalDate": "2026-12-11",
+  "costChecked": "2026-12-14",
+  "verification": "資料已查核／未實測",
+  "difficulty": "入門",
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-14",
+    "score": 90,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "活動報銷用四筆資料驗收重複、取消與加總，有明確交付物。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "已讀原文及Meta官方檔案、入門和訂閱文件；實測屬原作者。"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "可複製輸入、欄位、公式與人工驗算，檔案失敗有備案。"
+      },
+      "cost": {
+        "score": 8,
+        "reason": "明確免費限制及官方美元訂閱價格，不聲稱固定台灣價格。"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "流程圖與逐列金額表清楚對照，未做整頁渲染。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "先說需求後操作及判斷，清楚區分示意與實測。"
+      }
+    }
+  },
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-14",
+      "summary": "初版：用 Meta Muse 整理活動支出：先做本機試算表，再查重複與取消項目",
+      "sourceIds": [
+        "esor",
+        "meta-artifacts",
+        "meta-start",
+        "meta-plan"
+      ]
+    }
+  ]
+}

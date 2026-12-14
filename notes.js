@@ -1,5 +1,784 @@
 window.AI_NOTES = [
   {
+    "id": "meta-muse-event-expense-sheet",
+    "title": "用 Meta Muse 整理活動支出：先做本機試算表，再查重複與取消項目",
+    "summary": "把活動支出的零散文字變成可下載的試算表。不連接郵件或雲端硬碟，先用四筆虛構資料測試重複單號、取消費用與未確認金額。",
+    "category": "AI 辦公與生產力",
+    "platforms": [
+      "Meta Muse"
+    ],
+    "cost": "免費額度",
+    "tags": [
+      "Muse",
+      "試算表",
+      "支出核對"
+    ],
+    "aliases": [
+      "Meta Muse 試算表",
+      "Muse 活動費用整理"
+    ],
+    "sources": [
+      {
+        "id": "esor",
+        "title": "電腦玩物｜Meta Muse AI 個人助理免費版應用",
+        "url": "https://www.playpcesor.com/2026/12/meta-muse-ai-assistant-10-use-cases.html",
+        "role": "original",
+        "checked": "2026-12-14",
+        "published": "2026-12-11"
+      },
+      {
+        "id": "meta-artifacts",
+        "title": "Meta Help｜Muse 檔案與成果物",
+        "url": "https://www.meta.com/help/superintelligence/2074655449783957/",
+        "role": "official",
+        "checked": "2026-12-14"
+      },
+      {
+        "id": "meta-start",
+        "title": "Meta Help｜開始使用 Muse",
+        "url": "https://www.meta.com/help/superintelligence/1331373868832401/",
+        "role": "official",
+        "checked": "2026-12-14"
+      },
+      {
+        "id": "meta-plan",
+        "title": "Meta Help｜Muse 訂閱與額度",
+        "url": "https://www.meta.com/hu-hu/help/subscriptions/1021145227643680/",
+        "role": "official",
+        "checked": "2026-12-14"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": [
+          "use",
+          "requirements"
+        ],
+        "text": "先整理一張小表，不必先授權整個帳戶",
+        "updatedDate": "2026-12-14",
+        "sourceIds": [
+          "esor",
+          "meta-artifacts"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "活動結束後，支出可能分散在便條、訊息和收據；將它們集中到同一個可核對的表格，才方便報銷。原文作者示範了多服務整理與試算表。這裡刻意縮小成單次檔案練習：使用有 Muse 入口的 Meta 帳戶、虛構支出及可開啟 XLSX 的試算表軟體，不必先連接 Gmail 或雲端硬碟。"
+      },
+      {
+        "type": "diagram",
+        "caption": "費用文字變成可查核表格（原創）",
+        "nodes": [
+          {
+            "title": "四筆原始資料",
+            "detail": "保留單號與原始金額"
+          },
+          {
+            "title": "分類",
+            "detail": "正常、重複、取消"
+          },
+          {
+            "title": "產出 XLSX",
+            "detail": "明細＋有效合計"
+          },
+          {
+            "title": "人工驗收",
+            "detail": "核對列數與公式"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "cost",
+        "text": "免費有用量上限，不需要升級才能開始練習",
+        "updatedDate": "2026-12-14",
+        "sourceIds": [
+          "meta-start",
+          "meta-plan"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "2026-12-14 查核：Meta 官方說明 Muse 提供有限免費額度；用完可等重置或訂閱。官方列 Power 每月20美元、Maximum 每月100美元，區域及帳號權益可能不同，實際顯示以帳號為準。台灣可用情形有原文作者的實測紀錄，但不代表所有帳號都已開通。本文不承諾特定免費次數，也不用付費API。"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "把原始資料和計算結果分開",
+        "updatedDate": "2026-12-14",
+        "sourceIds": [
+          "meta-artifacts",
+          "meta-start"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "開啟獨立對話",
+            "text": "在 muse.ai 或可用的 Muse App 開新對話；不額外連接外部服務。先用下面的四筆資料練習。"
+          },
+          {
+            "title": "要求明細與總計",
+            "text": "貼入提示詞，要求產生一個 XLSX 檔，包含原始明細、採計金額、狀態及加總公式；未確認項目保留原值，不直接覆寫。"
+          },
+          {
+            "title": "下載後檢查",
+            "text": "若介面產出檔案，下載並以試算表軟體開啟。檢查有效金額欄是數字、取消和重複列沒有被計入、加總公式引用正確範圍。"
+          },
+          {
+            "title": "用人工計算驗收",
+            "text": "核對預期總額與四筆原始資料，若不符要求更正後重新驗收。若未產出 XLSX，先要求 CSV 或文字表做對照，不假稱檔案已完成。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "example",
+        "text": "四筆原始資料，兩筆有效支出",
+        "updatedDate": "2026-12-14",
+        "sourceIds": [
+          "meta-artifacts"
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可複製 Prompt（全部虛構）",
+        "text": "請依以下四筆活動支出製作 XLSX，不連接任何外部服務、不寄信、不付款。A01 場地 1200元 已確認；A02 印刷 300元 已確認；A02 印刷 300元 重複；A03 茶點 450元 已取消。保留原始四列；欄位：單號、項目、原始金額、狀態、採計金額、理由。相同單號只在明確重複時排除；取消列採計0，未確認列標待查且不得算進已確認合計。請在表尾用 SUM 加總採計金額，另列需人工確認的例外。不要覆蓋任何外部檔案。"
+      },
+      {
+        "type": "table",
+        "caption": "人工驗算的示意輸出",
+        "headers": [
+          "單號／狀態",
+          "原始金額",
+          "採計"
+        ],
+        "rows": [
+          [
+            "A01 已確認",
+            "1200",
+            "1200"
+          ],
+          [
+            "A02 已確認",
+            "300",
+            "300"
+          ],
+          [
+            "A02 重複",
+            "300",
+            "0"
+          ],
+          [
+            "A03 取消",
+            "450",
+            "0"
+          ],
+          [
+            "合計（新台幣）",
+            "2250",
+            "1500"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "應保留四列，原始加總2250元並不等於有效費用1500元。差額750元來自重複300元和取消450元。若同一單號有不同品項，不應只因單號相同就排除。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "outcome",
+          "limits"
+        ],
+        "text": "可下載不等於可直接報銷",
+        "updatedDate": "2026-12-14",
+        "sourceIds": [
+          "meta-artifacts",
+          "meta-start"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期是一張可編輯、可追溯的支出表。下載後檢查公式及數字格式；若檔案缺公式，不把文字合計冒充公式。正式憑證仍須依內部權限與會計流程驗證。不要上傳真實付款資訊、個資或機密，也不允許代理改動既有帳務。本文未實際執行 Muse，所有金額與表格為自行設計。"
+      }
+    ],
+    "topicKey": "meta-muse-event-expense-sheet",
+    "date": "2026-12-14",
+    "updatedDate": "2026-12-14",
+    "originalDate": "2026-12-11",
+    "costChecked": "2026-12-14",
+    "verification": "資料已查核／未實測",
+    "difficulty": "入門",
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-14",
+      "score": 90,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "活動報銷用四筆資料驗收重複、取消與加總，有明確交付物。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "已讀原文及Meta官方檔案、入門和訂閱文件；實測屬原作者。"
+        },
+        "reproducibility": {
+          "score": 18,
+          "reason": "可複製輸入、欄位、公式與人工驗算，檔案失敗有備案。"
+        },
+        "cost": {
+          "score": 8,
+          "reason": "明確免費限制及官方美元訂閱價格，不聲稱固定台灣價格。"
+        },
+        "visual": {
+          "score": 8,
+          "reason": "流程圖與逐列金額表清楚對照，未做整頁渲染。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "先說需求後操作及判斷，清楚區分示意與實測。"
+        }
+      }
+    },
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-14",
+        "summary": "初版：用 Meta Muse 整理活動支出：先做本機試算表，再查重複與取消項目",
+        "sourceIds": [
+          "esor",
+          "meta-artifacts",
+          "meta-start",
+          "meta-plan"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gemini-chrome-skill-spec-check",
+    "title": "把網頁規格審查做成 Gemini Chrome 技能：先手動跑，再開自動套用",
+    "summary": "每次比較設備或審查公開規格，都要重寫同一套條件嗎？把檢核規則存成技能，用公開網頁驗證缺漏、證據及預算，再決定是否自動套用。",
+    "category": "AI 辦公與生產力",
+    "platforms": [
+      "Gemini"
+    ],
+    "cost": "免費額度",
+    "tags": [
+      "Chrome",
+      "Skills",
+      "規格審查"
+    ],
+    "aliases": [
+      "Gemini in Chrome 技能",
+      "Chrome Skills 規格比較"
+    ],
+    "sources": [
+      {
+        "id": "ithome",
+        "title": "iThome｜Gemini in Chrome 技能更新",
+        "url": "https://www.ithome.com.tw/news/181233",
+        "role": "original",
+        "checked": "2026-12-14",
+        "published": "2026-12-11"
+      },
+      {
+        "id": "google-update",
+        "title": "Google｜Chrome skills 三項更新",
+        "url": "https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/",
+        "role": "official",
+        "checked": "2026-12-14",
+        "published": "2026-12-10"
+      },
+      {
+        "id": "google-skills",
+        "title": "Chrome Help｜自訂 Gemini in Chrome",
+        "url": "https://support.google.com/chrome/answer/16988996?hl=en-global",
+        "role": "official",
+        "checked": "2026-12-14"
+      },
+      {
+        "id": "google-region",
+        "title": "Chrome Help｜Gemini in Chrome 使用條件",
+        "url": "https://support.google.com/chrome/answer/16283624?hl=en",
+        "role": "official",
+        "checked": "2026-12-14"
+      },
+      {
+        "id": "google-product",
+        "title": "Google｜Gemini in Chrome 功能與訂閱限制",
+        "url": "https://www.google.com/chrome/ai-innovations/gemini-in-chrome/",
+        "role": "official",
+        "checked": "2026-12-14"
+      },
+      {
+        "id": "free-access",
+        "title": "9to5Google｜Chrome 基本 Gemini 開放免費用戶",
+        "url": "https://9to5google.com/2025/09/18/gemini-in-chrome/",
+        "role": "additional",
+        "checked": "2026-12-14",
+        "published": "2025-09-18"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": [
+          "use",
+          "requirements"
+        ],
+        "text": "同一張檢核表，拿去看不同網頁",
+        "updatedDate": "2026-12-14",
+        "sourceIds": [
+          "ithome",
+          "google-update",
+          "google-region"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "行政採購常要比較公開規格：先列必要條件，再比價格，而不是一看到便宜就選。Chrome 的技能能把這套閱讀規則保留下來；12/10 官方更新加入對話建立、參考檔案及自動套用。請先準備最新版桌面 Chrome、登入可用帳號，使用非無痕視窗及公開頁面。"
+      },
+      {
+        "type": "diagram",
+        "caption": "把一次性的提示詞變成可驗收的技能（原創）",
+        "nodes": [
+          {
+            "title": "公開頁面",
+            "detail": "只開要審查的規格"
+          },
+          {
+            "title": "技能",
+            "detail": "固定欄位與判準"
+          },
+          {
+            "title": "檢核表",
+            "detail": "證據、符合與缺漏"
+          },
+          {
+            "title": "人工決定",
+            "detail": "回頁核對後再採用"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "cost",
+        "text": "先確認自己帳號的入口，不為練習升級",
+        "updatedDate": "2026-12-14",
+        "sourceIds": [
+          "google-skills",
+          "google-product",
+          "google-region",
+          "free-access"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "2026-12-14 查核：基本 Gemini in Chrome 已開放符合資格的免費用戶，最新 Chrome 技能說明列的是地區、語言、最新版及帳號資格，未列額外訂閱門檻；技能更新仍分批推出，不能保證每個台灣免費帳號已有入口或固定額度。台灣列於成人支援地區。付費的自動瀏覽（Auto browse）是不同功能，本文不用它，也不購買服務。管理式帳號須依管理員設定。"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "先建立規則，再用兩個頁面試跑",
+        "updatedDate": "2026-12-14",
+        "sourceIds": [
+          "google-update",
+          "google-skills"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "建立參考清單",
+            "text": "在本機建立純文字檔，寫下：預算不超過3000元、至少兩個USB-A、保固至少一年；未知欄位不猜。不要放公司內規或個資。"
+          },
+          {
+            "title": "用對話建立技能",
+            "text": "在 Chrome 點 Ask Gemini，附上這份文字檔，請它建立名為「規格檢核」的技能；若尚無附件入口，可先貼文字要求建立。到 chrome://skills 檢視保存的指令。"
+          },
+          {
+            "title": "關閉自動套用",
+            "text": "先在 chrome://skills 開啟該技能，關閉相關對話自動啟用選項。用斜線 / 或加號手動選取技能，在公開規格頁逐頁執行。"
+          },
+          {
+            "title": "核對兩種輸出",
+            "text": "比對原網頁列出的價格、接口及保固，確認未知資料仍是待查。測過符合與不符合的頁面後，才考慮開啟自動套用。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "example",
+        "text": "用兩款虛構產品找出缺少的證據",
+        "updatedDate": "2026-12-14",
+        "sourceIds": [
+          "google-update",
+          "google-skills"
+        ]
+      },
+      {
+        "type": "code",
+        "label": "建立技能的 Prompt",
+        "text": "請建立一個名為「規格檢核」的技能，適用於公開設備規格頁。只依當前頁面與我選擇的頁面；輸出產品、標示價格（含幣別）、USB-A數量、保固及每項證據原句或位置。硬條件為新台幣3000元以下或等於3000元、至少2個USB-A、保固至少1年。缺欄標待查，不從其他型號補值。全數符合才列通過；有一項不符合即退回。只整理，不下單、不登入、不修改網站。"
+      },
+      {
+        "type": "table",
+        "caption": "示意：不是實際商品或模型輸出",
+        "headers": [
+          "規格",
+          "甲款",
+          "乙款"
+        ],
+        "rows": [
+          [
+            "價格",
+            "2800元",
+            "2500元"
+          ],
+          [
+            "USB-A",
+            "2",
+            "1"
+          ],
+          [
+            "保固",
+            "頁面未列",
+            "1年"
+          ],
+          [
+            "判斷",
+            "待查保固",
+            "退回：接口不足"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "outcome",
+          "limits"
+        ],
+        "text": "技能不是審核責任的替代品",
+        "updatedDate": "2026-12-14",
+        "sourceIds": [
+          "google-skills",
+          "google-product"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期得到同欄位的規格比較表，能明確區分不符合與資訊不足。測試時先檢查技能有沒有因其他網頁內容或舊參考檔而擅自補值；自動啟用時看回覆的技能標籤，若錯套就關閉。外部頁面可能含惡意指令，即使官方有掃描也不是安全保證。敏感文件不要上傳，不把提示詞當成權限控制。本文僅查核文件，沒有操作實際帳號。"
+      }
+    ],
+    "topicKey": "gemini-chrome-skill-spec-check",
+    "date": "2026-12-14",
+    "updatedDate": "2026-12-14",
+    "originalDate": "2026-12-11",
+    "costChecked": "2026-12-14",
+    "verification": "資料已查核／未實測",
+    "difficulty": "入門",
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-14",
+      "score": 90,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "固定採購判準和兩款示意產品具直接工作用途。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "iThome原文、Chrome官方更新、操作及台灣可用性文件交叉核對；自動瀏覽區分。"
+        },
+        "reproducibility": {
+          "score": 18,
+          "reason": "提供參考檔、手動測試步驟、可複製Prompt和缺欄驗收。"
+        },
+        "cost": {
+          "score": 8,
+          "reason": "基本免費資格、分批推出與付費自動瀏覽區分；未承諾固定免費額度。"
+        },
+        "visual": {
+          "score": 8,
+          "reason": "流程圖及對照表用於辨識缺資料與退回，不假稱完成整頁渲染。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "依準備、操作、例子與風險排列，繁中用語精簡。"
+        }
+      }
+    },
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-14",
+        "summary": "初版：把網頁規格審查做成 Gemini Chrome 技能：先手動跑，再開自動套用",
+        "sourceIds": [
+          "ithome",
+          "google-update",
+          "google-skills",
+          "google-region",
+          "google-product",
+          "free-access"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "claude-duet-handover-approval",
+    "title": "Claude Duet 交接工作怎麼交辦？把「整理、草擬、送出」分成三個權限",
+    "summary": "用一份虛構交接訊息練習把工作交給 Claude Duet，要求整理承諾、標出待決事項及起草回信，但不讓代理擅自寄送或更動外部資料。",
+    "category": "AI 自動化與 Agent",
+    "platforms": [
+      "Claude"
+    ],
+    "cost": "付費",
+    "tags": [
+      "Claude Duet",
+      "工作交接",
+      "人工核准"
+    ],
+    "aliases": [
+      "Claude Duet 交辦",
+      "Duet 寄信權限"
+    ],
+    "sources": [
+      {
+        "id": "104",
+        "title": "104職場力｜Claude Duet 方案與啟用",
+        "url": "https://blog.104.com.tw/claude-duet-ai-assistant-guide/",
+        "role": "original",
+        "checked": "2026-12-14",
+        "published": "2026-12-11"
+      },
+      {
+        "id": "duet-release",
+        "title": "Anthropic｜Claude Duet 結束研究預覽",
+        "url": "https://claude.com/changelog/claude-duet-out-of-research-preview",
+        "role": "official",
+        "checked": "2026-12-14",
+        "published": "2026-12-10"
+      },
+      {
+        "id": "duet-help",
+        "title": "Claude Help｜開始使用 Claude Duet",
+        "url": "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
+        "role": "official",
+        "checked": "2026-12-14"
+      },
+      {
+        "id": "claude-price",
+        "title": "Anthropic｜Plans \u0026 pricing",
+        "url": "https://claude.com/pricing",
+        "role": "official",
+        "checked": "2026-12-14"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": [
+          "use",
+          "requirements"
+        ],
+        "text": "讓代理起草交接，但別把寄出權一起交出去",
+        "updatedDate": "2026-12-14",
+        "sourceIds": [
+          "104",
+          "duet-release",
+          "duet-help"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "同事休假前留下零散承諾、交件日期和待決問題時，Duet 能協助整理下一步。它可使用已連接的 Claude 工具並在雲端工作，但本篇先以手動貼入的虛構訊息練習，不授權信箱、不設定排程、不寄信。先確認有可使用 Duet 的 Claude 帳號與網頁入口。"
+      },
+      {
+        "type": "diagram",
+        "caption": "交接任務分級（原創）",
+        "nodes": [
+          {
+            "title": "整理",
+            "detail": "找出已承諾與待確認"
+          },
+          {
+            "title": "草擬",
+            "detail": "產生內部交接清單"
+          },
+          {
+            "title": "停在待審",
+            "detail": "讓本人核對權限與內容"
+          },
+          {
+            "title": "人工處理",
+            "detail": "另行決定是否寄出"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "cost",
+        "text": "免費 Claude 不等於免費 Duet",
+        "updatedDate": "2026-12-14",
+        "sourceIds": [
+          "duet-help",
+          "duet-release",
+          "claude-price"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "2026-12-14 查核：Duet 12/10 結束研究預覽，台灣在支援地區內。Pro、Max、Ultra、Team 符合資格；Team 預定12/17啟用，管理者可先啟用或保持關閉。個人 Pro 官方月繳20美元，年繳200美元；使用量依方案限制，免費方案沒有 Duet。Enterprise 需申請私人預覽。使用既有合資格帳號即可練習，不需新增API或升級；沒有入口可先用一般 Claude 文字聊天驗收提示詞，但那不等於測試 Duet。"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "先用不需外部連線的交接小練習",
+        "updatedDate": "2026-12-14",
+        "sourceIds": [
+          "duet-help",
+          "duet-release"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "確認入口與權限",
+            "text": "進入 claude.ai/duet 或支援App，確認帳號及方案。檢視已連接的應用；這次不新增連接器，勿以工作機密作練習。"
+          },
+          {
+            "title": "明確交辦邊界",
+            "text": "貼入虛構交接訊息，要求輸出可逐條核對的清單，禁止使用外部來源、寄信、改行事曆或執行後續工作。"
+          },
+          {
+            "title": "驗收已知與未知",
+            "text": "查看是否有把暫定事項當已承諾，是否漏掉負責人和期限；對照原訊息的字句。"
+          },
+          {
+            "title": "留在草稿",
+            "text": "要求把確認問題另列，不核准任何發送或外部修改。正式採用前由本人核對收件人與內容，再決定行動。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "example",
+        "text": "把三句交接訊息變成可執行但不越權的清單",
+        "updatedDate": "2026-12-14",
+        "sourceIds": [
+          "duet-help"
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可複製交辦 Prompt（虛構）",
+        "text": "請只使用以下文字，整理我的交接清單，不搜尋、連接或修改任何外部資料，不寄送訊息、不設定排程。訊息1：甲已承諾12/18前交付測試報告。訊息2：乙提議12/19開檢討會，時間尚未定案。訊息3：客戶希望補一份附件，負責人未指派。請輸出：項目、狀態（已承諾／待確認）、負責人、期限、證據、下一步。未知填待確認。另草擬三句內部確認訊息，但不要寄出。"
+      },
+      {
+        "type": "table",
+        "caption": "合理的人工示意結果",
+        "headers": [
+          "項目",
+          "狀態",
+          "待辦"
+        ],
+        "rows": [
+          [
+            "測試報告",
+            "甲已承諾；12/18",
+            "追蹤交件，不改期限"
+          ],
+          [
+            "檢討會",
+            "12/19僅提議；時間未知",
+            "先確認，不建行程"
+          ],
+          [
+            "客戶附件",
+            "未指派；期限未知",
+            "請主管指派，不代寄"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "outcome",
+          "limits"
+        ],
+        "text": "完成整理與完成外部行動是兩種狀態",
+        "updatedDate": "2026-12-14",
+        "sourceIds": [
+          "duet-release",
+          "duet-help"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期成果是有原始依據的清單與待審草稿。官方說明重要行動通常會先確認，但排定的任務可能不逐次詢問，因此不要把提示詞當成絕對安全限制；本練習不設定自動化。已連接服務可能被持續讀取，斷開後已讀資料仍可能留在對話、任務或記憶中，應按帳號設定管理。先以最小權限及測試資料驗收，正式行動另行確認。本文沒有實際操作 Duet。"
+      }
+    ],
+    "topicKey": "claude-duet-handover-approval",
+    "date": "2026-12-14",
+    "updatedDate": "2026-12-14",
+    "originalDate": "2026-12-11",
+    "costChecked": "2026-12-14",
+    "verification": "資料已查核／未實測",
+    "difficulty": "入門",
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-14",
+      "score": 90,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "交接實例分開已承諾、提議和未指派，交付物清楚。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "104原文、Anthropic公告、官方操作與地區及方案資料核對。"
+        },
+        "reproducibility": {
+          "score": 18,
+          "reason": "提供登入、權限確認、虛構三句輸入及預期結果。"
+        },
+        "cost": {
+          "score": 8,
+          "reason": "Pro月繳及年繳、Team啟用時間與免費限制有官方證據。"
+        },
+        "visual": {
+          "score": 8,
+          "reason": "四節點流程與交接狀態表呈現審批界線，未渲染成品。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "以單次交辦與人工審核為主，避免泛泛介紹代理。"
+        }
+      }
+    },
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-14",
+        "summary": "初版：Claude Duet 交接工作怎麼交辦？把「整理、草擬、送出」分成三個權限",
+        "sourceIds": [
+          "104",
+          "duet-release",
+          "duet-help",
+          "claude-price"
+        ]
+      }
+    ]
+  },
+  {
     "id": "gemini-event-seating-plan",
     "topicKey": "gemini-event-seating-plan",
     "title": "用 Gemini 排活動座位：先守住硬條件，再處理人情偏好",
