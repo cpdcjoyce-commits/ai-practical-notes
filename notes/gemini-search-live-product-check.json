@@ -1,0 +1,249 @@
+{
+  "id": "gemini-search-live-product-check",
+  "topicKey": "gemini-search-live-product-check",
+  "title": "用 Google Search Live 邊看商品邊問：把即時回答變成核對清單",
+  "summary": "逛賣場時不必記住長串語音回答。讓 Search Live 根據鏡頭中的規格牌提供視覺重點與來源，再用自己的清單核對價格、尺寸及缺漏。",
+  "category": "AI 生活與學習",
+  "platforms": [
+    "Gemini",
+    "Google Search"
+  ],
+  "cost": "免費額度",
+  "difficulty": "入門",
+  "date": "2026-12-15",
+  "updatedDate": "2026-12-15",
+  "originalDate": "2026-12-14",
+  "costChecked": "2026-12-15",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "Search Live",
+    "商品規格",
+    "視覺搜尋"
+  ],
+  "aliases": [
+    "Google 即時視覺搜尋",
+    "Search Live 規格核對"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "用手機確認眼前物品，不是請 AI 替你下單",
+      "updatedDate": "2026-12-15",
+      "sourceIds": [
+        "technews",
+        "google-launch",
+        "google-help"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "在商店比較收納盒時，標價與尺寸常分散在兩張標示上。Search Live 可用語音與鏡頭互動，2026-12-10 官方公告加入同步顯示的視覺重點。需 Android 或 iOS 的 Google App、可使用 AI Mode 的地區及語言、網路及麥克風權限；使用鏡頭時才開相機權限。"
+    },
+    {
+      "type": "diagram",
+      "caption": "實物到購買前人工核對（示意）",
+      "nodes": [
+        {
+          "title": "展示標示",
+          "detail": "只拍商品與規格牌"
+        },
+        {
+          "title": "語音詢問",
+          "detail": "限定尺寸、價格與來源"
+        },
+        {
+          "title": "查看重點",
+          "detail": "區分鏡頭與網頁資料"
+        },
+        {
+          "title": "人工決定",
+          "detail": "實際量測並核對店內標價"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "cost",
+      "text": "不用先訂閱才能嘗試入口",
+      "updatedDate": "2026-12-15",
+      "sourceIds": [
+        "technews",
+        "google-help",
+        "google-ai-mode"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-15 查核：官方 Search Live 操作說明未列必須付費訂閱，原報導亦指出一般 Google App 可使用，適用於支援 AI Mode 的地區與語言。本文不要求升級，不使用 API；帳號入口或用量限制仍以當下畫面為準。沒有 Live 或視覺回應入口時，改用普通搜尋，不承諾不限量或所有帳號同時開放。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "把問題問得短，讓畫面回答可以逐項驗收",
+      "updatedDate": "2026-12-15",
+      "sourceIds": [
+        "google-launch",
+        "google-help"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "開啟 Live",
+          "text": "打開手機 Google App，點搜尋列下的 Live，第一次依畫面開啟必要麥克風權限。"
+        },
+        {
+          "title": "只對準規格牌",
+          "text": "開啟視訊，讓文字清楚可見，避免拍到他人或付款畫面。先說出自己要比較的條件。"
+        },
+        {
+          "title": "追問資訊來源",
+          "text": "查看即時視覺回應的重點與連結，要求區分眼前標示與網頁資料。"
+        },
+        {
+          "title": "離開前核對",
+          "text": "回到實際標價、商品型號和尺寸標示，沒有證據的欄位保留未確認；不要讓 AI 下單。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "example",
+      "text": "練習：兩個收納盒是否放得下",
+      "updatedDate": "2026-12-15",
+      "sourceIds": [
+        "google-launch",
+        "technews"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "先在紙上寫兩張虛構標示，模擬商品牌：A 盒 32×22×15 公分、299 元；B 盒 38×25×18 公分、259 元。櫃內可用空間 35×24×17 公分，另須量測實際開口。"
+    },
+    {
+      "type": "code",
+      "label": "可口述的提問",
+      "text": "我需要把盒子放進內部35×24×17公分的櫃子。請比較這兩張標示，逐項列尺寸與標價，不確定就寫未確認。先按不旋轉的長寬高判斷是否放得下，說明是否還要量櫃口。不要推薦未看到的商品，不下單。"
+    },
+    {
+      "type": "table",
+      "caption": "人工計算的預期核對表，非實測",
+      "headers": [
+        "商品",
+        "標示尺寸",
+        "判斷"
+      ],
+      "rows": [
+        [
+          "A｜299元",
+          "32×22×15 cm",
+          "三邊皆小於櫃內，仍量櫃口"
+        ],
+        [
+          "B｜259元",
+          "38×25×18 cm",
+          "三邊皆超出，不符合"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "outcome",
+        "limits"
+      ],
+      "text": "有畫面與連結，仍可能看錯型號",
+      "updatedDate": "2026-12-15",
+      "sourceIds": [
+        "google-help",
+        "google-launch"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期取得一張易於核對的比較草案，而不是付款決策。視覺辨識可能漏字、把相近型號混淆或誤讀價格；官方未確認純語音是否必然呈現新版視覺回應，因此本文採有鏡頭的流程。尊重店家拍攝規則與他人隱私。未在實機或商店操作，表格只是人工計算。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "technews",
+      "title": "科技新報｜Search Live 視覺回應",
+      "url": "https://technews.tw/2026/12/14/google-search-live-visual-responses-voice-chat/",
+      "role": "original",
+      "checked": "2026-12-15",
+      "published": "2026-12-14"
+    },
+    {
+      "id": "google-launch",
+      "title": "Google｜Search Live 新增視覺回應",
+      "url": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
+      "role": "official",
+      "checked": "2026-12-15",
+      "published": "2026-12-10"
+    },
+    {
+      "id": "google-help",
+      "title": "Google｜Search Live 操作說明",
+      "url": "https://support.google.com/websearch/answer/16329036?co=GENIE.Platform%3DAndroid&hl=en",
+      "role": "official",
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "google-ai-mode",
+      "title": "Google｜AI Mode 可用性",
+      "url": "https://support.google.com/websearch/answer/16011537?co=GENIE.Platform%3DAndroid&hl=en",
+      "role": "official",
+      "checked": "2026-12-15"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-15",
+      "summary": "首次建立：用 Google Search Live 邊看商品邊問：把即時回答變成核對清單",
+      "sourceIds": [
+        "technews",
+        "google-launch",
+        "google-help",
+        "google-ai-mode"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-15",
+    "score": 91,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "賣場的尺寸比較是具體生活用途，與既有 Chrome 網頁技能不同。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "科技新報完整搜尋正文與 Google 公告及操作說明支持鏡頭入口。"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "提供虛構標示及可手算的三邊驗收流程。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "確認一般入口不列付費條件，明示實際資格與額度限制。"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "流程與兩列尺寸表直接對照示例；未實際渲染。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "短句說明實物核對，不以語音回答替代事實。"
+      }
+    }
+  }
+}

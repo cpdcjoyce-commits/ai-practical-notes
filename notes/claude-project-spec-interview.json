@@ -1,0 +1,243 @@
+{
+  "id": "claude-project-spec-interview",
+  "topicKey": "claude-project-spec-interview",
+  "title": "用 Claude 先訪談需求再做原型：小型工具不必一次寫完",
+  "summary": "以社團器材借用表為例，先讓 AI 找出規格漏洞，再做可點擊的假資料原型。每一階段保留明確人工驗收點，避免做出功能看似完整卻不能用的系統。",
+  "category": "AI 開發與 API",
+  "platforms": [
+    "Claude"
+  ],
+  "cost": "免費額度",
+  "difficulty": "入門",
+  "date": "2026-12-15",
+  "updatedDate": "2026-12-15",
+  "originalDate": "2026-12-14",
+  "costChecked": "2026-12-15",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "需求訪談",
+    "原型",
+    "驗收"
+  ],
+  "aliases": [
+    "AI 代理需求規格",
+    "Claude 互動原型"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "原型的任務是發現需求錯誤，不是上線",
+      "updatedDate": "2026-12-15",
+      "sourceIds": [
+        "abmedia",
+        "anthropic-practice"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "想做一張社團器材借用工具，先不要叫 AI 一次生成完整系統。把借出、歸還、借用衝突等核心流程說明白，讓 AI 回頭訪問你。這篇用 Claude 網頁聊天和 Artifacts（可在聊天旁預覽的作品）示範原型規格，不需要接真實資料庫。"
+    },
+    {
+      "type": "diagram",
+      "caption": "先釐清再逐塊實作（原創流程）",
+      "nodes": [
+        {
+          "title": "需求訪談",
+          "detail": "明確角色與例外"
+        },
+        {
+          "title": "互動樣稿",
+          "detail": "用假資料演練"
+        },
+        {
+          "title": "人工驗收",
+          "detail": "同意規格與測試"
+        },
+        {
+          "title": "分塊開發",
+          "detail": "小步修改、保留回退"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "cost",
+      "text": "免費版先做規格與互動草案",
+      "updatedDate": "2026-12-15",
+      "sourceIds": [
+        "claude-plans"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-15 查核：Claude Free 為每月0美元，提供聊天與 Artifacts，有五小時及每週使用限制。Claude Code 不含在免費方案內；Pro 官方月繳20美元或年繳200美元。本文只練習網頁聊天與本地示意，不使用 Claude Code、付費 API 或付費部署；無額度就等待重置。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "先問清楚規則，再製作可點的樣稿",
+      "updatedDate": "2026-12-15",
+      "sourceIds": [
+        "abmedia",
+        "anthropic-practice",
+        "claude-plans"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "列出最少規格",
+          "text": "定義器材代號、借用狀態、誰可借出及何時必須拒絕；不使用個資。"
+        },
+        {
+          "title": "讓 Claude 反問",
+          "text": "貼入第一段 Prompt，逐題回答，請它整理規格和仍待決定的事項；不產生程式。"
+        },
+        {
+          "title": "同意再做原型",
+          "text": "把確認的規格交給 Claude，請它在 Artifact 產生只含假資料的互動 HTML，不能連外或保存真實資料。"
+        },
+        {
+          "title": "逐項試用",
+          "text": "按下借出、重複借出和歸還；對照驗收表。若規則不一致先改規格，正式實作前保存版本與測試條件。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "example",
+      "text": "借用表的小型練習",
+      "updatedDate": "2026-12-15",
+      "sourceIds": [
+        "abmedia",
+        "anthropic-practice"
+      ]
+    },
+    {
+      "type": "code",
+      "label": "Prompt 1｜需求訪談",
+      "text": "我要設計一個社團器材借用原型，有器材 A、B，每項只能同時借給一人。先向我提出最多5個關於角色、借用、歸還與例外的問題，一次問一題。未決定項目列待確認。不要寫程式或部署。"
+    },
+    {
+      "type": "code",
+      "label": "Prompt 2｜規格確認後做樣稿",
+      "text": "以下為已確認的虛構規格：A、B 初始可借；點借出後改為借出中，重複借出必須拒絕；歸還後恢復可借。請建立單頁可互動 HTML Artifact，兩列資料、一個狀態欄及借出／歸還按鈕。只能在頁面記憶體使用假資料，不接資料庫、不連外、不發布。列出三項驗收測試。"
+    },
+    {
+      "type": "table",
+      "caption": "人工驗收條件（示意，非實測）",
+      "headers": [
+        "初始／動作",
+        "預期",
+        "驗收"
+      ],
+      "rows": [
+        [
+          "A可借→借出",
+          "A借出中",
+          "B不變"
+        ],
+        [
+          "A借出中→再借出",
+          "拒絕重複",
+          "狀態不變"
+        ],
+        [
+          "A借出中→歸還",
+          "A可借",
+          "可再次借出"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "outcome",
+        "limits"
+      ],
+      "text": "確認能點、能拒絕錯誤，再決定正式開發",
+      "updatedDate": "2026-12-15",
+      "sourceIds": [
+        "anthropic-practice",
+        "abmedia"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期得到已確認的需求及可操作的假資料樣稿。這不是正式借用系統：重新載入可能清空狀態，沒有登入、多人同時更新或存檔機制。真正上線前另做權限、資料保存與併發測試；若樣稿方向偏離，從已確認規格修正而非直接發布。本文沒有執行 Claude 或產生實測成果。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "abmedia",
+      "title": "ABMedia｜AI 代理專案先訪談再原型",
+      "url": "https://abmedia.io/thariq-ai-agent-spec-mockup-workflow",
+      "role": "original",
+      "checked": "2026-12-15",
+      "published": "2026-12-14"
+    },
+    {
+      "id": "anthropic-practice",
+      "title": "Anthropic｜Claude Code 最佳實務",
+      "url": "https://www.anthropic.com/research/claude-code-best-practices",
+      "role": "official",
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "claude-plans",
+      "title": "Claude｜個人方案與功能比較",
+      "url": "https://claude.com/pricing",
+      "role": "official",
+      "checked": "2026-12-15"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-15",
+      "summary": "首次建立：用 Claude 先訪談需求再做原型：小型工具不必一次寫完",
+      "sourceIds": [
+        "abmedia",
+        "anthropic-practice",
+        "claude-plans"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-15",
+    "score": 91,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "器材借用具明確使用情境與例外，重點在前期規格而非既有客服驗收。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "原文訪談與樣稿流程、官方規劃實務及方案比較支持，區分自訂案例。"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "兩段可複製指令、三項具體狀態驗收及回退方式。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "免費聊天與 Artifacts、Pro Code 門檻明確，不宣稱免費 Code。"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "四步流程與三列測試表清楚；未實際渲染。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "需求、原型和上線區分，閱讀順序自然。"
+      }
+    }
+  }
+}
