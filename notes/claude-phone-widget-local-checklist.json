@@ -1,0 +1,263 @@
+{
+  "id": "claude-phone-widget-local-checklist",
+  "topicKey": "claude-phone-widget-local-checklist",
+  "title": "用 Claude 做手機主畫面小工具：先做不連網的出門清單",
+  "summary": "把每天出門前容易忘記的物品變成手機主畫面可勾選的小工具。先用不連接外部帳號的清單練習，再確認資料保留、背景用量及權限，避免把它誤當正式記錄系統。",
+  "category": "AI 生活與學習",
+  "platforms": [
+    "Claude"
+  ],
+  "cost": "付費",
+  "difficulty": "入門",
+  "date": "2026-12-16",
+  "updatedDate": "2026-12-16",
+  "originalDate": "2026-12-15",
+  "costChecked": "2026-12-16",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "主畫面小工具",
+    "iPhone",
+    "Android",
+    "清單"
+  ],
+  "aliases": [
+    "Claude Widget",
+    "Claude 手機桌面小工具"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "讓出門確認不必每次開聊天視窗",
+      "sourceIds": [
+        "claude-widget",
+        "claude-widget-release"
+      ],
+      "updatedDate": "2026-12-16"
+    },
+    {
+      "type": "paragraph",
+      "text": "在手機桌面看見鑰匙、雨傘、悠遊卡等三項清單，勾選完成後再出門。這不是 Explore 中改編別人的互動工具，而是把自己描述的元件放在手機主畫面。官方於 12 月 14 日推出測試版；需最新版 Claude App，iPhone／iPad 至少 iOS／iPadOS 26.4，Android 至少 12。下列安裝路徑以 iPhone 為例。"
+    },
+    {
+      "type": "diagram",
+      "caption": "小工具的兩條資料路徑（原創示意）",
+      "nodes": [
+        {
+          "title": "描述需求",
+          "detail": "Claude 產生個人小工具"
+        },
+        {
+          "title": "預覽及修改",
+          "detail": "只放三項假資料"
+        },
+        {
+          "title": "主畫面",
+          "detail": "本機勾選、不接其他帳號"
+        },
+        {
+          "title": "人工驗收",
+          "detail": "重新開啟、清除、檢查權限"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "cost",
+      "text": "已訂閱才適合直接嘗試",
+      "sourceIds": [
+        "claude-widget-release",
+        "claude-pricing",
+        "claude-ios-widget"
+      ],
+      "updatedDate": "2026-12-16"
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-16 查核：小工具測試版只開放 Pro、Max、Ultra。官方美元定價 Pro 月繳 20 元、年繳 200 元，Max 月繳 100 元、Ultra 月繳 200 元，實際帳單依地區及稅費。建立、修改及透過小工具詢問 Claude 皆可能消耗額度；官方 iOS 說明每個小工具在每台裝置每天最多詢問 Claude 30 次，超額且開啟使用點數時可能產生費用。本文不要求升級或購買點數，若已有符合資格的方案才練習。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "先做最簡單的本機版，再決定是否加資料來源",
+      "sourceIds": [
+        "claude-ios-widget",
+        "claude-widget"
+      ],
+      "updatedDate": "2026-12-16"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "確認資格",
+          "text": "在手機更新 Claude App，確認帳號方案與作業系統版本。用一般聊天而非無痕聊天提出下方需求。"
+        },
+        {
+          "title": "預覽",
+          "text": "先請 Claude 製作清單，不接受連接外部網站、定位、連接器或自動排程的要求；如遇需要權限的卡片先停止。"
+        },
+        {
+          "title": "加入 iPhone 主畫面",
+          "text": "先開一次 Claude App，再長按主畫面，點編輯、加入小工具、Claude，滑到合適大小的 Widgets 並加入，最後選擇剛才製作的項目。"
+        },
+        {
+          "title": "逐項驗收",
+          "text": "勾選、取消勾選、離開再開啟、測試重設。若有排程意外被建立，檢查 Scheduled 並取消該測試任務。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "example",
+      "text": "三個物品、一個重設按鈕",
+      "sourceIds": [
+        "claude-widget",
+        "claude-ios-widget"
+      ],
+      "updatedDate": "2026-12-16"
+    },
+    {
+      "type": "code",
+      "label": "可複製 Prompt（虛構清單）",
+      "text": "請幫我做一個手機主畫面小工具，標題是出門檢查，固定三個可獨立勾選的項目：鑰匙、雨傘、悠遊卡。顯示完成數／3，提供手動全部重設按鈕。不要連接任何外部 App、網站、位置、聊天資料或建立排程；不要在背景向 Claude 提問。若上述條件無法達成，請告知，不要替我開啟權限。先提供預覽。"
+    },
+    {
+      "type": "table",
+      "caption": "人工驗收情境（預期，未實測）",
+      "headers": [
+        "操作",
+        "預期狀態",
+        "核對"
+      ],
+      "rows": [
+        [
+          "勾鑰匙",
+          "1／3",
+          "其他項目不變"
+        ],
+        [
+          "再勾雨傘",
+          "2／3",
+          "完成數正確"
+        ],
+        [
+          "按重設",
+          "0／3",
+          "三項皆取消"
+        ],
+        [
+          "離開再開",
+          "符合最後狀態",
+          "實際檢查，不假設永久保存"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "outcome",
+        "limits"
+      ],
+      "text": "看得到不代表資料有備份",
+      "sourceIds": [
+        "claude-ios-widget",
+        "claude-widget-release"
+      ],
+      "updatedDate": "2026-12-16"
+    },
+    {
+      "type": "paragraph",
+      "text": "預期得到可在主畫面勾選的簡單工具。官方 iOS 文件指出手動輸入的資料儲存在該裝置、不跨裝置同步且不納入裝置備份；登出、移機或刪除 App 都可能使輸入消失。連接資料的小工具通常約 15–60 分鐘刷新，七天左右不開 App 可能暫停更新；但已建立的排程可能繼續，移除桌面圖示不代表取消。不要用於唯一重要記錄或顯示敏感資料；本例刻意不用連接器及排程，實際仍須檢查。本文未在手機操作。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "technews-widget",
+      "title": "科技新報｜Claude 打造專屬小工具，支援 iPhone、iPad 及 Android 手機主畫面",
+      "url": "https://technews.tw/2026/12/15/make-your-own-home-screen-widgets-with-claude/",
+      "role": "original",
+      "checked": "2026-12-16",
+      "published": "2026-12-15"
+    },
+    {
+      "id": "claude-widget",
+      "title": "Anthropic｜Make your own phone widgets with Claude",
+      "url": "https://claude.com/resources/articles/make-widgets",
+      "role": "official",
+      "checked": "2026-12-16",
+      "published": "2026-12-14"
+    },
+    {
+      "id": "claude-ios-widget",
+      "title": "Claude Help｜Make your own Home Screen widgets with Claude for iOS",
+      "url": "https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios",
+      "role": "official",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "claude-widget-release",
+      "title": "Anthropic｜Ask Claude for a Home Screen widget",
+      "url": "https://claude.com/changelog/home-screen-widgets-from-claude",
+      "role": "official",
+      "checked": "2026-12-16",
+      "published": "2026-12-14"
+    },
+    {
+      "id": "claude-pricing",
+      "title": "Claude｜Plans & pricing",
+      "url": "https://claude.com/pricing",
+      "role": "official",
+      "checked": "2026-12-16"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-16",
+      "summary": "首次整理：用 Claude 做手機主畫面小工具：先做不連網的出門清單，含完整操作與人工驗收範例。",
+      "sourceIds": [
+        "technews-widget",
+        "claude-widget",
+        "claude-ios-widget",
+        "claude-widget-release",
+        "claude-pricing"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-16",
+    "score": 91,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "出門三項清單是低風險、可立即驗收的生活用途。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "讀科技新報正文、官方公告、iOS 文件與價格，界定本機練習不代表永久保存。"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "列明 iPhone 安裝、權限核對、四項互動驗收；Android 僅說明資格。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "確認付費門檻、美元價格、每裝置每日請求及點數風險。"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "流程和具體狀態對照表適用手機短欄，未渲染。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "從生活用途到成本再操作，最後保留資料與排程限制。"
+      }
+    }
+  }
+}

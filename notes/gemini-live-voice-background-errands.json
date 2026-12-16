@@ -1,0 +1,286 @@
+{
+  "id": "gemini-live-voice-background-errands",
+  "topicKey": "gemini-live-voice-background-errands",
+  "title": "用 Gemini Live 語音交辦兩件事：掛斷後還要查進度",
+  "summary": "把手邊的家務規劃拆成兩個獨立任務，透過手機 Gemini Live 交辦，最後用活動進度與結果核對是否真的完成。區分新版 Agent 分頁與新版 Live 的開放範圍，不因收到通知就假設所有工作結案。",
+  "category": "AI 自動化與 Agent",
+  "platforms": [
+    "Gemini"
+  ],
+  "cost": "免費額度",
+  "difficulty": "入門",
+  "date": "2026-12-16",
+  "updatedDate": "2026-12-16",
+  "originalDate": "2026-12-14",
+  "costChecked": "2026-12-16",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "Gemini Live",
+    "語音交辦",
+    "背景任務",
+    "進度驗收"
+  ],
+  "aliases": [
+    "Gemini Live 代理",
+    "手機語音背景工作"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "手在忙時，交代清楚兩件事再看進度",
+      "sourceIds": [
+        "google-live",
+        "google-live-tw",
+        "google-release"
+      ],
+      "updatedDate": "2026-12-16"
+    },
+    {
+      "type": "paragraph",
+      "text": "假設你正在整理家裡的置物櫃，一邊想查適合捐贈的物品類型，一邊想做一份收納清單。新版 Gemini Live 可以在語音持續進行時處理多個交辦事項，官方也說可於通話結束後繼續工作。準備更新過的 Android 或 iOS Gemini App、符合資格的成年使用者帳號，以及不包含姓名、住址等個資的假資料。先確認帳號已取得新功能。"
+    },
+    {
+      "type": "diagram",
+      "caption": "一次交辦、兩個工作、分別驗收（原創示意）",
+      "nodes": [
+        {
+          "title": "語音說目標",
+          "detail": "A：整理清單；B：查公開捐贈規則"
+        },
+        {
+          "title": "活動管理器",
+          "detail": "分開看兩件工作的進度"
+        },
+        {
+          "title": "回來看結果",
+          "detail": "核對 A、B 的資料及來源"
+        },
+        {
+          "title": "人來結案",
+          "detail": "未完成或需核准則保留待辦"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "cost",
+      "text": "免費推出，不等於每個入口都已開放",
+      "sourceIds": [
+        "google-release",
+        "google-agent",
+        "gemini-tw-price"
+      ],
+      "updatedDate": "2026-12-16"
+    },
+    {
+      "type": "table",
+      "caption": "2026-12-16 依官方發布及方案查核",
+      "headers": [
+        "入口",
+        "開放範圍",
+        "費用與限制"
+      ],
+      "rows": [
+        [
+          "新版 Agent 分頁",
+          "首波美、加、澳、韓；台灣未列",
+          "合資格者免費；其他國家待擴大"
+        ],
+        [
+          "新版 Gemini Live",
+          "Android／iOS，支援地區分批開放",
+          "基本功能免費；部分功能需設定或訂閱"
+        ],
+        [
+          "台灣一般 Gemini",
+          "官方台灣訂閱頁列 Gemini Live",
+          "免費方案 NT$0；仍有資格及用量限制"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "新版 Live 全球推出有區域例外，且不能由看到語音按鈕推定已可掛斷後執行。若帳號尚無活動管理器或新功能，就在一般對話練習兩項文字任務，不能稱作新版 Live 實測。本文不使用付費 API、購物、代打電話或付費功能。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "把交辦事項拆開，掛斷前先確認",
+      "sourceIds": [
+        "google-live",
+        "google-live-tw"
+      ],
+      "updatedDate": "2026-12-16"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "開啟 Live",
+          "text": "在手機 Gemini App 點 Live 開語音，確認新功能已啟用；若提示連接其他應用，先拒絕不必要的權限。"
+        },
+        {
+          "title": "交付兩個小任務",
+          "text": "說出下列指令，要求 A 與 B 分別顯示狀態、輸出及依據，不進行聯絡、購物或修改外部資料。"
+        },
+        {
+          "title": "查看活動",
+          "text": "從畫面上方的活動管理器查看進度；若已辨識兩項工作，可以結束通話再回來檢查。若看不到進度，先停止，不假設已交辦。"
+        },
+        {
+          "title": "逐項核對",
+          "text": "回到 Live 或活動管理器看結果，查看網頁連結與條件。A、B 各自完成才算結案，若需要人工確認，不因另一項完成而忽略。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "example",
+      "text": "週末整理櫃子：一份清單、一份查證",
+      "sourceIds": [
+        "google-live",
+        "google-release"
+      ],
+      "updatedDate": "2026-12-16"
+    },
+    {
+      "type": "code",
+      "label": "可直接說出的語音指令（虛構案例）",
+      "text": "我在整理置物櫃。請分成兩項工作：A，根據這份假清單，厚外套2件、乾淨毛巾3條、已破裂塑膠盒1個，整理成待保留、待捐贈、待處理的表格，未確認的不要直接分類；B，搜尋公開的捐贈或回收規則，列出至少兩個可核實官方或機構網址、適用地區及日期，不確定就標待查。兩項分別回報進度，結果只給我審核。不要聯絡機構、預約、購物、寫入雲端或修改行程。"
+    },
+    {
+      "type": "table",
+      "caption": "預期驗收清單（非模型實測）",
+      "headers": [
+        "工作",
+        "可結案證據",
+        "仍待確認的情況"
+      ],
+      "rows": [
+        [
+          "A 整理物品",
+          "六件均在表內，數量核對",
+          "破裂盒的處理方式不明"
+        ],
+        [
+          "B 查規則",
+          "原始網址能讀、地區及品項一致",
+          "僅有摘要或過期資訊"
+        ],
+        [
+          "總結",
+          "A、B 分別標出完成／待確認",
+          "通知到了但仍有未完成項目"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "outcome",
+        "limits"
+      ],
+      "text": "背景執行仍需核准與驗收",
+      "sourceIds": [
+        "google-live",
+        "google-agent",
+        "google-release"
+      ],
+      "updatedDate": "2026-12-16"
+    },
+    {
+      "type": "paragraph",
+      "text": "預期得到兩份可人工審閱的結果。Google 說明重要對外動作會先徵求許可，但不可只依賴這項設計；分享鏡頭與螢幕前先排除私密內容，只開必要權限。通知未到不等於任務沒有執行，通知到也不證明工作全部完成。若要延續記憶，官方說明與 Memory 設定有關；本文不需要開啟。模型能力、地區、帳號及背景完成狀態均需實際核對，本文未實際操作 Gemini Live。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "google-live",
+      "title": "Google｜The biggest upgrade to Gemini Live yet",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+      "role": "original_official",
+      "checked": "2026-12-16",
+      "published": "2026-12-14"
+    },
+    {
+      "id": "google-live-tw",
+      "title": "Google 台灣｜Gemini Live 迄今最大升級登場",
+      "url": "https://blog.google/intl/zh-tw/products/explore-get-answers/new-gemini-live-agent/",
+      "role": "official",
+      "checked": "2026-12-16",
+      "published": "2026-12-15"
+    },
+    {
+      "id": "google-release",
+      "title": "Google｜Gemini Apps 版本更新內容與改良項目",
+      "url": "https://gemini.google/tw/release-notes/?hl=zh-TW",
+      "role": "official",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "google-agent",
+      "title": "Google｜Meet the new Gemini agent, built to stay steps ahead",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+      "role": "official",
+      "checked": "2026-12-16",
+      "published": "2026-12-14"
+    },
+    {
+      "id": "gemini-tw-price",
+      "title": "Google｜台灣 Gemini 訂閱方案",
+      "url": "https://gemini.google/tw/subscriptions/?hl=zh-TW",
+      "role": "official",
+      "checked": "2026-12-16"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-16",
+      "summary": "首次整理：用 Gemini Live 語音交辦兩件事：掛斷後還要查進度，含完整操作與人工驗收範例。",
+      "sourceIds": [
+        "google-live",
+        "google-live-tw",
+        "google-release",
+        "google-agent",
+        "gemini-tw-price"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-16",
+    "score": 91,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "兩件家務交辦清楚，讓讀者按各任務的證據結案。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "官方英文原文、台灣公告、更新及方案頁支持功能，區分 Agent 與 Live。"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "包含語音入口、活動管理器、結束後回查、假資料及預期驗收。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "核實免費推出及地區例外，不承諾固定用量或台灣人人可用。"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "流程、入口差異及雙任務驗收表補充文字，未渲染。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "以家務場景帶出背景工作及完成判斷，短章節與明確限制。"
+      }
+    }
+  }
+}

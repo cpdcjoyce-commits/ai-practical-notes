@@ -1,5 +1,819 @@
 window.AI_NOTES = [
   {
+    "id": "gemini-video-sop-state-check",
+    "topicKey": "gemini-video-sop-state-check",
+    "title": "用 Gemini 把操作錄影變成 SOP：每一步都要有畫面證據",
+    "summary": "交接一項電腦操作時，先把短錄影交給 Gemini 整理，再逐條對照時間、畫面文字及操作前後的狀態。用虛構的物品借用表單練習，避免 AI 把看不到的按鈕或成功訊息編進流程。",
+    "category": "AI 辦公與生產力",
+    "platforms": [
+      "Gemini"
+    ],
+    "cost": "免費額度",
+    "difficulty": "入門",
+    "date": "2026-12-16",
+    "updatedDate": "2026-12-16",
+    "originalDate": "2026-12-15",
+    "costChecked": "2026-12-16",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "SOP",
+      "影片理解",
+      "交接",
+      "人工驗收"
+    ],
+    "aliases": [
+      "操作影片轉標準作業流程",
+      "Gemini 錄影轉 SOP"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": [
+          "use",
+          "requirements"
+        ],
+        "text": "交接不是重述滑鼠移動，而是說清楚何時算完成",
+        "sourceIds": [
+          "ithome-sop",
+          "gemini-upload"
+        ],
+        "updatedDate": "2026-12-16"
+      },
+      {
+        "type": "paragraph",
+        "text": "假設你要教新人填寫社團的器材借用表單。只寫「按送出」不夠，對方還得知道提交前要檢查什麼、送出後在哪裡看到成功訊息，以及失敗時是否能重送。先準備一段自己錄製、沒有真實個資或憑證的示範影片；建議把敏感畫面剪掉後才上傳。SOP 是標準作業流程，應以可回查的證據為基礎。"
+      },
+      {
+        "type": "diagram",
+        "caption": "從錄影到可交接的 SOP（原創流程示意）",
+        "nodes": [
+          {
+            "title": "短錄影",
+            "detail": "只錄一件事，保留狀態畫面"
+          },
+          {
+            "title": "找證據",
+            "detail": "時間、畫面、實際文字"
+          },
+          {
+            "title": "寫流程",
+            "detail": "前置狀態 → 動作 → 後置狀態"
+          },
+          {
+            "title": "人工覆核",
+            "detail": "重播、補例外、確認後採用"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "cost",
+        "text": "短片可先用免費方案練習",
+        "sourceIds": [
+          "gemini-upload",
+          "gemini-tw-price",
+          "gemini-limits"
+        ],
+        "updatedDate": "2026-12-16"
+      },
+      {
+        "type": "paragraph",
+        "text": "2026-12-16 查核：台灣個人 Gemini 免費方案為每月 NT$0，需 Google 帳戶。官方附件說明列出每個影片最高 2 GB、一般影片合計最長 5 分鐘，Google AI Pro 或 Ultra 可提高至 1 小時；實際附件與對話用量另受限制。本文只需一段 30–60 秒的自製短片，不需要 API 或升級；若帳號限制已用完，等額度恢復再練習。"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "先產生證據表，再請它寫正式步驟",
+        "sourceIds": [
+          "ithome-sop",
+          "gemini-upload",
+          "gemini-video-api"
+        ],
+        "updatedDate": "2026-12-16"
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "製作測試錄影",
+            "text": "在測試環境使用假資料，慢速演示一次成功流程。每個畫面停留幾秒，關掉通知、遮除帳號、連結與敏感資訊。"
+          },
+          {
+            "title": "上傳與描述目標",
+            "text": "電腦登入 Gemini 網頁，使用新增檔案的上傳選項選擇影片。貼入下方指令，先要求證據表，不直接接受流暢的敘述。"
+          },
+          {
+            "title": "重播每條證據",
+            "text": "逐列確認時間、可見文字、前後狀態；快速切換或畫面不清的地方重新慢放或補錄，不以 AI 的時間估計代替影片。"
+          },
+          {
+            "title": "編輯並試走",
+            "text": "把已確認的步驟改成 SOP，補上沒有拍到的錯誤處理時先向流程負責人查證，再用測試帳號走一次。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "example",
+        "text": "練習：虛構器材借用表單",
+        "sourceIds": [
+          "ithome-sop"
+        ],
+        "updatedDate": "2026-12-16"
+      },
+      {
+        "type": "code",
+        "label": "可複製 Prompt",
+        "text": "請分析我上傳的測試操作錄影，目標是讓新人能完成器材借用申請。先輸出證據表：時間範圍 MM:SS、操作前狀態、看得到的動作、畫面實際文字、操作後狀態、確認或待確認。不要推測被遮住的按鈕、未出現的訊息或後台結果。快速切換處標記可能漏看。只根據確認的證據寫 SOP，未拍到的失敗路徑另列待詢問，不自行補造。"
+      },
+      {
+        "type": "table",
+        "caption": "虛構證據表範例；時間與文字均為示意，非模型實測",
+        "headers": [
+          "時間",
+          "狀態／操作",
+          "畫面證據",
+          "判定"
+        ],
+        "rows": [
+          [
+            "00:04",
+            "空白 → 輸入測試代號",
+            "A01",
+            "待看片確認"
+          ],
+          [
+            "00:12",
+            "已填 → 按提交",
+            "送出按鈕",
+            "待看片確認"
+          ],
+          [
+            "00:15",
+            "已送出？",
+            "畫面跳出但字不清",
+            "待確認，不寫成功"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "例如在 00:15 只看到畫面切換，不能斷言申請成功。應請負責人確認成功的可見標誌，或補錄成功畫面，再將真正觀察到的結果寫入 SOP。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "outcome",
+          "limits"
+        ],
+        "text": "流程文件的最後一道關是人",
+        "sourceIds": [
+          "ithome-sop",
+          "gemini-video-api",
+          "gemini-upload"
+        ],
+        "updatedDate": "2026-12-16"
+      },
+      {
+        "type": "paragraph",
+        "text": "預期得到可逐條回查的操作草案，而非經過認證的程序。原文提醒快速畫面可能漏看；Google Cloud 開發者文件亦說明某些影片處理的預設取樣率為每秒一格，但不能據此推定所有 Gemini 聊天版本固定使用同一取樣率。請用短片、慢動作及人工重播補足細節。未錄到的錯誤路徑或後台狀態應另行查證，不能由模型判定。本文未實際上傳影片。"
+      }
+    ],
+    "sources": [
+      {
+        "id": "ithome-sop",
+        "title": "iT 邦幫忙｜用 Gemini 把操作影片轉 SOP：別只記點擊，要記狀態轉換",
+        "url": "https://ithelp.ithome.com.tw/articles/10425879",
+        "role": "original",
+        "checked": "2026-12-16",
+        "published": "2026-12-15"
+      },
+      {
+        "id": "gemini-upload",
+        "title": "Google｜Attach \u0026 analyze files in Gemini Apps",
+        "url": "https://support.google.com/gemini/answer/14903178",
+        "role": "official",
+        "checked": "2026-12-16"
+      },
+      {
+        "id": "gemini-tw-price",
+        "title": "Google｜台灣 Gemini 訂閱方案",
+        "url": "https://gemini.google/tw/subscriptions/?hl=zh-TW",
+        "role": "official",
+        "checked": "2026-12-16"
+      },
+      {
+        "id": "gemini-video-api",
+        "title": "Google Cloud｜影片解讀（開發者文件）",
+        "url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/video-understanding?hl=zh-TW",
+        "role": "official",
+        "checked": "2026-12-16"
+      },
+      {
+        "id": "gemini-limits",
+        "title": "Google｜Gemini Apps limits \u0026 feature availability",
+        "url": "https://support.google.com/gemini/answer/16275805",
+        "role": "official",
+        "checked": "2026-12-16"
+      }
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-16",
+        "summary": "首次整理：用 Gemini 把操作錄影變成 SOP：每一步都要有畫面證據，含完整操作與人工驗收範例。",
+        "sourceIds": [
+          "ithome-sop",
+          "gemini-upload",
+          "gemini-tw-price",
+          "gemini-video-api",
+          "gemini-limits"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-16",
+      "score": 91,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "器材表單交接場景具體，能用證據表減少未見步驟。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "讀原文全文搜尋結果及 Google 上傳、方案與開發文件；區分 API 取樣與聊天版本。"
+        },
+        "reproducibility": {
+          "score": 18,
+          "reason": "含錄影、上傳、重播及試走操作，案例標為虛構。"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "查核台灣零元與五分鐘、二GB附件限制及額度。"
+        },
+        "visual": {
+          "score": 8,
+          "reason": "流程與證據表能解釋如何驗收；未做整頁渲染。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "先指出完成狀態，再以短片和證據表引導讀者。"
+        }
+      }
+    }
+  },
+  {
+    "id": "gemini-live-voice-background-errands",
+    "topicKey": "gemini-live-voice-background-errands",
+    "title": "用 Gemini Live 語音交辦兩件事：掛斷後還要查進度",
+    "summary": "把手邊的家務規劃拆成兩個獨立任務，透過手機 Gemini Live 交辦，最後用活動進度與結果核對是否真的完成。區分新版 Agent 分頁與新版 Live 的開放範圍，不因收到通知就假設所有工作結案。",
+    "category": "AI 自動化與 Agent",
+    "platforms": [
+      "Gemini"
+    ],
+    "cost": "免費額度",
+    "difficulty": "入門",
+    "date": "2026-12-16",
+    "updatedDate": "2026-12-16",
+    "originalDate": "2026-12-14",
+    "costChecked": "2026-12-16",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "Gemini Live",
+      "語音交辦",
+      "背景任務",
+      "進度驗收"
+    ],
+    "aliases": [
+      "Gemini Live 代理",
+      "手機語音背景工作"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": [
+          "use",
+          "requirements"
+        ],
+        "text": "手在忙時，交代清楚兩件事再看進度",
+        "sourceIds": [
+          "google-live",
+          "google-live-tw",
+          "google-release"
+        ],
+        "updatedDate": "2026-12-16"
+      },
+      {
+        "type": "paragraph",
+        "text": "假設你正在整理家裡的置物櫃，一邊想查適合捐贈的物品類型，一邊想做一份收納清單。新版 Gemini Live 可以在語音持續進行時處理多個交辦事項，官方也說可於通話結束後繼續工作。準備更新過的 Android 或 iOS Gemini App、符合資格的成年使用者帳號，以及不包含姓名、住址等個資的假資料。先確認帳號已取得新功能。"
+      },
+      {
+        "type": "diagram",
+        "caption": "一次交辦、兩個工作、分別驗收（原創示意）",
+        "nodes": [
+          {
+            "title": "語音說目標",
+            "detail": "A：整理清單；B：查公開捐贈規則"
+          },
+          {
+            "title": "活動管理器",
+            "detail": "分開看兩件工作的進度"
+          },
+          {
+            "title": "回來看結果",
+            "detail": "核對 A、B 的資料及來源"
+          },
+          {
+            "title": "人來結案",
+            "detail": "未完成或需核准則保留待辦"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "cost",
+        "text": "免費推出，不等於每個入口都已開放",
+        "sourceIds": [
+          "google-release",
+          "google-agent",
+          "gemini-tw-price"
+        ],
+        "updatedDate": "2026-12-16"
+      },
+      {
+        "type": "table",
+        "caption": "2026-12-16 依官方發布及方案查核",
+        "headers": [
+          "入口",
+          "開放範圍",
+          "費用與限制"
+        ],
+        "rows": [
+          [
+            "新版 Agent 分頁",
+            "首波美、加、澳、韓；台灣未列",
+            "合資格者免費；其他國家待擴大"
+          ],
+          [
+            "新版 Gemini Live",
+            "Android／iOS，支援地區分批開放",
+            "基本功能免費；部分功能需設定或訂閱"
+          ],
+          [
+            "台灣一般 Gemini",
+            "官方台灣訂閱頁列 Gemini Live",
+            "免費方案 NT$0；仍有資格及用量限制"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "新版 Live 全球推出有區域例外，且不能由看到語音按鈕推定已可掛斷後執行。若帳號尚無活動管理器或新功能，就在一般對話練習兩項文字任務，不能稱作新版 Live 實測。本文不使用付費 API、購物、代打電話或付費功能。"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "把交辦事項拆開，掛斷前先確認",
+        "sourceIds": [
+          "google-live",
+          "google-live-tw"
+        ],
+        "updatedDate": "2026-12-16"
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "開啟 Live",
+            "text": "在手機 Gemini App 點 Live 開語音，確認新功能已啟用；若提示連接其他應用，先拒絕不必要的權限。"
+          },
+          {
+            "title": "交付兩個小任務",
+            "text": "說出下列指令，要求 A 與 B 分別顯示狀態、輸出及依據，不進行聯絡、購物或修改外部資料。"
+          },
+          {
+            "title": "查看活動",
+            "text": "從畫面上方的活動管理器查看進度；若已辨識兩項工作，可以結束通話再回來檢查。若看不到進度，先停止，不假設已交辦。"
+          },
+          {
+            "title": "逐項核對",
+            "text": "回到 Live 或活動管理器看結果，查看網頁連結與條件。A、B 各自完成才算結案，若需要人工確認，不因另一項完成而忽略。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "example",
+        "text": "週末整理櫃子：一份清單、一份查證",
+        "sourceIds": [
+          "google-live",
+          "google-release"
+        ],
+        "updatedDate": "2026-12-16"
+      },
+      {
+        "type": "code",
+        "label": "可直接說出的語音指令（虛構案例）",
+        "text": "我在整理置物櫃。請分成兩項工作：A，根據這份假清單，厚外套2件、乾淨毛巾3條、已破裂塑膠盒1個，整理成待保留、待捐贈、待處理的表格，未確認的不要直接分類；B，搜尋公開的捐贈或回收規則，列出至少兩個可核實官方或機構網址、適用地區及日期，不確定就標待查。兩項分別回報進度，結果只給我審核。不要聯絡機構、預約、購物、寫入雲端或修改行程。"
+      },
+      {
+        "type": "table",
+        "caption": "預期驗收清單（非模型實測）",
+        "headers": [
+          "工作",
+          "可結案證據",
+          "仍待確認的情況"
+        ],
+        "rows": [
+          [
+            "A 整理物品",
+            "六件均在表內，數量核對",
+            "破裂盒的處理方式不明"
+          ],
+          [
+            "B 查規則",
+            "原始網址能讀、地區及品項一致",
+            "僅有摘要或過期資訊"
+          ],
+          [
+            "總結",
+            "A、B 分別標出完成／待確認",
+            "通知到了但仍有未完成項目"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "outcome",
+          "limits"
+        ],
+        "text": "背景執行仍需核准與驗收",
+        "sourceIds": [
+          "google-live",
+          "google-agent",
+          "google-release"
+        ],
+        "updatedDate": "2026-12-16"
+      },
+      {
+        "type": "paragraph",
+        "text": "預期得到兩份可人工審閱的結果。Google 說明重要對外動作會先徵求許可，但不可只依賴這項設計；分享鏡頭與螢幕前先排除私密內容，只開必要權限。通知未到不等於任務沒有執行，通知到也不證明工作全部完成。若要延續記憶，官方說明與 Memory 設定有關；本文不需要開啟。模型能力、地區、帳號及背景完成狀態均需實際核對，本文未實際操作 Gemini Live。"
+      }
+    ],
+    "sources": [
+      {
+        "id": "google-live",
+        "title": "Google｜The biggest upgrade to Gemini Live yet",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+        "role": "original_official",
+        "checked": "2026-12-16",
+        "published": "2026-12-14"
+      },
+      {
+        "id": "google-live-tw",
+        "title": "Google 台灣｜Gemini Live 迄今最大升級登場",
+        "url": "https://blog.google/intl/zh-tw/products/explore-get-answers/new-gemini-live-agent/",
+        "role": "official",
+        "checked": "2026-12-16",
+        "published": "2026-12-15"
+      },
+      {
+        "id": "google-release",
+        "title": "Google｜Gemini Apps 版本更新內容與改良項目",
+        "url": "https://gemini.google/tw/release-notes/?hl=zh-TW",
+        "role": "official",
+        "checked": "2026-12-16"
+      },
+      {
+        "id": "google-agent",
+        "title": "Google｜Meet the new Gemini agent, built to stay steps ahead",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+        "role": "official",
+        "checked": "2026-12-16",
+        "published": "2026-12-14"
+      },
+      {
+        "id": "gemini-tw-price",
+        "title": "Google｜台灣 Gemini 訂閱方案",
+        "url": "https://gemini.google/tw/subscriptions/?hl=zh-TW",
+        "role": "official",
+        "checked": "2026-12-16"
+      }
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-16",
+        "summary": "首次整理：用 Gemini Live 語音交辦兩件事：掛斷後還要查進度，含完整操作與人工驗收範例。",
+        "sourceIds": [
+          "google-live",
+          "google-live-tw",
+          "google-release",
+          "google-agent",
+          "gemini-tw-price"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-16",
+      "score": 91,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "兩件家務交辦清楚，讓讀者按各任務的證據結案。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "官方英文原文、台灣公告、更新及方案頁支持功能，區分 Agent 與 Live。"
+        },
+        "reproducibility": {
+          "score": 18,
+          "reason": "包含語音入口、活動管理器、結束後回查、假資料及預期驗收。"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "核實免費推出及地區例外，不承諾固定用量或台灣人人可用。"
+        },
+        "visual": {
+          "score": 8,
+          "reason": "流程、入口差異及雙任務驗收表補充文字，未渲染。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "以家務場景帶出背景工作及完成判斷，短章節與明確限制。"
+        }
+      }
+    }
+  },
+  {
+    "id": "claude-phone-widget-local-checklist",
+    "topicKey": "claude-phone-widget-local-checklist",
+    "title": "用 Claude 做手機主畫面小工具：先做不連網的出門清單",
+    "summary": "把每天出門前容易忘記的物品變成手機主畫面可勾選的小工具。先用不連接外部帳號的清單練習，再確認資料保留、背景用量及權限，避免把它誤當正式記錄系統。",
+    "category": "AI 生活與學習",
+    "platforms": [
+      "Claude"
+    ],
+    "cost": "付費",
+    "difficulty": "入門",
+    "date": "2026-12-16",
+    "updatedDate": "2026-12-16",
+    "originalDate": "2026-12-15",
+    "costChecked": "2026-12-16",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "主畫面小工具",
+      "iPhone",
+      "Android",
+      "清單"
+    ],
+    "aliases": [
+      "Claude Widget",
+      "Claude 手機桌面小工具"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": [
+          "use",
+          "requirements"
+        ],
+        "text": "讓出門確認不必每次開聊天視窗",
+        "sourceIds": [
+          "claude-widget",
+          "claude-widget-release"
+        ],
+        "updatedDate": "2026-12-16"
+      },
+      {
+        "type": "paragraph",
+        "text": "在手機桌面看見鑰匙、雨傘、悠遊卡等三項清單，勾選完成後再出門。這不是 Explore 中改編別人的互動工具，而是把自己描述的元件放在手機主畫面。官方於 12 月 14 日推出測試版；需最新版 Claude App，iPhone／iPad 至少 iOS／iPadOS 26.4，Android 至少 12。下列安裝路徑以 iPhone 為例。"
+      },
+      {
+        "type": "diagram",
+        "caption": "小工具的兩條資料路徑（原創示意）",
+        "nodes": [
+          {
+            "title": "描述需求",
+            "detail": "Claude 產生個人小工具"
+          },
+          {
+            "title": "預覽及修改",
+            "detail": "只放三項假資料"
+          },
+          {
+            "title": "主畫面",
+            "detail": "本機勾選、不接其他帳號"
+          },
+          {
+            "title": "人工驗收",
+            "detail": "重新開啟、清除、檢查權限"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "cost",
+        "text": "已訂閱才適合直接嘗試",
+        "sourceIds": [
+          "claude-widget-release",
+          "claude-pricing",
+          "claude-ios-widget"
+        ],
+        "updatedDate": "2026-12-16"
+      },
+      {
+        "type": "paragraph",
+        "text": "2026-12-16 查核：小工具測試版只開放 Pro、Max、Ultra。官方美元定價 Pro 月繳 20 元、年繳 200 元，Max 月繳 100 元、Ultra 月繳 200 元，實際帳單依地區及稅費。建立、修改及透過小工具詢問 Claude 皆可能消耗額度；官方 iOS 說明每個小工具在每台裝置每天最多詢問 Claude 30 次，超額且開啟使用點數時可能產生費用。本文不要求升級或購買點數，若已有符合資格的方案才練習。"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "先做最簡單的本機版，再決定是否加資料來源",
+        "sourceIds": [
+          "claude-ios-widget",
+          "claude-widget"
+        ],
+        "updatedDate": "2026-12-16"
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "確認資格",
+            "text": "在手機更新 Claude App，確認帳號方案與作業系統版本。用一般聊天而非無痕聊天提出下方需求。"
+          },
+          {
+            "title": "預覽",
+            "text": "先請 Claude 製作清單，不接受連接外部網站、定位、連接器或自動排程的要求；如遇需要權限的卡片先停止。"
+          },
+          {
+            "title": "加入 iPhone 主畫面",
+            "text": "先開一次 Claude App，再長按主畫面，點編輯、加入小工具、Claude，滑到合適大小的 Widgets 並加入，最後選擇剛才製作的項目。"
+          },
+          {
+            "title": "逐項驗收",
+            "text": "勾選、取消勾選、離開再開啟、測試重設。若有排程意外被建立，檢查 Scheduled 並取消該測試任務。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "example",
+        "text": "三個物品、一個重設按鈕",
+        "sourceIds": [
+          "claude-widget",
+          "claude-ios-widget"
+        ],
+        "updatedDate": "2026-12-16"
+      },
+      {
+        "type": "code",
+        "label": "可複製 Prompt（虛構清單）",
+        "text": "請幫我做一個手機主畫面小工具，標題是出門檢查，固定三個可獨立勾選的項目：鑰匙、雨傘、悠遊卡。顯示完成數／3，提供手動全部重設按鈕。不要連接任何外部 App、網站、位置、聊天資料或建立排程；不要在背景向 Claude 提問。若上述條件無法達成，請告知，不要替我開啟權限。先提供預覽。"
+      },
+      {
+        "type": "table",
+        "caption": "人工驗收情境（預期，未實測）",
+        "headers": [
+          "操作",
+          "預期狀態",
+          "核對"
+        ],
+        "rows": [
+          [
+            "勾鑰匙",
+            "1／3",
+            "其他項目不變"
+          ],
+          [
+            "再勾雨傘",
+            "2／3",
+            "完成數正確"
+          ],
+          [
+            "按重設",
+            "0／3",
+            "三項皆取消"
+          ],
+          [
+            "離開再開",
+            "符合最後狀態",
+            "實際檢查，不假設永久保存"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "outcome",
+          "limits"
+        ],
+        "text": "看得到不代表資料有備份",
+        "sourceIds": [
+          "claude-ios-widget",
+          "claude-widget-release"
+        ],
+        "updatedDate": "2026-12-16"
+      },
+      {
+        "type": "paragraph",
+        "text": "預期得到可在主畫面勾選的簡單工具。官方 iOS 文件指出手動輸入的資料儲存在該裝置、不跨裝置同步且不納入裝置備份；登出、移機或刪除 App 都可能使輸入消失。連接資料的小工具通常約 15–60 分鐘刷新，七天左右不開 App 可能暫停更新；但已建立的排程可能繼續，移除桌面圖示不代表取消。不要用於唯一重要記錄或顯示敏感資料；本例刻意不用連接器及排程，實際仍須檢查。本文未在手機操作。"
+      }
+    ],
+    "sources": [
+      {
+        "id": "technews-widget",
+        "title": "科技新報｜Claude 打造專屬小工具，支援 iPhone、iPad 及 Android 手機主畫面",
+        "url": "https://technews.tw/2026/12/15/make-your-own-home-screen-widgets-with-claude/",
+        "role": "original",
+        "checked": "2026-12-16",
+        "published": "2026-12-15"
+      },
+      {
+        "id": "claude-widget",
+        "title": "Anthropic｜Make your own phone widgets with Claude",
+        "url": "https://claude.com/resources/articles/make-widgets",
+        "role": "official",
+        "checked": "2026-12-16",
+        "published": "2026-12-14"
+      },
+      {
+        "id": "claude-ios-widget",
+        "title": "Claude Help｜Make your own Home Screen widgets with Claude for iOS",
+        "url": "https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios",
+        "role": "official",
+        "checked": "2026-12-16"
+      },
+      {
+        "id": "claude-widget-release",
+        "title": "Anthropic｜Ask Claude for a Home Screen widget",
+        "url": "https://claude.com/changelog/home-screen-widgets-from-claude",
+        "role": "official",
+        "checked": "2026-12-16",
+        "published": "2026-12-14"
+      },
+      {
+        "id": "claude-pricing",
+        "title": "Claude｜Plans \u0026 pricing",
+        "url": "https://claude.com/pricing",
+        "role": "official",
+        "checked": "2026-12-16"
+      }
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-16",
+        "summary": "首次整理：用 Claude 做手機主畫面小工具：先做不連網的出門清單，含完整操作與人工驗收範例。",
+        "sourceIds": [
+          "technews-widget",
+          "claude-widget",
+          "claude-ios-widget",
+          "claude-widget-release",
+          "claude-pricing"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-16",
+      "score": 91,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "出門三項清單是低風險、可立即驗收的生活用途。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "讀科技新報正文、官方公告、iOS 文件與價格，界定本機練習不代表永久保存。"
+        },
+        "reproducibility": {
+          "score": 18,
+          "reason": "列明 iPhone 安裝、權限核對、四項互動驗收；Android 僅說明資格。"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "確認付費門檻、美元價格、每裝置每日請求及點數風險。"
+        },
+        "visual": {
+          "score": 8,
+          "reason": "流程和具體狀態對照表適用手機短欄，未渲染。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "從生活用途到成本再操作，最後保留資料與排程限制。"
+        }
+      }
+    }
+  },
+  {
     "id": "meta-muse-social-bookmark-library",
     "topicKey": "meta-muse-social-bookmark-library",
     "title": "用 Meta Muse 整理社群收藏：先讀取，再做成可追蹤的靈感庫",

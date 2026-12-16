@@ -1,0 +1,265 @@
+{
+  "id": "gemini-video-sop-state-check",
+  "topicKey": "gemini-video-sop-state-check",
+  "title": "用 Gemini 把操作錄影變成 SOP：每一步都要有畫面證據",
+  "summary": "交接一項電腦操作時，先把短錄影交給 Gemini 整理，再逐條對照時間、畫面文字及操作前後的狀態。用虛構的物品借用表單練習，避免 AI 把看不到的按鈕或成功訊息編進流程。",
+  "category": "AI 辦公與生產力",
+  "platforms": [
+    "Gemini"
+  ],
+  "cost": "免費額度",
+  "difficulty": "入門",
+  "date": "2026-12-16",
+  "updatedDate": "2026-12-16",
+  "originalDate": "2026-12-15",
+  "costChecked": "2026-12-16",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "SOP",
+    "影片理解",
+    "交接",
+    "人工驗收"
+  ],
+  "aliases": [
+    "操作影片轉標準作業流程",
+    "Gemini 錄影轉 SOP"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "交接不是重述滑鼠移動，而是說清楚何時算完成",
+      "sourceIds": [
+        "ithome-sop",
+        "gemini-upload"
+      ],
+      "updatedDate": "2026-12-16"
+    },
+    {
+      "type": "paragraph",
+      "text": "假設你要教新人填寫社團的器材借用表單。只寫「按送出」不夠，對方還得知道提交前要檢查什麼、送出後在哪裡看到成功訊息，以及失敗時是否能重送。先準備一段自己錄製、沒有真實個資或憑證的示範影片；建議把敏感畫面剪掉後才上傳。SOP 是標準作業流程，應以可回查的證據為基礎。"
+    },
+    {
+      "type": "diagram",
+      "caption": "從錄影到可交接的 SOP（原創流程示意）",
+      "nodes": [
+        {
+          "title": "短錄影",
+          "detail": "只錄一件事，保留狀態畫面"
+        },
+        {
+          "title": "找證據",
+          "detail": "時間、畫面、實際文字"
+        },
+        {
+          "title": "寫流程",
+          "detail": "前置狀態 → 動作 → 後置狀態"
+        },
+        {
+          "title": "人工覆核",
+          "detail": "重播、補例外、確認後採用"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "cost",
+      "text": "短片可先用免費方案練習",
+      "sourceIds": [
+        "gemini-upload",
+        "gemini-tw-price",
+        "gemini-limits"
+      ],
+      "updatedDate": "2026-12-16"
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-16 查核：台灣個人 Gemini 免費方案為每月 NT$0，需 Google 帳戶。官方附件說明列出每個影片最高 2 GB、一般影片合計最長 5 分鐘，Google AI Pro 或 Ultra 可提高至 1 小時；實際附件與對話用量另受限制。本文只需一段 30–60 秒的自製短片，不需要 API 或升級；若帳號限制已用完，等額度恢復再練習。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "先產生證據表，再請它寫正式步驟",
+      "sourceIds": [
+        "ithome-sop",
+        "gemini-upload",
+        "gemini-video-api"
+      ],
+      "updatedDate": "2026-12-16"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "製作測試錄影",
+          "text": "在測試環境使用假資料，慢速演示一次成功流程。每個畫面停留幾秒，關掉通知、遮除帳號、連結與敏感資訊。"
+        },
+        {
+          "title": "上傳與描述目標",
+          "text": "電腦登入 Gemini 網頁，使用新增檔案的上傳選項選擇影片。貼入下方指令，先要求證據表，不直接接受流暢的敘述。"
+        },
+        {
+          "title": "重播每條證據",
+          "text": "逐列確認時間、可見文字、前後狀態；快速切換或畫面不清的地方重新慢放或補錄，不以 AI 的時間估計代替影片。"
+        },
+        {
+          "title": "編輯並試走",
+          "text": "把已確認的步驟改成 SOP，補上沒有拍到的錯誤處理時先向流程負責人查證，再用測試帳號走一次。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "example",
+      "text": "練習：虛構器材借用表單",
+      "sourceIds": [
+        "ithome-sop"
+      ],
+      "updatedDate": "2026-12-16"
+    },
+    {
+      "type": "code",
+      "label": "可複製 Prompt",
+      "text": "請分析我上傳的測試操作錄影，目標是讓新人能完成器材借用申請。先輸出證據表：時間範圍 MM:SS、操作前狀態、看得到的動作、畫面實際文字、操作後狀態、確認或待確認。不要推測被遮住的按鈕、未出現的訊息或後台結果。快速切換處標記可能漏看。只根據確認的證據寫 SOP，未拍到的失敗路徑另列待詢問，不自行補造。"
+    },
+    {
+      "type": "table",
+      "caption": "虛構證據表範例；時間與文字均為示意，非模型實測",
+      "headers": [
+        "時間",
+        "狀態／操作",
+        "畫面證據",
+        "判定"
+      ],
+      "rows": [
+        [
+          "00:04",
+          "空白 → 輸入測試代號",
+          "A01",
+          "待看片確認"
+        ],
+        [
+          "00:12",
+          "已填 → 按提交",
+          "送出按鈕",
+          "待看片確認"
+        ],
+        [
+          "00:15",
+          "已送出？",
+          "畫面跳出但字不清",
+          "待確認，不寫成功"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "例如在 00:15 只看到畫面切換，不能斷言申請成功。應請負責人確認成功的可見標誌，或補錄成功畫面，再將真正觀察到的結果寫入 SOP。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "outcome",
+        "limits"
+      ],
+      "text": "流程文件的最後一道關是人",
+      "sourceIds": [
+        "ithome-sop",
+        "gemini-video-api",
+        "gemini-upload"
+      ],
+      "updatedDate": "2026-12-16"
+    },
+    {
+      "type": "paragraph",
+      "text": "預期得到可逐條回查的操作草案，而非經過認證的程序。原文提醒快速畫面可能漏看；Google Cloud 開發者文件亦說明某些影片處理的預設取樣率為每秒一格，但不能據此推定所有 Gemini 聊天版本固定使用同一取樣率。請用短片、慢動作及人工重播補足細節。未錄到的錯誤路徑或後台狀態應另行查證，不能由模型判定。本文未實際上傳影片。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "ithome-sop",
+      "title": "iT 邦幫忙｜用 Gemini 把操作影片轉 SOP：別只記點擊，要記狀態轉換",
+      "url": "https://ithelp.ithome.com.tw/articles/10425879",
+      "role": "original",
+      "checked": "2026-12-16",
+      "published": "2026-12-15"
+    },
+    {
+      "id": "gemini-upload",
+      "title": "Google｜Attach & analyze files in Gemini Apps",
+      "url": "https://support.google.com/gemini/answer/14903178",
+      "role": "official",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "gemini-tw-price",
+      "title": "Google｜台灣 Gemini 訂閱方案",
+      "url": "https://gemini.google/tw/subscriptions/?hl=zh-TW",
+      "role": "official",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "gemini-video-api",
+      "title": "Google Cloud｜影片解讀（開發者文件）",
+      "url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/video-understanding?hl=zh-TW",
+      "role": "official",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "gemini-limits",
+      "title": "Google｜Gemini Apps limits & feature availability",
+      "url": "https://support.google.com/gemini/answer/16275805",
+      "role": "official",
+      "checked": "2026-12-16"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-16",
+      "summary": "首次整理：用 Gemini 把操作錄影變成 SOP：每一步都要有畫面證據，含完整操作與人工驗收範例。",
+      "sourceIds": [
+        "ithome-sop",
+        "gemini-upload",
+        "gemini-tw-price",
+        "gemini-video-api",
+        "gemini-limits"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-16",
+    "score": 91,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "器材表單交接場景具體，能用證據表減少未見步驟。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "讀原文全文搜尋結果及 Google 上傳、方案與開發文件；區分 API 取樣與聊天版本。"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "含錄影、上傳、重播及試走操作，案例標為虛構。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "查核台灣零元與五分鐘、二GB附件限制及額度。"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "流程與證據表能解釋如何驗收；未做整頁渲染。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "先指出完成狀態，再以短片和證據表引導讀者。"
+      }
+    }
+  }
+}
