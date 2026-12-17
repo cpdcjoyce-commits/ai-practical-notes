@@ -1,5 +1,726 @@
 window.AI_NOTES = [
   {
+    "id": "meta-muse-connector-permission-audit",
+    "title": "Meta Muse 連接器健檢：把不用的服務關掉，再檢查背景同步",
+    "summary": "AI 代理能讀取郵件、行事曆及其他服務，不代表每個連接都應保留。用一張權限清單檢查已連結服務、背景同步及外部動作，避免無意間擴大資料範圍。",
+    "category": "AI 自動化與 Agent",
+    "platforms": [
+      "Meta Muse"
+    ],
+    "cost": "免費額度",
+    "originalDate": "2026-12-16",
+    "aliases": [
+      "Muse 連接器權限",
+      "AI 代理資料健檢"
+    ],
+    "tags": [
+      "連接器",
+      "隱私",
+      "權限"
+    ],
+    "sources": [
+      {
+        "id": "manager",
+        "title": "經理人｜Muse 連接器檢查報導",
+        "url": "https://www.managertoday.com.tw/articles/view/73605",
+        "role": "original",
+        "checked": "2026-12-17",
+        "published": "2026-12-16"
+      },
+      {
+        "id": "meta-connect",
+        "title": "Meta｜How Muse works with Connectors",
+        "url": "https://www.meta.com/en-gb/help/superintelligence/1687253048996149/",
+        "role": "official",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "meta-start",
+        "title": "Meta｜How to get started with Muse",
+        "url": "https://www.meta.com/help/superintelligence/1331373868832401/",
+        "role": "official",
+        "checked": "2026-12-17"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": [
+          "use",
+          "requirements"
+        ],
+        "text": "先盤點存取權，再交辦工作",
+        "updatedDate": "2026-12-17",
+        "sourceIds": [
+          "manager",
+          "meta-connect"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "適合已在使用 Muse 的個人或小型團隊。準備可登入的帳號和你自己授權的服務清單；如果是公司帳號，先確認內部規則。原報導記錄編輯帳號出現未預期的連接器，這是單一帳號觀察，不代表所有帳號都有同一問題。"
+      },
+      {
+        "type": "diagram",
+        "caption": "每個連接器都走一次的權限檢查（原創示意）",
+        "nodes": [
+          {
+            "title": "盤點",
+            "detail": "列出已連結服務"
+          },
+          {
+            "title": "判斷",
+            "detail": "是否真的需要"
+          },
+          {
+            "title": "縮小範圍",
+            "detail": "不用則中斷；保留則查讀寫與同步"
+          },
+          {
+            "title": "再驗收",
+            "detail": "核對設定及歷史資料"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "cost",
+        "text": "健檢不必升級方案",
+        "updatedDate": "2026-12-17",
+        "sourceIds": [
+          "meta-start"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "2026-12-17 查核：Meta 官方說明 Muse 可免費使用但有用量上限；額度用完可等重置。本例只檢查現有連接設定，不必購買額度、付費 API 或第三方服務。實際入口與連接器受地區及帳號影響。"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "到設定逐項確認，不靠聊天指令代替權限",
+        "updatedDate": "2026-12-17",
+        "sourceIds": [
+          "manager",
+          "meta-connect"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "列出已連結項目",
+            "text": "登入 Muse，開啟設定的 Connectors，查看已連結清單；只在自己的裝置記錄名稱及用途。"
+          },
+          {
+            "title": "中斷不需要的連接",
+            "text": "若確認目前沒有用途，從連接器設定中斷。先留意既有工作是否依賴該服務，不要一次關閉所有項目。"
+          },
+          {
+            "title": "保留必要最小權限",
+            "text": "對保留的項目查看讀取、動作和背景同步選項；若可分別設定，只給工作需要的範圍，重要外部動作保留人工核准。"
+          },
+          {
+            "title": "確認結果",
+            "text": "重新開啟設定檢查變更是否保存；中斷不等於刪除歷史資料，另外檢視記憶與對話。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "example",
+        "text": "用三個虛構連接器練習",
+        "updatedDate": "2026-12-17",
+        "sourceIds": [
+          "meta-connect"
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "示意清單：不是帳號實測",
+        "headers": [
+          "服務",
+          "工作用途",
+          "決策"
+        ],
+        "rows": [
+          [
+            "行事曆",
+            "核對自己的行程",
+            "保留必要讀取；非必要同步關閉"
+          ],
+          [
+            "郵件",
+            "暫不使用",
+            "中斷，另外檢查已留下的資料"
+          ],
+          [
+            "旅遊服務",
+            "沒有交辦需求",
+            "中斷；不把顯示已連結當作已發生交易"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "可在紙上或本機表格新增「實際設定、檢查日、是否需要再確認」欄。若某項權限沒有細分選項，就不要假設唯讀已開啟；可先不使用該連接器。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "outcome",
+          "limits"
+        ],
+        "text": "健檢完成要看實際設定",
+        "updatedDate": "2026-12-17",
+        "sourceIds": [
+          "meta-connect",
+          "manager"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期得到一份可重複檢查的連接清單。Meta 說明中斷可停止後續資料交換，但既有資訊可能仍在對話或記憶，第三方資料亦受其條款管轄。官方說明重要動作通常須核准，並非所有操作都一定會詢問。本文沒有登入真實帳號、修改設定或測試資料刪除。"
+      }
+    ],
+    "topicKey": "meta-muse-connector-permission-audit",
+    "difficulty": "入門",
+    "date": "2026-12-17",
+    "updatedDate": "2026-12-17",
+    "costChecked": "2026-12-17",
+    "verification": "資料已查核／未實測",
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-17",
+        "summary": "首次建立圖文操作、示意案例及人工驗收指南。",
+        "sourceIds": [
+          "manager",
+          "meta-connect",
+          "meta-start"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-17",
+      "score": 90,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "三項具體連接決策及週期健檢用途。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "原報導與官方連接器說明區分個別觀察與普遍規則。"
+        },
+        "reproducibility": {
+          "score": 18,
+          "reason": "入口、盤點、限制與重新檢查皆具體。"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "免費有上限，操作不需新購服務。"
+        },
+        "visual": {
+          "score": 8,
+          "reason": "四節點流程及三列權限決策表，未渲染。"
+        },
+        "readability": {
+          "score": 8,
+          "reason": "先判斷用途再改設定，沒有冗長服務名單。"
+        }
+      }
+    }
+  },
+  {
+    "id": "google-flow-agent-shot-plan-review",
+    "title": "Google Flow 多鏡頭影片：先核對三格分鏡，再只修需要的鏡頭",
+    "summary": "製作社團活動宣傳片，不必把畫面、旁白和配樂一次交給 AI 決定。先寫三格分鏡、定義不變的資訊，再請 Flow 產出與局部調整；僅適用已取得新版預覽的帳號。",
+    "category": "AI 影音與內容創作",
+    "platforms": [
+      "Google Flow",
+      "Gemini"
+    ],
+    "cost": "付費",
+    "originalDate": "2026-12-15",
+    "aliases": [
+      "Flow Agent 多鏡頭",
+      "AI 影片分鏡驗收"
+    ],
+    "tags": [
+      "影片",
+      "分鏡",
+      "局部編修"
+    ],
+    "sources": [
+      {
+        "id": "flow",
+        "title": "Google｜A more helpful creative agent in Google Flow",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+        "role": "original_official",
+        "checked": "2026-12-17",
+        "published": "2026-12-15"
+      },
+      {
+        "id": "google-plans",
+        "title": "Google｜台灣 Google AI 訂閱方案",
+        "url": "https://gemini.google/tw/subscriptions/?hl=zh-TW",
+        "role": "official",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "flow-credits",
+        "title": "Google Flow Help｜Manage your Google Flow credits",
+        "url": "https://support.google.com/flow/answer/16526234?hl=en",
+        "role": "official",
+        "checked": "2026-12-17"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": [
+          "use",
+          "requirements"
+        ],
+        "text": "把影片拆成可逐格檢查的工作",
+        "updatedDate": "2026-12-17",
+        "sourceIds": [
+          "flow"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "適合已有新版 Flow 預覽權限的創作者。Google 12月15日公告新版代理可在同一對話規劃及編輯最長60秒的多鏡頭影片，支援旁白、音樂與局部修改。先準備自己有權使用的素材和文字，不需要上傳真實人物照片。"
+      },
+      {
+        "type": "table",
+        "caption": "三格分鏡示意：12秒社團公告",
+        "headers": [
+          "秒數",
+          "畫面",
+          "文字與旁白"
+        ],
+        "rows": [
+          [
+            "0–4秒",
+            "桌面與空白工具箱",
+            "器材整理日"
+          ],
+          [
+            "4–8秒",
+            "手套和水壺的物件示意",
+            "請攜帶手套、水壺"
+          ],
+          [
+            "8–12秒",
+            "乾淨的結尾資訊卡",
+            "日期與場地待確認"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "cost",
+        "text": "新版預覽不是一般免費 Flow",
+        "updatedDate": "2026-12-17",
+        "sourceIds": [
+          "flow",
+          "google-plans",
+          "flow-credits"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "2026-12-17 查核：新版多鏡頭代理早期體驗限18歲以上符合資格的 Google AI Ultra 電腦網頁使用者，地區與方案會影響可用性。台灣 Ultra 官網列每月新台幣3,300或6,500元方案。預覽期間規劃與程式執行不另計費，圖像影片生成仍耗 Flow 點數；依模型變動。本例不要求購買，無資格者只做紙上分鏡，不宣稱免費可完成新版影片。"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "先批准分鏡，再開始生成",
+        "updatedDate": "2026-12-17",
+        "sourceIds": [
+          "flow",
+          "flow-credits"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "確認新版入口",
+            "text": "在電腦開啟 flow.google.com，查看是否已啟用符合資格的新版代理；沒有入口就用下面分鏡做紙上練習。"
+          },
+          {
+            "title": "先交付文字規格",
+            "text": "貼上提示，要求先列各鏡頭秒數、字幕及不變條件，不先產出影片；確認規格與剩餘點數。"
+          },
+          {
+            "title": "按分鏡生成",
+            "text": "核對完才明確要求生成，逐格檢查字幕、物件、旁白與音樂，不將示意人物當真實攝影。"
+          },
+          {
+            "title": "只修改錯誤鏡頭",
+            "text": "例如結尾卡少一行字，指定只改第三格，並核對其他鏡頭及音軌是否維持。選擇實際需要的輸出比例。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "example",
+        "text": "十二秒活動片的兩階段提示",
+        "updatedDate": "2026-12-17",
+        "sourceIds": [
+          "flow"
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可複製 Prompt（虛構案例）",
+        "text": "請先規劃12秒、16:9社團器材整理日宣傳片，分3格，每格4秒。第1格桌面與空工具箱，字幕「器材整理日」；第2格手套、水壺，字幕「請攜帶手套、水壺」；第3格純文字卡「日期與場地待確認」。使用原創輕快無人聲配樂，不模仿指定藝人。先交付分鏡表，等我確認才生成，不發布、不新增付款。"
+      },
+      {
+        "type": "code",
+        "label": "局部修改示意",
+        "text": "只修改第三格文字卡，加入「請留意後續公告」。保持第1、2格畫面與文字，其他時間與音樂不變；列出實際改動，讓我核對。"
+      },
+      {
+        "type": "diagram",
+        "caption": "局部修改後的人工驗收（原創）",
+        "nodes": [
+          {
+            "title": "核對分鏡",
+            "detail": "先看每格時間及資訊"
+          },
+          {
+            "title": "生成草片",
+            "detail": "確認點數才執行"
+          },
+          {
+            "title": "指定錯誤格",
+            "detail": "不要求整支重做"
+          },
+          {
+            "title": "逐格比較",
+            "detail": "核對未改鏡頭與音軌"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "outcome",
+          "limits"
+        ],
+        "text": "輸出仍要人工逐格看",
+        "updatedDate": "2026-12-17",
+        "sourceIds": [
+          "flow",
+          "flow-credits"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期成果是可自行驗收的短片草稿，不是已實際生成的成片。即使要求保留畫面，仍應對照修改前後、檢查字幕拼字與音軌，避免重生成超出點數。若素材含品牌、人物或音樂，先確認公開授權；日期待確認不能變成具體日期。本文未使用付費帳號或生成影片。"
+      }
+    ],
+    "topicKey": "google-flow-agent-shot-plan-review",
+    "difficulty": "入門",
+    "date": "2026-12-17",
+    "updatedDate": "2026-12-17",
+    "costChecked": "2026-12-17",
+    "verification": "資料已查核／未實測",
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-17",
+        "summary": "首次建立圖文操作、示意案例及人工驗收指南。",
+        "sourceIds": [
+          "flow",
+          "google-plans",
+          "flow-credits"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-17",
+      "score": 90,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "三格具體宣傳片需求及局部修改。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "官方原文與方案支援早期體驗、時長及點數。"
+        },
+        "reproducibility": {
+          "score": 18,
+          "reason": "雙階段提示和逐格驗收，無資格者有紙上替代。"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "清楚區分一般 Flow 與新版 Ultra 預覽，價格有日期。"
+        },
+        "visual": {
+          "score": 8,
+          "reason": "分鏡表及修訂流程有助於逐格核對，未渲染。"
+        },
+        "readability": {
+          "score": 8,
+          "reason": "篇幅集中於分鏡與修訂，沒有保證生成效果。"
+        }
+      }
+    }
+  },
+  {
+    "id": "claude-docs-share-readonly-guide",
+    "title": "Claude Docs 分享指南：免費帳號也能先做公開版，再驗收讀者看到什麼",
+    "summary": "把活動公告整理成 Claude 文件後，不一定要請同事註冊才能閱讀。先用匿名資料建立可分享的版本，再以未登入視窗確認哪些內容可見，以及如何收回公開連結。",
+    "category": "AI 辦公與生產力",
+    "platforms": [
+      "Claude"
+    ],
+    "cost": "免費額度",
+    "originalDate": "2026-09-21",
+    "aliases": [
+      "Claude Docs 連結分享",
+      "Claude 免費文件分享"
+    ],
+    "tags": [
+      "文件",
+      "分享",
+      "權限"
+    ],
+    "sources": [
+      {
+        "id": "104",
+        "title": "104職場力｜Claude 方案及功能盤點（12/16 更新）",
+        "url": "https://blog.104.com.tw/claude-pricing-chat-cowork-code/",
+        "role": "original",
+        "checked": "2026-12-17",
+        "published": "2026-09-21"
+      },
+      {
+        "id": "claude-docs",
+        "title": "Claude Help｜Get started with Claude Docs",
+        "url": "https://support.claude.com/en/articles/16923645-get-started-with-claude-docs",
+        "role": "official",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "claude-share",
+        "title": "Claude Help｜Share artifacts",
+        "url": "https://support.claude.com/en/articles/9547008-share-artifacts",
+        "role": "official",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "claude-cost",
+        "title": "Claude｜Plans \u0026 pricing",
+        "url": "https://claude.com/pricing",
+        "role": "official",
+        "checked": "2026-12-17"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": [
+          "use",
+          "requirements"
+        ],
+        "text": "只要讓人看公告，不必讓人修改原件",
+        "updatedDate": "2026-12-17",
+        "sourceIds": [
+          "104",
+          "claude-docs",
+          "claude-share"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "例如社團活動公告或公開操作說明，可以用 Claude Docs 整理成一頁文件。原始文章初刊於9月21日、12月16日更新並收錄。官方近期調整分享規則：符合資格的免費帳號可分享文件連結。練習用新的匿名文件，不上傳私人名單。"
+      },
+      {
+        "type": "diagram",
+        "caption": "從私人文件到可驗收的讀者版（原創示意）",
+        "nodes": [
+          {
+            "title": "私人草稿",
+            "detail": "先填虛構資訊"
+          },
+          {
+            "title": "內容審查",
+            "detail": "去除個資、確認日期"
+          },
+          {
+            "title": "設定分享",
+            "detail": "僅限必要讀者"
+          },
+          {
+            "title": "無痕驗收",
+            "detail": "確認能讀及撤回方式"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "cost",
+        "text": "免費方案先確認帳號資格",
+        "updatedDate": "2026-12-17",
+        "sourceIds": [
+          "claude-cost",
+          "claude-share"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "2026-12-17 官方價格頁：Free 每月0美元，受五小時與每週用量限制；Pro 月繳20美元或年繳200美元。免費帳號至少建立30天才可用連結分享 Docs、Slides 等支援類型；免費不支援以電子郵件邀請個別使用者。本例不需要購買服務。"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "建立新文件，再驗收連結",
+        "updatedDate": "2026-12-17",
+        "sourceIds": [
+          "claude-docs",
+          "claude-share"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "建立文件",
+            "text": "在 Claude 對話要求建立一份 Docs，貼上下面的虛構活動資訊。"
+          },
+          {
+            "title": "人工編輯",
+            "text": "在文件中核對時間、地點及待確認項目，移除不應公開的資料。"
+          },
+          {
+            "title": "設定分享",
+            "text": "開啟 Share，只有在內容已可公開時選擇 Anyone with the link；若入口不存在則保留私人或匯出經審查的檔案。"
+          },
+          {
+            "title": "用無痕視窗核對",
+            "text": "複製連結至未登入視窗，確認正文、時間及必要資訊均顯示；不要假設評論、圖表也會顯示。練習完成後將存取範圍改回私人並重新檢查。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "example",
+        "text": "一份不含個資的活動公告",
+        "updatedDate": "2026-12-17",
+        "sourceIds": [
+          "claude-docs",
+          "claude-share"
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可複製 Prompt（虛構）",
+        "text": "請建立一份 Claude Docs 公開版活動公告。活動：社團器材整理日；時間：週六14:00至16:00（實際日期待確認）；地點：活動室（房號待確認）；攜帶：手套、水壺。用標題及三段短文呈現，未確認資訊保留標記，不補造日期或房號。不發布、不寄信、不加入個人聯絡方式。"
+      },
+      {
+        "type": "table",
+        "caption": "讀者驗收示意",
+        "headers": [
+          "驗收點",
+          "應見結果"
+        ],
+        "rows": [
+          [
+            "活動時間",
+            "顯示時段，日期仍待確認"
+          ],
+          [
+            "閱讀權限",
+            "非登入者可讀的文字需實際檢查"
+          ],
+          [
+            "撤回",
+            "舊連結不再提供匿名閱讀，已被下載的副本無法收回"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "outcome",
+          "limits"
+        ],
+        "text": "公開連結不是私密協作",
+        "updatedDate": "2026-12-17",
+        "sourceIds": [
+          "claude-share",
+          "claude-docs"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期獲得易讀的公告和一份分享驗收清單。官方指出，多數在2026年12月14日美西時間下午4點後建立的 Docs 可無登入閱讀，但較舊文件及 Sheets 仍須登入；匿名讀者可能看不到圖表、評論等內容。公司帳號仍受組織限制。連結可被轉傳，外部下載無法靠撤回連結抹除。本文未實際建立或分享文件。"
+      }
+    ],
+    "topicKey": "claude-docs-share-readonly-guide",
+    "difficulty": "入門",
+    "date": "2026-12-17",
+    "updatedDate": "2026-12-17",
+    "costChecked": "2026-12-17",
+    "verification": "資料已查核／未實測",
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-17",
+        "summary": "首次建立圖文操作、示意案例及人工驗收指南。",
+        "sourceIds": [
+          "104",
+          "claude-docs",
+          "claude-share",
+          "claude-cost"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-17",
+      "score": 90,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "活動公告情境與分享前後驗收相符。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "原文更新日與初刊日區分，官方確認資格與匿名限制。"
+        },
+        "reproducibility": {
+          "score": 18,
+          "reason": "可複製指令、入口、無痕驗收與撤回流程。"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "明列免費與付費價格及免費帳號限制。"
+        },
+        "visual": {
+          "score": 8,
+          "reason": "流程圖與驗收表對應實際判斷，未渲染。"
+        },
+        "readability": {
+          "score": 8,
+          "reason": "先做文件再分享，避免混淆舊 Artifacts 與新 Docs。"
+        }
+      }
+    }
+  },
+  {
     "id": "gemini-video-sop-state-check",
     "topicKey": "gemini-video-sop-state-check",
     "title": "用 Gemini 把操作錄影變成 SOP：每一步都要有畫面證據",

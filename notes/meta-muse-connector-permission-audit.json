@@ -1,0 +1,235 @@
+{
+  "id": "meta-muse-connector-permission-audit",
+  "title": "Meta Muse 連接器健檢：把不用的服務關掉，再檢查背景同步",
+  "summary": "AI 代理能讀取郵件、行事曆及其他服務，不代表每個連接都應保留。用一張權限清單檢查已連結服務、背景同步及外部動作，避免無意間擴大資料範圍。",
+  "category": "AI 自動化與 Agent",
+  "platforms": [
+    "Meta Muse"
+  ],
+  "cost": "免費額度",
+  "originalDate": "2026-12-16",
+  "aliases": [
+    "Muse 連接器權限",
+    "AI 代理資料健檢"
+  ],
+  "tags": [
+    "連接器",
+    "隱私",
+    "權限"
+  ],
+  "sources": [
+    {
+      "id": "manager",
+      "title": "經理人｜Muse 連接器檢查報導",
+      "url": "https://www.managertoday.com.tw/articles/view/73605",
+      "role": "original",
+      "checked": "2026-12-17",
+      "published": "2026-12-16"
+    },
+    {
+      "id": "meta-connect",
+      "title": "Meta｜How Muse works with Connectors",
+      "url": "https://www.meta.com/en-gb/help/superintelligence/1687253048996149/",
+      "role": "official",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "meta-start",
+      "title": "Meta｜How to get started with Muse",
+      "url": "https://www.meta.com/help/superintelligence/1331373868832401/",
+      "role": "official",
+      "checked": "2026-12-17"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "先盤點存取權，再交辦工作",
+      "updatedDate": "2026-12-17",
+      "sourceIds": [
+        "manager",
+        "meta-connect"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "適合已在使用 Muse 的個人或小型團隊。準備可登入的帳號和你自己授權的服務清單；如果是公司帳號，先確認內部規則。原報導記錄編輯帳號出現未預期的連接器，這是單一帳號觀察，不代表所有帳號都有同一問題。"
+    },
+    {
+      "type": "diagram",
+      "caption": "每個連接器都走一次的權限檢查（原創示意）",
+      "nodes": [
+        {
+          "title": "盤點",
+          "detail": "列出已連結服務"
+        },
+        {
+          "title": "判斷",
+          "detail": "是否真的需要"
+        },
+        {
+          "title": "縮小範圍",
+          "detail": "不用則中斷；保留則查讀寫與同步"
+        },
+        {
+          "title": "再驗收",
+          "detail": "核對設定及歷史資料"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "cost",
+      "text": "健檢不必升級方案",
+      "updatedDate": "2026-12-17",
+      "sourceIds": [
+        "meta-start"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-17 查核：Meta 官方說明 Muse 可免費使用但有用量上限；額度用完可等重置。本例只檢查現有連接設定，不必購買額度、付費 API 或第三方服務。實際入口與連接器受地區及帳號影響。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "到設定逐項確認，不靠聊天指令代替權限",
+      "updatedDate": "2026-12-17",
+      "sourceIds": [
+        "manager",
+        "meta-connect"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "列出已連結項目",
+          "text": "登入 Muse，開啟設定的 Connectors，查看已連結清單；只在自己的裝置記錄名稱及用途。"
+        },
+        {
+          "title": "中斷不需要的連接",
+          "text": "若確認目前沒有用途，從連接器設定中斷。先留意既有工作是否依賴該服務，不要一次關閉所有項目。"
+        },
+        {
+          "title": "保留必要最小權限",
+          "text": "對保留的項目查看讀取、動作和背景同步選項；若可分別設定，只給工作需要的範圍，重要外部動作保留人工核准。"
+        },
+        {
+          "title": "確認結果",
+          "text": "重新開啟設定檢查變更是否保存；中斷不等於刪除歷史資料，另外檢視記憶與對話。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "example",
+      "text": "用三個虛構連接器練習",
+      "updatedDate": "2026-12-17",
+      "sourceIds": [
+        "meta-connect"
+      ]
+    },
+    {
+      "type": "table",
+      "caption": "示意清單：不是帳號實測",
+      "headers": [
+        "服務",
+        "工作用途",
+        "決策"
+      ],
+      "rows": [
+        [
+          "行事曆",
+          "核對自己的行程",
+          "保留必要讀取；非必要同步關閉"
+        ],
+        [
+          "郵件",
+          "暫不使用",
+          "中斷，另外檢查已留下的資料"
+        ],
+        [
+          "旅遊服務",
+          "沒有交辦需求",
+          "中斷；不把顯示已連結當作已發生交易"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "可在紙上或本機表格新增「實際設定、檢查日、是否需要再確認」欄。若某項權限沒有細分選項，就不要假設唯讀已開啟；可先不使用該連接器。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "outcome",
+        "limits"
+      ],
+      "text": "健檢完成要看實際設定",
+      "updatedDate": "2026-12-17",
+      "sourceIds": [
+        "meta-connect",
+        "manager"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期得到一份可重複檢查的連接清單。Meta 說明中斷可停止後續資料交換，但既有資訊可能仍在對話或記憶，第三方資料亦受其條款管轄。官方說明重要動作通常須核准，並非所有操作都一定會詢問。本文沒有登入真實帳號、修改設定或測試資料刪除。"
+    }
+  ],
+  "topicKey": "meta-muse-connector-permission-audit",
+  "difficulty": "入門",
+  "date": "2026-12-17",
+  "updatedDate": "2026-12-17",
+  "costChecked": "2026-12-17",
+  "verification": "資料已查核／未實測",
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-17",
+      "summary": "首次建立圖文操作、示意案例及人工驗收指南。",
+      "sourceIds": [
+        "manager",
+        "meta-connect",
+        "meta-start"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-17",
+    "score": 90,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "三項具體連接決策及週期健檢用途。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "原報導與官方連接器說明區分個別觀察與普遍規則。"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "入口、盤點、限制與重新檢查皆具體。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "免費有上限，操作不需新購服務。"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "四節點流程及三列權限決策表，未渲染。"
+      },
+      "readability": {
+        "score": 8,
+        "reason": "先判斷用途再改設定，沒有冗長服務名單。"
+      }
+    }
+  }
+}

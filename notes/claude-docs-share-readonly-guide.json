@@ -1,0 +1,243 @@
+{
+  "id": "claude-docs-share-readonly-guide",
+  "title": "Claude Docs 分享指南：免費帳號也能先做公開版，再驗收讀者看到什麼",
+  "summary": "把活動公告整理成 Claude 文件後，不一定要請同事註冊才能閱讀。先用匿名資料建立可分享的版本，再以未登入視窗確認哪些內容可見，以及如何收回公開連結。",
+  "category": "AI 辦公與生產力",
+  "platforms": [
+    "Claude"
+  ],
+  "cost": "免費額度",
+  "originalDate": "2026-09-21",
+  "aliases": [
+    "Claude Docs 連結分享",
+    "Claude 免費文件分享"
+  ],
+  "tags": [
+    "文件",
+    "分享",
+    "權限"
+  ],
+  "sources": [
+    {
+      "id": "104",
+      "title": "104職場力｜Claude 方案及功能盤點（12/16 更新）",
+      "url": "https://blog.104.com.tw/claude-pricing-chat-cowork-code/",
+      "role": "original",
+      "checked": "2026-12-17",
+      "published": "2026-09-21"
+    },
+    {
+      "id": "claude-docs",
+      "title": "Claude Help｜Get started with Claude Docs",
+      "url": "https://support.claude.com/en/articles/16923645-get-started-with-claude-docs",
+      "role": "official",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "claude-share",
+      "title": "Claude Help｜Share artifacts",
+      "url": "https://support.claude.com/en/articles/9547008-share-artifacts",
+      "role": "official",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "claude-cost",
+      "title": "Claude｜Plans & pricing",
+      "url": "https://claude.com/pricing",
+      "role": "official",
+      "checked": "2026-12-17"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "只要讓人看公告，不必讓人修改原件",
+      "updatedDate": "2026-12-17",
+      "sourceIds": [
+        "104",
+        "claude-docs",
+        "claude-share"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "例如社團活動公告或公開操作說明，可以用 Claude Docs 整理成一頁文件。原始文章初刊於9月21日、12月16日更新並收錄。官方近期調整分享規則：符合資格的免費帳號可分享文件連結。練習用新的匿名文件，不上傳私人名單。"
+    },
+    {
+      "type": "diagram",
+      "caption": "從私人文件到可驗收的讀者版（原創示意）",
+      "nodes": [
+        {
+          "title": "私人草稿",
+          "detail": "先填虛構資訊"
+        },
+        {
+          "title": "內容審查",
+          "detail": "去除個資、確認日期"
+        },
+        {
+          "title": "設定分享",
+          "detail": "僅限必要讀者"
+        },
+        {
+          "title": "無痕驗收",
+          "detail": "確認能讀及撤回方式"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "cost",
+      "text": "免費方案先確認帳號資格",
+      "updatedDate": "2026-12-17",
+      "sourceIds": [
+        "claude-cost",
+        "claude-share"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-17 官方價格頁：Free 每月0美元，受五小時與每週用量限制；Pro 月繳20美元或年繳200美元。免費帳號至少建立30天才可用連結分享 Docs、Slides 等支援類型；免費不支援以電子郵件邀請個別使用者。本例不需要購買服務。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "建立新文件，再驗收連結",
+      "updatedDate": "2026-12-17",
+      "sourceIds": [
+        "claude-docs",
+        "claude-share"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "建立文件",
+          "text": "在 Claude 對話要求建立一份 Docs，貼上下面的虛構活動資訊。"
+        },
+        {
+          "title": "人工編輯",
+          "text": "在文件中核對時間、地點及待確認項目，移除不應公開的資料。"
+        },
+        {
+          "title": "設定分享",
+          "text": "開啟 Share，只有在內容已可公開時選擇 Anyone with the link；若入口不存在則保留私人或匯出經審查的檔案。"
+        },
+        {
+          "title": "用無痕視窗核對",
+          "text": "複製連結至未登入視窗，確認正文、時間及必要資訊均顯示；不要假設評論、圖表也會顯示。練習完成後將存取範圍改回私人並重新檢查。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "example",
+      "text": "一份不含個資的活動公告",
+      "updatedDate": "2026-12-17",
+      "sourceIds": [
+        "claude-docs",
+        "claude-share"
+      ]
+    },
+    {
+      "type": "code",
+      "label": "可複製 Prompt（虛構）",
+      "text": "請建立一份 Claude Docs 公開版活動公告。活動：社團器材整理日；時間：週六14:00至16:00（實際日期待確認）；地點：活動室（房號待確認）；攜帶：手套、水壺。用標題及三段短文呈現，未確認資訊保留標記，不補造日期或房號。不發布、不寄信、不加入個人聯絡方式。"
+    },
+    {
+      "type": "table",
+      "caption": "讀者驗收示意",
+      "headers": [
+        "驗收點",
+        "應見結果"
+      ],
+      "rows": [
+        [
+          "活動時間",
+          "顯示時段，日期仍待確認"
+        ],
+        [
+          "閱讀權限",
+          "非登入者可讀的文字需實際檢查"
+        ],
+        [
+          "撤回",
+          "舊連結不再提供匿名閱讀，已被下載的副本無法收回"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "outcome",
+        "limits"
+      ],
+      "text": "公開連結不是私密協作",
+      "updatedDate": "2026-12-17",
+      "sourceIds": [
+        "claude-share",
+        "claude-docs"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期獲得易讀的公告和一份分享驗收清單。官方指出，多數在2026年12月14日美西時間下午4點後建立的 Docs 可無登入閱讀，但較舊文件及 Sheets 仍須登入；匿名讀者可能看不到圖表、評論等內容。公司帳號仍受組織限制。連結可被轉傳，外部下載無法靠撤回連結抹除。本文未實際建立或分享文件。"
+    }
+  ],
+  "topicKey": "claude-docs-share-readonly-guide",
+  "difficulty": "入門",
+  "date": "2026-12-17",
+  "updatedDate": "2026-12-17",
+  "costChecked": "2026-12-17",
+  "verification": "資料已查核／未實測",
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-17",
+      "summary": "首次建立圖文操作、示意案例及人工驗收指南。",
+      "sourceIds": [
+        "104",
+        "claude-docs",
+        "claude-share",
+        "claude-cost"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-17",
+    "score": 90,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "活動公告情境與分享前後驗收相符。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "原文更新日與初刊日區分，官方確認資格與匿名限制。"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "可複製指令、入口、無痕驗收與撤回流程。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "明列免費與付費價格及免費帳號限制。"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "流程圖與驗收表對應實際判斷，未渲染。"
+      },
+      "readability": {
+        "score": 8,
+        "reason": "先做文件再分享，避免混淆舊 Artifacts 與新 Docs。"
+      }
+    }
+  }
+}

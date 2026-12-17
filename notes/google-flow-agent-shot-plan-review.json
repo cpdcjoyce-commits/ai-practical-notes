@@ -1,0 +1,243 @@
+{
+  "id": "google-flow-agent-shot-plan-review",
+  "title": "Google Flow 多鏡頭影片：先核對三格分鏡，再只修需要的鏡頭",
+  "summary": "製作社團活動宣傳片，不必把畫面、旁白和配樂一次交給 AI 決定。先寫三格分鏡、定義不變的資訊，再請 Flow 產出與局部調整；僅適用已取得新版預覽的帳號。",
+  "category": "AI 影音與內容創作",
+  "platforms": [
+    "Google Flow",
+    "Gemini"
+  ],
+  "cost": "付費",
+  "originalDate": "2026-12-15",
+  "aliases": [
+    "Flow Agent 多鏡頭",
+    "AI 影片分鏡驗收"
+  ],
+  "tags": [
+    "影片",
+    "分鏡",
+    "局部編修"
+  ],
+  "sources": [
+    {
+      "id": "flow",
+      "title": "Google｜A more helpful creative agent in Google Flow",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+      "role": "original_official",
+      "checked": "2026-12-17",
+      "published": "2026-12-15"
+    },
+    {
+      "id": "google-plans",
+      "title": "Google｜台灣 Google AI 訂閱方案",
+      "url": "https://gemini.google/tw/subscriptions/?hl=zh-TW",
+      "role": "official",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "flow-credits",
+      "title": "Google Flow Help｜Manage your Google Flow credits",
+      "url": "https://support.google.com/flow/answer/16526234?hl=en",
+      "role": "official",
+      "checked": "2026-12-17"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "把影片拆成可逐格檢查的工作",
+      "updatedDate": "2026-12-17",
+      "sourceIds": [
+        "flow"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "適合已有新版 Flow 預覽權限的創作者。Google 12月15日公告新版代理可在同一對話規劃及編輯最長60秒的多鏡頭影片，支援旁白、音樂與局部修改。先準備自己有權使用的素材和文字，不需要上傳真實人物照片。"
+    },
+    {
+      "type": "table",
+      "caption": "三格分鏡示意：12秒社團公告",
+      "headers": [
+        "秒數",
+        "畫面",
+        "文字與旁白"
+      ],
+      "rows": [
+        [
+          "0–4秒",
+          "桌面與空白工具箱",
+          "器材整理日"
+        ],
+        [
+          "4–8秒",
+          "手套和水壺的物件示意",
+          "請攜帶手套、水壺"
+        ],
+        [
+          "8–12秒",
+          "乾淨的結尾資訊卡",
+          "日期與場地待確認"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "cost",
+      "text": "新版預覽不是一般免費 Flow",
+      "updatedDate": "2026-12-17",
+      "sourceIds": [
+        "flow",
+        "google-plans",
+        "flow-credits"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-17 查核：新版多鏡頭代理早期體驗限18歲以上符合資格的 Google AI Ultra 電腦網頁使用者，地區與方案會影響可用性。台灣 Ultra 官網列每月新台幣3,300或6,500元方案。預覽期間規劃與程式執行不另計費，圖像影片生成仍耗 Flow 點數；依模型變動。本例不要求購買，無資格者只做紙上分鏡，不宣稱免費可完成新版影片。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "先批准分鏡，再開始生成",
+      "updatedDate": "2026-12-17",
+      "sourceIds": [
+        "flow",
+        "flow-credits"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "確認新版入口",
+          "text": "在電腦開啟 flow.google.com，查看是否已啟用符合資格的新版代理；沒有入口就用下面分鏡做紙上練習。"
+        },
+        {
+          "title": "先交付文字規格",
+          "text": "貼上提示，要求先列各鏡頭秒數、字幕及不變條件，不先產出影片；確認規格與剩餘點數。"
+        },
+        {
+          "title": "按分鏡生成",
+          "text": "核對完才明確要求生成，逐格檢查字幕、物件、旁白與音樂，不將示意人物當真實攝影。"
+        },
+        {
+          "title": "只修改錯誤鏡頭",
+          "text": "例如結尾卡少一行字，指定只改第三格，並核對其他鏡頭及音軌是否維持。選擇實際需要的輸出比例。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "example",
+      "text": "十二秒活動片的兩階段提示",
+      "updatedDate": "2026-12-17",
+      "sourceIds": [
+        "flow"
+      ]
+    },
+    {
+      "type": "code",
+      "label": "可複製 Prompt（虛構案例）",
+      "text": "請先規劃12秒、16:9社團器材整理日宣傳片，分3格，每格4秒。第1格桌面與空工具箱，字幕「器材整理日」；第2格手套、水壺，字幕「請攜帶手套、水壺」；第3格純文字卡「日期與場地待確認」。使用原創輕快無人聲配樂，不模仿指定藝人。先交付分鏡表，等我確認才生成，不發布、不新增付款。"
+    },
+    {
+      "type": "code",
+      "label": "局部修改示意",
+      "text": "只修改第三格文字卡，加入「請留意後續公告」。保持第1、2格畫面與文字，其他時間與音樂不變；列出實際改動，讓我核對。"
+    },
+    {
+      "type": "diagram",
+      "caption": "局部修改後的人工驗收（原創）",
+      "nodes": [
+        {
+          "title": "核對分鏡",
+          "detail": "先看每格時間及資訊"
+        },
+        {
+          "title": "生成草片",
+          "detail": "確認點數才執行"
+        },
+        {
+          "title": "指定錯誤格",
+          "detail": "不要求整支重做"
+        },
+        {
+          "title": "逐格比較",
+          "detail": "核對未改鏡頭與音軌"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "outcome",
+        "limits"
+      ],
+      "text": "輸出仍要人工逐格看",
+      "updatedDate": "2026-12-17",
+      "sourceIds": [
+        "flow",
+        "flow-credits"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期成果是可自行驗收的短片草稿，不是已實際生成的成片。即使要求保留畫面，仍應對照修改前後、檢查字幕拼字與音軌，避免重生成超出點數。若素材含品牌、人物或音樂，先確認公開授權；日期待確認不能變成具體日期。本文未使用付費帳號或生成影片。"
+    }
+  ],
+  "topicKey": "google-flow-agent-shot-plan-review",
+  "difficulty": "入門",
+  "date": "2026-12-17",
+  "updatedDate": "2026-12-17",
+  "costChecked": "2026-12-17",
+  "verification": "資料已查核／未實測",
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-17",
+      "summary": "首次建立圖文操作、示意案例及人工驗收指南。",
+      "sourceIds": [
+        "flow",
+        "google-plans",
+        "flow-credits"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-17",
+    "score": 90,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "三格具體宣傳片需求及局部修改。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "官方原文與方案支援早期體驗、時長及點數。"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "雙階段提示和逐格驗收，無資格者有紙上替代。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "清楚區分一般 Flow 與新版 Ultra 預覽，價格有日期。"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "分鏡表及修訂流程有助於逐格核對，未渲染。"
+      },
+      "readability": {
+        "score": 8,
+        "reason": "篇幅集中於分鏡與修訂，沒有保證生成效果。"
+      }
+    }
+  }
+}
