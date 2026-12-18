@@ -1,0 +1,256 @@
+{
+  "id": "google-vids-free-clip-reuse",
+  "title": "Google Vids 限時免費額度：做一段能重複使用的商品素材",
+  "summary": "趁 Google Vids 的限時影片額度，把一張自製商品照片變成短素材。先定義畫面必須保留的物件，生成一段就檢查一次，不因有免費額度而反覆重做整支影片。",
+  "category": "AI 影音與內容創作",
+  "platforms": [
+    "Google Vids",
+    "Gemini"
+  ],
+  "cost": "免費額度",
+  "originalDate": "2026-12-16",
+  "tags": [
+    "短影片",
+    "商品素材",
+    "免費額度"
+  ],
+  "aliases": [
+    "Google Vids 25支影片",
+    "Omni 短片素材"
+  ],
+  "sources": [
+    {
+      "id": "vids-offer",
+      "title": "Google｜Generate more AI videos in Google Vids through January 31",
+      "url": "https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/",
+      "role": "original_official",
+      "checked": "2026-12-18",
+      "published": "2026-12-16"
+    },
+    {
+      "id": "vids-start",
+      "title": "Google｜Get started with Google Vids",
+      "url": "https://support.google.com/docs/answer/15082958?hl=en-Link",
+      "role": "official",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "vids-clip",
+      "title": "Google｜Use AI to generate video clips in Google Vids",
+      "url": "https://support.google.com/docs/answer/16143507?hl=en--",
+      "role": "official",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "vids-learning",
+      "title": "Google｜Create your first video in Google Vids",
+      "url": "https://support.google.com/a/users/answer/14819770?hl=en",
+      "role": "official",
+      "checked": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "先做單段素材，不急著完成整支影片",
+      "updatedDate": "2026-12-18",
+      "sourceIds": [
+        "vids-offer",
+        "vids-start"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "小店每次更新商品貼文，都可以用同一段不含日期、價格的畫面搭配不同文案。準備一張自己拍攝且有權使用的無標誌商品照、電腦瀏覽器和 Google 帳號。這裡用虛構的藍色陶瓷杯，不使用真人照片或顧客資料。"
+    },
+    {
+      "type": "diagram",
+      "caption": "原創素材流程：只重做不合格的片段",
+      "nodes": [
+        {
+          "title": "準備商品照",
+          "detail": "確認有權使用、背景乾淨"
+        },
+        {
+          "title": "生成一段",
+          "detail": "固定杯子外觀與構圖"
+        },
+        {
+          "title": "預覽驗收",
+          "detail": "杯身、把手、影像與音訊"
+        },
+        {
+          "title": "插入時間軸",
+          "detail": "保留素材，另加正確文案"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "cost",
+      "text": "25支是限時上限，不是永久每月額度",
+      "updatedDate": "2026-12-18",
+      "sourceIds": [
+        "vids-offer",
+        "vids-clip"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-18 查核：Google 12月16日公告個人 Google 帳號與 Workspace 帳號可在 2027年1月31日前免費生成最多25支 AI 影片。公告並未承諾優惠之後仍維持25支，也不要把一般付費方案的額度套用到免費帳號。說明中心的常規影片功能列有資格限制；先在自己的入口核對可用功能與剩餘額度，不確定就不要升級或付費。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "生成一次、檢查一次、再決定要不要重做",
+      "updatedDate": "2026-12-18",
+      "sourceIds": [
+        "vids-start",
+        "vids-clip",
+        "vids-learning"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "建立影片",
+          "text": "電腦開啟 vids.new，登入後選 Create AI videos 或在既有影片右側開啟 AI Video。"
+        },
+        {
+          "title": "限定商品與動作",
+          "text": "貼下方指令；若可使用參考素材入口，加入自己有權使用的商品照片，選定直式或橫式。"
+        },
+        {
+          "title": "檢查生成片段",
+          "text": "在預覽中看杯緣、杯把、顏色是否一致；若不符合，縮小修改範圍再產生。"
+        },
+        {
+          "title": "保留合格片段",
+          "text": "使用 Insert 將片段加進影片時間軸，再在編輯器加入實際商品名稱或活動文字，確認可讀再分享或匯出。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "example",
+      "text": "一個藍杯，只讓鏡頭移動",
+      "updatedDate": "2026-12-18",
+      "sourceIds": [
+        "vids-clip"
+      ]
+    },
+    {
+      "type": "code",
+      "label": "可複製影片指令（虛構商品）",
+      "text": "Create a short product shot using my reference image of a plain blue ceramic mug. Keep the same blue color, single handle and proportions. Set it on a neutral tabletop with soft daylight. Use a gentle camera push-in, no people, no added logos, no text or speech. Keep the shot simple. If the reference cannot be followed, do not invent product features."
+    },
+    {
+      "type": "table",
+      "caption": "原創驗收表，示意而非實測",
+      "headers": [
+        "核對項目",
+        "可採用",
+        "需退回"
+      ],
+      "rows": [
+        [
+          "外觀",
+          "同一藍杯、單一把手",
+          "多出把手或改變杯型"
+        ],
+        [
+          "文字",
+          "無 AI 生成的價格文字",
+          "出現錯誤商品名"
+        ],
+        [
+          "聲音",
+          "無意外人聲或不明音樂",
+          "出現無關旁白"
+        ],
+        [
+          "畫面",
+          "畫面穩定且留有文案空間",
+          "杯緣變形或商品被遮住"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "實務上可先設自己的三次嘗試預算：一次基準、一次必要修正、一次備用。這是節制生成的工作規則，不是 Google 官方扣點方式。若仍不合格，使用原始照片製作靜態畫面即可。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "outcome",
+        "limits"
+      ],
+      "text": "素材可重用，商品事實仍由人確認",
+      "updatedDate": "2026-12-18",
+      "sourceIds": [
+        "vids-offer",
+        "vids-clip"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期成果是一段可插入不同影片的短素材與一張驗收表。AI 可能扭曲外觀，不宜把生成畫面當成真實商品證明；分享前確認品牌、授權、文案與音訊。優惠到期後重新核對方案，本篇未實際登入或生成影片。"
+    }
+  ],
+  "topicKey": "google-vids-free-clip-reuse",
+  "date": "2026-12-18",
+  "updatedDate": "2026-12-18",
+  "costChecked": "2026-12-18",
+  "verification": "資料已查核／未實測",
+  "difficulty": "入門",
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-18",
+      "summary": "首次建立完整實作與人工驗收指南：Google Vids 限時免費額度：做一段能重複使用的商品素材",
+      "sourceIds": [
+        "vids-offer",
+        "vids-start",
+        "vids-clip",
+        "vids-learning"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-18",
+    "score": 91,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "單一商品素材可跨貼文使用，避免含錯誤價格的生成畫面。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "12月16日官方優惠及支援文件分開引用，未混用常規付費額度。"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "有電腦入口、參考照、英文指令、預覽與 Insert 驗收流程。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "明確25支上限與2027年1月31日截止，不推測重置或扣點。"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "流程與四項驗收表直接對應單一商品，整頁未渲染。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "按準備、費用、操作、驗收順序排列。"
+      }
+    }
+  }
+}

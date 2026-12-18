@@ -1,0 +1,246 @@
+{
+  "id": "chatgpt-study-independent-retest",
+  "title": "用 ChatGPT 當家教而不是答案機：隔天關掉 AI 再考一次",
+  "summary": "自學證照或數學時，能看懂解答不等於能獨立解題。用兩道原創百分比題目練習提示式問答、記錄錯因，再用不開 AI 的小測驗判斷是否需要重練。",
+  "category": "AI 生活與學習",
+  "platforms": [
+    "ChatGPT"
+  ],
+  "cost": "免費額度",
+  "originalDate": "2026-12-15",
+  "tags": [
+    "學習模式",
+    "證照準備",
+    "獨立作答"
+  ],
+  "aliases": [
+    "ChatGPT Study mode",
+    "AI 提示式家教"
+  ],
+  "sources": [
+    {
+      "id": "104-study",
+      "title": "104職場力｜用ChatGPT準備考試有效嗎？",
+      "url": "https://blog.104.com.tw/chatgpt-exam-preparation-study-learning-loss/",
+      "role": "original",
+      "checked": "2026-12-18",
+      "published": "2026-12-15"
+    },
+    {
+      "id": "research",
+      "title": "Bastani 等｜Generative AI without guardrails can harm learning",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/",
+      "role": "additional",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "study-help",
+      "title": "OpenAI｜Using study mode in ChatGPT",
+      "url": "https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt",
+      "role": "official",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "free-help",
+      "title": "OpenAI｜ChatGPT Free Tier FAQ",
+      "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+      "role": "official",
+      "checked": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "不要用聊天中的答對率當作學會的證據",
+      "updatedDate": "2026-12-18",
+      "sourceIds": [
+        "104-study",
+        "research"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "準備檢定時，先寫出自己的解法，再請 AI 幫忙找卡住的觀念。2025 年發表的高中數學實驗發現，一般聊天介面在練習時可能幫上忙，拿掉工具後卻可能表現更差；帶有教學防護的實驗工具減輕了負面影響。這不是 ChatGPT 學習模式的直接實驗，也不能預測任何人的考試分數。準備紙筆及你有權使用的參考答案即可。"
+    },
+    {
+      "type": "diagram",
+      "caption": "原創練習循環：從自己嘗試到獨立驗收",
+      "nodes": [
+        {
+          "title": "先自己算",
+          "detail": "記下算式與不確定處"
+        },
+        {
+          "title": "逐次提示",
+          "detail": "AI 問一題，自己寫下一步"
+        },
+        {
+          "title": "核對錯因",
+          "detail": "用可信答案核算"
+        },
+        {
+          "title": "關閉 AI",
+          "detail": "另做一題，決定是否重練"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "cost",
+      "text": "先用現有免費帳號練習",
+      "updatedDate": "2026-12-18",
+      "sourceIds": [
+        "study-help",
+        "free-help"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-18 查核：Study mode 各 ChatGPT 方案均可在網頁、iOS 或 Android 的一般 Chat 對話使用，也支援暫時對話。免費方案可用文字聊天但有模型及訊息用量限制；學習模式不會增加額度。這個練習只需要短文字，不必付費或使用 API。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "把提示與驗收分成兩個時段",
+      "updatedDate": "2026-12-18",
+      "sourceIds": [
+        "study-help",
+        "104-study"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "先做第一題",
+          "text": "紙上寫出計算步驟；卡住也先記錄你認為該用哪個公式。"
+        },
+        {
+          "title": "設定家教",
+          "text": "開一般 Chat，輸入 @study 並選 Study；若沒有入口就用一般對話貼入下方規則。"
+        },
+        {
+          "title": "一次核對一個錯因",
+          "text": "只接受一個提示，自己寫下一步；若 AI 洩漏答案，改用另一道未看過的題目。"
+        },
+        {
+          "title": "隔天獨立小測",
+          "text": "把對話收起來，用紙筆完成同類題，再打開本文的人工答案核對。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "example",
+      "text": "用折扣題辨認計算基準",
+      "updatedDate": "2026-12-18",
+      "sourceIds": [
+        "study-help",
+        "104-study"
+      ]
+    },
+    {
+      "type": "code",
+      "label": "可複製 Prompt（原創）",
+      "text": "我在練習百分比。題目：原價800元，打八折後再加5%服務費。我的算式是800×(0.8+0.05)。先別算出答案，請只問我一個關於服務費計算基準的問題，等我回答再繼續。直到我寫出完整算式，才讓我用自己話解釋錯因；不要代答下一道測驗題。"
+    },
+    {
+      "type": "table",
+      "caption": "人工答案核對（非 AI 實測）",
+      "headers": [
+        "階段",
+        "紙上應有的證據"
+      ],
+      "rows": [
+        [
+          "練習題",
+          "800×0.8×1.05＝672元"
+        ],
+        [
+          "錯因",
+          "5%是折後價的比例，不是原價的5%"
+        ],
+        [
+          "隔天測驗",
+          "原價1200元，先打九折再加10%；自行算完再看下段"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "獨立測驗的人工答案為1200×0.9×1.1＝1188元。若只寫出答案但解釋不了乘數，就記下『計算基準未掌握』，另外挑一題練習，不將同一題背熟當作通過。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "outcome",
+        "limits"
+      ],
+      "text": "留下錯因，不只是分數",
+      "updatedDate": "2026-12-18",
+      "sourceIds": [
+        "study-help",
+        "research"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期產出一張自己的錯題卡：題型、錯因、正確觀念與獨立作答結果。AI 仍可能提前給答案或提供錯誤提示，應核對可信教材；不得上傳未獲授權的試題或個資，也不應在禁止 AI 的正式考試使用。此流程與數學案例為本文原創示意，未在實際帳號測試。"
+    }
+  ],
+  "topicKey": "chatgpt-study-independent-retest",
+  "date": "2026-12-18",
+  "updatedDate": "2026-12-18",
+  "costChecked": "2026-12-18",
+  "verification": "資料已查核／未實測",
+  "difficulty": "入門",
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-18",
+      "summary": "首次建立完整實作與人工驗收指南：用 ChatGPT 當家教而不是答案機：隔天關掉 AI 再考一次",
+      "sourceIds": [
+        "104-study",
+        "research",
+        "study-help",
+        "free-help"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-18",
+    "score": 91,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "以兩個可手算的折扣情境區別理解與獨立作答。"
+      },
+      "accuracy": {
+        "score": 22,
+        "reason": "核對原文搜尋全文、研究與 OpenAI 文件，未把研究工具等同 Study mode。"
+      },
+      "reproducibility": {
+        "score": 19,
+        "reason": "明列一般聊天入口、錯誤算式、提示及可核算的隔日答案。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "查得各方案可用且不增加免費用量，不需 API。"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "循環圖及兩階段表與數學題一致，未渲染整頁。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "先講學習問題再安排練習與驗收，文字精簡。"
+      }
+    }
+  }
+}

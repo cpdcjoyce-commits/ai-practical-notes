@@ -1,5 +1,774 @@
 window.AI_NOTES = [
   {
+    "id": "google-vids-free-clip-reuse",
+    "title": "Google Vids 限時免費額度：做一段能重複使用的商品素材",
+    "summary": "趁 Google Vids 的限時影片額度，把一張自製商品照片變成短素材。先定義畫面必須保留的物件，生成一段就檢查一次，不因有免費額度而反覆重做整支影片。",
+    "category": "AI 影音與內容創作",
+    "platforms": [
+      "Google Vids",
+      "Gemini"
+    ],
+    "cost": "免費額度",
+    "originalDate": "2026-12-16",
+    "tags": [
+      "短影片",
+      "商品素材",
+      "免費額度"
+    ],
+    "aliases": [
+      "Google Vids 25支影片",
+      "Omni 短片素材"
+    ],
+    "sources": [
+      {
+        "id": "vids-offer",
+        "title": "Google｜Generate more AI videos in Google Vids through January 31",
+        "url": "https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/",
+        "role": "original_official",
+        "checked": "2026-12-18",
+        "published": "2026-12-16"
+      },
+      {
+        "id": "vids-start",
+        "title": "Google｜Get started with Google Vids",
+        "url": "https://support.google.com/docs/answer/15082958?hl=en-Link",
+        "role": "official",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "vids-clip",
+        "title": "Google｜Use AI to generate video clips in Google Vids",
+        "url": "https://support.google.com/docs/answer/16143507?hl=en--",
+        "role": "official",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "vids-learning",
+        "title": "Google｜Create your first video in Google Vids",
+        "url": "https://support.google.com/a/users/answer/14819770?hl=en",
+        "role": "official",
+        "checked": "2026-12-18"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": [
+          "use",
+          "requirements"
+        ],
+        "text": "先做單段素材，不急著完成整支影片",
+        "updatedDate": "2026-12-18",
+        "sourceIds": [
+          "vids-offer",
+          "vids-start"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "小店每次更新商品貼文，都可以用同一段不含日期、價格的畫面搭配不同文案。準備一張自己拍攝且有權使用的無標誌商品照、電腦瀏覽器和 Google 帳號。這裡用虛構的藍色陶瓷杯，不使用真人照片或顧客資料。"
+      },
+      {
+        "type": "diagram",
+        "caption": "原創素材流程：只重做不合格的片段",
+        "nodes": [
+          {
+            "title": "準備商品照",
+            "detail": "確認有權使用、背景乾淨"
+          },
+          {
+            "title": "生成一段",
+            "detail": "固定杯子外觀與構圖"
+          },
+          {
+            "title": "預覽驗收",
+            "detail": "杯身、把手、影像與音訊"
+          },
+          {
+            "title": "插入時間軸",
+            "detail": "保留素材，另加正確文案"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "cost",
+        "text": "25支是限時上限，不是永久每月額度",
+        "updatedDate": "2026-12-18",
+        "sourceIds": [
+          "vids-offer",
+          "vids-clip"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "2026-12-18 查核：Google 12月16日公告個人 Google 帳號與 Workspace 帳號可在 2027年1月31日前免費生成最多25支 AI 影片。公告並未承諾優惠之後仍維持25支，也不要把一般付費方案的額度套用到免費帳號。說明中心的常規影片功能列有資格限制；先在自己的入口核對可用功能與剩餘額度，不確定就不要升級或付費。"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "生成一次、檢查一次、再決定要不要重做",
+        "updatedDate": "2026-12-18",
+        "sourceIds": [
+          "vids-start",
+          "vids-clip",
+          "vids-learning"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "建立影片",
+            "text": "電腦開啟 vids.new，登入後選 Create AI videos 或在既有影片右側開啟 AI Video。"
+          },
+          {
+            "title": "限定商品與動作",
+            "text": "貼下方指令；若可使用參考素材入口，加入自己有權使用的商品照片，選定直式或橫式。"
+          },
+          {
+            "title": "檢查生成片段",
+            "text": "在預覽中看杯緣、杯把、顏色是否一致；若不符合，縮小修改範圍再產生。"
+          },
+          {
+            "title": "保留合格片段",
+            "text": "使用 Insert 將片段加進影片時間軸，再在編輯器加入實際商品名稱或活動文字，確認可讀再分享或匯出。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "example",
+        "text": "一個藍杯，只讓鏡頭移動",
+        "updatedDate": "2026-12-18",
+        "sourceIds": [
+          "vids-clip"
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可複製影片指令（虛構商品）",
+        "text": "Create a short product shot using my reference image of a plain blue ceramic mug. Keep the same blue color, single handle and proportions. Set it on a neutral tabletop with soft daylight. Use a gentle camera push-in, no people, no added logos, no text or speech. Keep the shot simple. If the reference cannot be followed, do not invent product features."
+      },
+      {
+        "type": "table",
+        "caption": "原創驗收表，示意而非實測",
+        "headers": [
+          "核對項目",
+          "可採用",
+          "需退回"
+        ],
+        "rows": [
+          [
+            "外觀",
+            "同一藍杯、單一把手",
+            "多出把手或改變杯型"
+          ],
+          [
+            "文字",
+            "無 AI 生成的價格文字",
+            "出現錯誤商品名"
+          ],
+          [
+            "聲音",
+            "無意外人聲或不明音樂",
+            "出現無關旁白"
+          ],
+          [
+            "畫面",
+            "畫面穩定且留有文案空間",
+            "杯緣變形或商品被遮住"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "實務上可先設自己的三次嘗試預算：一次基準、一次必要修正、一次備用。這是節制生成的工作規則，不是 Google 官方扣點方式。若仍不合格，使用原始照片製作靜態畫面即可。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "outcome",
+          "limits"
+        ],
+        "text": "素材可重用，商品事實仍由人確認",
+        "updatedDate": "2026-12-18",
+        "sourceIds": [
+          "vids-offer",
+          "vids-clip"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期成果是一段可插入不同影片的短素材與一張驗收表。AI 可能扭曲外觀，不宜把生成畫面當成真實商品證明；分享前確認品牌、授權、文案與音訊。優惠到期後重新核對方案，本篇未實際登入或生成影片。"
+      }
+    ],
+    "topicKey": "google-vids-free-clip-reuse",
+    "date": "2026-12-18",
+    "updatedDate": "2026-12-18",
+    "costChecked": "2026-12-18",
+    "verification": "資料已查核／未實測",
+    "difficulty": "入門",
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-18",
+        "summary": "首次建立完整實作與人工驗收指南：Google Vids 限時免費額度：做一段能重複使用的商品素材",
+        "sourceIds": [
+          "vids-offer",
+          "vids-start",
+          "vids-clip",
+          "vids-learning"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-18",
+      "score": 91,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "單一商品素材可跨貼文使用，避免含錯誤價格的生成畫面。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "12月16日官方優惠及支援文件分開引用，未混用常規付費額度。"
+        },
+        "reproducibility": {
+          "score": 18,
+          "reason": "有電腦入口、參考照、英文指令、預覽與 Insert 驗收流程。"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "明確25支上限與2027年1月31日截止，不推測重置或扣點。"
+        },
+        "visual": {
+          "score": 8,
+          "reason": "流程與四項驗收表直接對應單一商品，整頁未渲染。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "按準備、費用、操作、驗收順序排列。"
+        }
+      }
+    }
+  },
+  {
+    "id": "gemini-notebook-immersive-audio-vocab",
+    "title": "用 Gemini Notebook 把單字筆記變成情境音檔：聽完還要核對原文",
+    "summary": "將少量單字與例句整理成可通勤聆聽的對話練習，先確認沉浸式語音摘要入口，再用三個原創片語核對發音、語意和是否多加了錯誤知識。",
+    "category": "AI 知識管理與研究",
+    "platforms": [
+      "Gemini Notebook",
+      "Gemini"
+    ],
+    "cost": "免費額度",
+    "originalDate": "2026-12-16",
+    "tags": [
+      "語音摘要",
+      "語言學習",
+      "來源核對"
+    ],
+    "aliases": [
+      "Immersive Audio Overviews",
+      "沉浸式語音摘要"
+    ],
+    "sources": [
+      {
+        "id": "immersive-launch",
+        "title": "Google｜Immersive Audio Overviews in Gemini Notebook",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/",
+        "role": "original_official",
+        "checked": "2026-12-18",
+        "published": "2026-12-16"
+      },
+      {
+        "id": "audio-help",
+        "title": "Google｜Generate Audio Overviews in Gemini Notebook",
+        "url": "https://support.google.com/gemininotebook/answer/16212820?hl=en-MY",
+        "role": "official",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "usage-help",
+        "title": "Google｜Manage your Gemini Notebook usage limits",
+        "url": "https://support.google.com/gemininotebook/answer/17670842?co=GENIE.Platform%3DDesktop\u0026hl=en",
+        "role": "official",
+        "checked": "2026-12-18"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": [
+          "use",
+          "requirements"
+        ],
+        "text": "把詞彙放進情境，不只是聽 AI 唸單字",
+        "updatedDate": "2026-12-18",
+        "sourceIds": [
+          "immersive-launch",
+          "audio-help"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "通勤時想複習旅遊英文，可以先準備三個自己已核對的片語、中文意思和例句，再讓 Gemini Notebook 將它們串成一段情境對話。12月16日公告的 Immersive 是測試版，能安排多位說話者、音樂及音效；既有 Deep Dive 和 Brief 仍可使用。需有筆記本編輯權限、合法來源與已獲功能資格的帳號。"
+      },
+      {
+        "type": "table",
+        "caption": "如何選擇音檔格式（官方功能與本文用途）",
+        "headers": [
+          "格式",
+          "特點",
+          "適合練習"
+        ],
+        "rows": [
+          [
+            "Brief",
+            "單一說話者快速摘要",
+            "複習幾個重點"
+          ],
+          [
+            "Deep Dive",
+            "對話深入解釋",
+            "理解觀念"
+          ],
+          [
+            "Immersive",
+            "多說話者與聲音設計",
+            "模擬旅遊或工作情境"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "cost",
+        "text": "一般免費額度與測試版開放資格是兩回事",
+        "updatedDate": "2026-12-18",
+        "sourceIds": [
+          "immersive-launch",
+          "usage-help",
+          "audio-help"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "2026-12-18 查核：Gemini Notebook 無付費方案的帳號有標準運算用量限制，提示、功能及對話長度都可能影響用量；通常每五小時補充至每週上限。Immersive 僅18歲以上且合資格帳號分批開放，涵蓋部分個人、Workspace及教育帳號；免費不等於保證有新版入口。本文不需購買方案；沒有 Immersive 時可試現有摘要格式，不能視為新版實測。"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "只放已核對的片語，再做音檔",
+        "updatedDate": "2026-12-18",
+        "sourceIds": [
+          "audio-help",
+          "immersive-launch"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "建立來源",
+            "text": "在 Gemini Notebook 建立筆記本，加入下方自寫文字，避免上傳整本未授權教材。"
+          },
+          {
+            "title": "確認格式",
+            "text": "開 Studio 面板的 Audio Overview，若有 Immersive 就選擇該格式；沒有就不要猜測入口。"
+          },
+          {
+            "title": "指定情境",
+            "text": "使用下方提示，要求對話停頓及逐個片語解釋，不加額外知識。依畫面選 Generate now 或 later。"
+          },
+          {
+            "title": "聽完再看來源",
+            "text": "逐句對照原文字義及例句，遇到不確定的發音請參考字典或教師。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "example",
+        "text": "練習旅館櫃台的三個片語",
+        "updatedDate": "2026-12-18",
+        "sourceIds": [
+          "immersive-launch",
+          "audio-help"
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可直接貼為來源（原創示例）",
+        "text": "check in — 辦理入住。I'd like to check in.\nluggage storage — 行李寄放。Is there luggage storage?\nroom key — 房間鑰匙／房卡。May I have my room key?"
+      },
+      {
+        "type": "code",
+        "label": "可複製音檔指令",
+        "text": "請製作一段短的旅館櫃台英語練習，兩位說話者輪流示範上述三個片語及來源例句。每句英文後停頓供我跟讀，再用繁體中文解釋。背景聲音保持安靜，不加入未提供的旅館政策、費用或開放時間。若無法根據來源生成某句，請不要補編事實。"
+      },
+      {
+        "type": "table",
+        "caption": "聆聽後人工驗收（不是生成結果）",
+        "headers": [
+          "原文",
+          "確認點"
+        ],
+        "rows": [
+          [
+            "check in",
+            "不可翻成退房"
+          ],
+          [
+            "luggage storage",
+            "只談行李寄放，不捏造免費服務"
+          ],
+          [
+            "room key",
+            "鑰匙或房卡，不捏造房號"
+          ]
+        ]
+      },
+      {
+        "type": "diagram",
+        "caption": "原創學習循環",
+        "nodes": [
+          {
+            "title": "三個片語",
+            "detail": "先確認文字與例句"
+          },
+          {
+            "title": "產生音檔",
+            "detail": "選擇合適格式"
+          },
+          {
+            "title": "跟讀比對",
+            "detail": "逐句核對來源"
+          },
+          {
+            "title": "自己說一次",
+            "detail": "不用音檔完成情境問答"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "outcome",
+          "limits"
+        ],
+        "text": "把音檔當練習材料，不是權威教材",
+        "updatedDate": "2026-12-18",
+        "sourceIds": [
+          "audio-help",
+          "usage-help"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期得到一份短音檔及可勾選的詞彙核對表。生成語音可能出現錯字、發音問題與不實資訊；音效不能證明內容正確。若音檔與原文矛盾，保留文字來源並改用其他可信練習，不盲目重生成。本文未在真實帳號生成音檔。"
+      }
+    ],
+    "topicKey": "gemini-notebook-immersive-audio-vocab",
+    "date": "2026-12-18",
+    "updatedDate": "2026-12-18",
+    "costChecked": "2026-12-18",
+    "verification": "資料已查核／未實測",
+    "difficulty": "入門",
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-18",
+        "summary": "首次建立完整實作與人工驗收指南：用 Gemini Notebook 把單字筆記變成情境音檔：聽完還要核對原文",
+        "sourceIds": [
+          "immersive-launch",
+          "audio-help",
+          "usage-help"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-18",
+      "score": 91,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "旅館三個片語與通勤練習有明確輸入和產出。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "官方發表、格式說明與免費用量文件支持主張，未承諾免費測試版。"
+        },
+        "reproducibility": {
+          "score": 18,
+          "reason": "提供來源、格式入口、兩位角色指令、逐項核對。"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "區分標準免費用量及18歲以上資格、分批開放。"
+        },
+        "visual": {
+          "score": 8,
+          "reason": "格式比較、驗收表及練習循環對應文字，未渲染整頁。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "以情境學習引導操作，分開費用、來源及限制。"
+        }
+      }
+    }
+  },
+  {
+    "id": "chatgpt-study-independent-retest",
+    "title": "用 ChatGPT 當家教而不是答案機：隔天關掉 AI 再考一次",
+    "summary": "自學證照或數學時，能看懂解答不等於能獨立解題。用兩道原創百分比題目練習提示式問答、記錄錯因，再用不開 AI 的小測驗判斷是否需要重練。",
+    "category": "AI 生活與學習",
+    "platforms": [
+      "ChatGPT"
+    ],
+    "cost": "免費額度",
+    "originalDate": "2026-12-15",
+    "tags": [
+      "學習模式",
+      "證照準備",
+      "獨立作答"
+    ],
+    "aliases": [
+      "ChatGPT Study mode",
+      "AI 提示式家教"
+    ],
+    "sources": [
+      {
+        "id": "104-study",
+        "title": "104職場力｜用ChatGPT準備考試有效嗎？",
+        "url": "https://blog.104.com.tw/chatgpt-exam-preparation-study-learning-loss/",
+        "role": "original",
+        "checked": "2026-12-18",
+        "published": "2026-12-15"
+      },
+      {
+        "id": "research",
+        "title": "Bastani 等｜Generative AI without guardrails can harm learning",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/",
+        "role": "additional",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "study-help",
+        "title": "OpenAI｜Using study mode in ChatGPT",
+        "url": "https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt",
+        "role": "official",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "free-help",
+        "title": "OpenAI｜ChatGPT Free Tier FAQ",
+        "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+        "role": "official",
+        "checked": "2026-12-18"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": [
+          "use",
+          "requirements"
+        ],
+        "text": "不要用聊天中的答對率當作學會的證據",
+        "updatedDate": "2026-12-18",
+        "sourceIds": [
+          "104-study",
+          "research"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "準備檢定時，先寫出自己的解法，再請 AI 幫忙找卡住的觀念。2025 年發表的高中數學實驗發現，一般聊天介面在練習時可能幫上忙，拿掉工具後卻可能表現更差；帶有教學防護的實驗工具減輕了負面影響。這不是 ChatGPT 學習模式的直接實驗，也不能預測任何人的考試分數。準備紙筆及你有權使用的參考答案即可。"
+      },
+      {
+        "type": "diagram",
+        "caption": "原創練習循環：從自己嘗試到獨立驗收",
+        "nodes": [
+          {
+            "title": "先自己算",
+            "detail": "記下算式與不確定處"
+          },
+          {
+            "title": "逐次提示",
+            "detail": "AI 問一題，自己寫下一步"
+          },
+          {
+            "title": "核對錯因",
+            "detail": "用可信答案核算"
+          },
+          {
+            "title": "關閉 AI",
+            "detail": "另做一題，決定是否重練"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "cost",
+        "text": "先用現有免費帳號練習",
+        "updatedDate": "2026-12-18",
+        "sourceIds": [
+          "study-help",
+          "free-help"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "2026-12-18 查核：Study mode 各 ChatGPT 方案均可在網頁、iOS 或 Android 的一般 Chat 對話使用，也支援暫時對話。免費方案可用文字聊天但有模型及訊息用量限制；學習模式不會增加額度。這個練習只需要短文字，不必付費或使用 API。"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "把提示與驗收分成兩個時段",
+        "updatedDate": "2026-12-18",
+        "sourceIds": [
+          "study-help",
+          "104-study"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "先做第一題",
+            "text": "紙上寫出計算步驟；卡住也先記錄你認為該用哪個公式。"
+          },
+          {
+            "title": "設定家教",
+            "text": "開一般 Chat，輸入 @study 並選 Study；若沒有入口就用一般對話貼入下方規則。"
+          },
+          {
+            "title": "一次核對一個錯因",
+            "text": "只接受一個提示，自己寫下一步；若 AI 洩漏答案，改用另一道未看過的題目。"
+          },
+          {
+            "title": "隔天獨立小測",
+            "text": "把對話收起來，用紙筆完成同類題，再打開本文的人工答案核對。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "example",
+        "text": "用折扣題辨認計算基準",
+        "updatedDate": "2026-12-18",
+        "sourceIds": [
+          "study-help",
+          "104-study"
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可複製 Prompt（原創）",
+        "text": "我在練習百分比。題目：原價800元，打八折後再加5%服務費。我的算式是800×(0.8+0.05)。先別算出答案，請只問我一個關於服務費計算基準的問題，等我回答再繼續。直到我寫出完整算式，才讓我用自己話解釋錯因；不要代答下一道測驗題。"
+      },
+      {
+        "type": "table",
+        "caption": "人工答案核對（非 AI 實測）",
+        "headers": [
+          "階段",
+          "紙上應有的證據"
+        ],
+        "rows": [
+          [
+            "練習題",
+            "800×0.8×1.05＝672元"
+          ],
+          [
+            "錯因",
+            "5%是折後價的比例，不是原價的5%"
+          ],
+          [
+            "隔天測驗",
+            "原價1200元，先打九折再加10%；自行算完再看下段"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "獨立測驗的人工答案為1200×0.9×1.1＝1188元。若只寫出答案但解釋不了乘數，就記下『計算基準未掌握』，另外挑一題練習，不將同一題背熟當作通過。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "outcome",
+          "limits"
+        ],
+        "text": "留下錯因，不只是分數",
+        "updatedDate": "2026-12-18",
+        "sourceIds": [
+          "study-help",
+          "research"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期產出一張自己的錯題卡：題型、錯因、正確觀念與獨立作答結果。AI 仍可能提前給答案或提供錯誤提示，應核對可信教材；不得上傳未獲授權的試題或個資，也不應在禁止 AI 的正式考試使用。此流程與數學案例為本文原創示意，未在實際帳號測試。"
+      }
+    ],
+    "topicKey": "chatgpt-study-independent-retest",
+    "date": "2026-12-18",
+    "updatedDate": "2026-12-18",
+    "costChecked": "2026-12-18",
+    "verification": "資料已查核／未實測",
+    "difficulty": "入門",
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-18",
+        "summary": "首次建立完整實作與人工驗收指南：用 ChatGPT 當家教而不是答案機：隔天關掉 AI 再考一次",
+        "sourceIds": [
+          "104-study",
+          "research",
+          "study-help",
+          "free-help"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-18",
+      "score": 91,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "以兩個可手算的折扣情境區別理解與獨立作答。"
+        },
+        "accuracy": {
+          "score": 22,
+          "reason": "核對原文搜尋全文、研究與 OpenAI 文件，未把研究工具等同 Study mode。"
+        },
+        "reproducibility": {
+          "score": 19,
+          "reason": "明列一般聊天入口、錯誤算式、提示及可核算的隔日答案。"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "查得各方案可用且不增加免費用量，不需 API。"
+        },
+        "visual": {
+          "score": 8,
+          "reason": "循環圖及兩階段表與數學題一致，未渲染整頁。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "先講學習問題再安排練習與驗收，文字精簡。"
+        }
+      }
+    }
+  },
+  {
     "id": "meta-muse-connector-permission-audit",
     "title": "Meta Muse 連接器健檢：把不用的服務關掉，再檢查背景同步",
     "summary": "AI 代理能讀取郵件、行事曆及其他服務，不代表每個連接都應保留。用一張權限清單檢查已連結服務、背景同步及外部動作，避免無意間擴大資料範圍。",

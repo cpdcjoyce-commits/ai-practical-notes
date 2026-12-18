@@ -1,0 +1,267 @@
+{
+  "id": "gemini-notebook-immersive-audio-vocab",
+  "title": "用 Gemini Notebook 把單字筆記變成情境音檔：聽完還要核對原文",
+  "summary": "將少量單字與例句整理成可通勤聆聽的對話練習，先確認沉浸式語音摘要入口，再用三個原創片語核對發音、語意和是否多加了錯誤知識。",
+  "category": "AI 知識管理與研究",
+  "platforms": [
+    "Gemini Notebook",
+    "Gemini"
+  ],
+  "cost": "免費額度",
+  "originalDate": "2026-12-16",
+  "tags": [
+    "語音摘要",
+    "語言學習",
+    "來源核對"
+  ],
+  "aliases": [
+    "Immersive Audio Overviews",
+    "沉浸式語音摘要"
+  ],
+  "sources": [
+    {
+      "id": "immersive-launch",
+      "title": "Google｜Immersive Audio Overviews in Gemini Notebook",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/",
+      "role": "original_official",
+      "checked": "2026-12-18",
+      "published": "2026-12-16"
+    },
+    {
+      "id": "audio-help",
+      "title": "Google｜Generate Audio Overviews in Gemini Notebook",
+      "url": "https://support.google.com/gemininotebook/answer/16212820?hl=en-MY",
+      "role": "official",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "usage-help",
+      "title": "Google｜Manage your Gemini Notebook usage limits",
+      "url": "https://support.google.com/gemininotebook/answer/17670842?co=GENIE.Platform%3DDesktop&hl=en",
+      "role": "official",
+      "checked": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "把詞彙放進情境，不只是聽 AI 唸單字",
+      "updatedDate": "2026-12-18",
+      "sourceIds": [
+        "immersive-launch",
+        "audio-help"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "通勤時想複習旅遊英文，可以先準備三個自己已核對的片語、中文意思和例句，再讓 Gemini Notebook 將它們串成一段情境對話。12月16日公告的 Immersive 是測試版，能安排多位說話者、音樂及音效；既有 Deep Dive 和 Brief 仍可使用。需有筆記本編輯權限、合法來源與已獲功能資格的帳號。"
+    },
+    {
+      "type": "table",
+      "caption": "如何選擇音檔格式（官方功能與本文用途）",
+      "headers": [
+        "格式",
+        "特點",
+        "適合練習"
+      ],
+      "rows": [
+        [
+          "Brief",
+          "單一說話者快速摘要",
+          "複習幾個重點"
+        ],
+        [
+          "Deep Dive",
+          "對話深入解釋",
+          "理解觀念"
+        ],
+        [
+          "Immersive",
+          "多說話者與聲音設計",
+          "模擬旅遊或工作情境"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "cost",
+      "text": "一般免費額度與測試版開放資格是兩回事",
+      "updatedDate": "2026-12-18",
+      "sourceIds": [
+        "immersive-launch",
+        "usage-help",
+        "audio-help"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-18 查核：Gemini Notebook 無付費方案的帳號有標準運算用量限制，提示、功能及對話長度都可能影響用量；通常每五小時補充至每週上限。Immersive 僅18歲以上且合資格帳號分批開放，涵蓋部分個人、Workspace及教育帳號；免費不等於保證有新版入口。本文不需購買方案；沒有 Immersive 時可試現有摘要格式，不能視為新版實測。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "只放已核對的片語，再做音檔",
+      "updatedDate": "2026-12-18",
+      "sourceIds": [
+        "audio-help",
+        "immersive-launch"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "建立來源",
+          "text": "在 Gemini Notebook 建立筆記本，加入下方自寫文字，避免上傳整本未授權教材。"
+        },
+        {
+          "title": "確認格式",
+          "text": "開 Studio 面板的 Audio Overview，若有 Immersive 就選擇該格式；沒有就不要猜測入口。"
+        },
+        {
+          "title": "指定情境",
+          "text": "使用下方提示，要求對話停頓及逐個片語解釋，不加額外知識。依畫面選 Generate now 或 later。"
+        },
+        {
+          "title": "聽完再看來源",
+          "text": "逐句對照原文字義及例句，遇到不確定的發音請參考字典或教師。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "example",
+      "text": "練習旅館櫃台的三個片語",
+      "updatedDate": "2026-12-18",
+      "sourceIds": [
+        "immersive-launch",
+        "audio-help"
+      ]
+    },
+    {
+      "type": "code",
+      "label": "可直接貼為來源（原創示例）",
+      "text": "check in — 辦理入住。I'd like to check in.\nluggage storage — 行李寄放。Is there luggage storage?\nroom key — 房間鑰匙／房卡。May I have my room key?"
+    },
+    {
+      "type": "code",
+      "label": "可複製音檔指令",
+      "text": "請製作一段短的旅館櫃台英語練習，兩位說話者輪流示範上述三個片語及來源例句。每句英文後停頓供我跟讀，再用繁體中文解釋。背景聲音保持安靜，不加入未提供的旅館政策、費用或開放時間。若無法根據來源生成某句，請不要補編事實。"
+    },
+    {
+      "type": "table",
+      "caption": "聆聽後人工驗收（不是生成結果）",
+      "headers": [
+        "原文",
+        "確認點"
+      ],
+      "rows": [
+        [
+          "check in",
+          "不可翻成退房"
+        ],
+        [
+          "luggage storage",
+          "只談行李寄放，不捏造免費服務"
+        ],
+        [
+          "room key",
+          "鑰匙或房卡，不捏造房號"
+        ]
+      ]
+    },
+    {
+      "type": "diagram",
+      "caption": "原創學習循環",
+      "nodes": [
+        {
+          "title": "三個片語",
+          "detail": "先確認文字與例句"
+        },
+        {
+          "title": "產生音檔",
+          "detail": "選擇合適格式"
+        },
+        {
+          "title": "跟讀比對",
+          "detail": "逐句核對來源"
+        },
+        {
+          "title": "自己說一次",
+          "detail": "不用音檔完成情境問答"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "outcome",
+        "limits"
+      ],
+      "text": "把音檔當練習材料，不是權威教材",
+      "updatedDate": "2026-12-18",
+      "sourceIds": [
+        "audio-help",
+        "usage-help"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期得到一份短音檔及可勾選的詞彙核對表。生成語音可能出現錯字、發音問題與不實資訊；音效不能證明內容正確。若音檔與原文矛盾，保留文字來源並改用其他可信練習，不盲目重生成。本文未在真實帳號生成音檔。"
+    }
+  ],
+  "topicKey": "gemini-notebook-immersive-audio-vocab",
+  "date": "2026-12-18",
+  "updatedDate": "2026-12-18",
+  "costChecked": "2026-12-18",
+  "verification": "資料已查核／未實測",
+  "difficulty": "入門",
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-18",
+      "summary": "首次建立完整實作與人工驗收指南：用 Gemini Notebook 把單字筆記變成情境音檔：聽完還要核對原文",
+      "sourceIds": [
+        "immersive-launch",
+        "audio-help",
+        "usage-help"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-18",
+    "score": 91,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "旅館三個片語與通勤練習有明確輸入和產出。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "官方發表、格式說明與免費用量文件支持主張，未承諾免費測試版。"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "提供來源、格式入口、兩位角色指令、逐項核對。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "區分標準免費用量及18歲以上資格、分批開放。"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "格式比較、驗收表及練習循環對應文字，未渲染整頁。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "以情境學習引導操作，分開費用、來源及限制。"
+      }
+    }
+  }
+}
