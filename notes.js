@@ -1,5 +1,775 @@
 window.AI_NOTES = [
   {
+    "id": "claude-quick-write-draft-check",
+    "topicKey": "claude-quick-write-draft-check",
+    "title": "Claude Quick Write 語音擬稿：先在空白文件練習，再回覆郵件",
+    "summary": "桌面版 Quick Write 可把口述變成游標所在位置的文字，也能根據需求起草或改寫。先用空白文件測試改口、數字與否定句，核對資料傳送範圍後再用在正式郵件。",
+    "category": "AI 辦公與生產力",
+    "platforms": [
+      "Claude"
+    ],
+    "cost": "免費額度",
+    "difficulty": "入門",
+    "date": "2026-12-21",
+    "updatedDate": "2026-12-21",
+    "originalDate": "2026-12-18",
+    "costChecked": "2026-12-21",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "Quick Write",
+      "語音輸入",
+      "郵件草稿"
+    ],
+    "aliases": [
+      "Claude 快速撰寫",
+      "跨 App 聽寫"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": [
+          "use",
+          "requirements"
+        ],
+        "text": "不要讓第一次測試發生在寄信視窗",
+        "updatedDate": "2026-12-21",
+        "sourceIds": [
+          "orange",
+          "help"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "適合打字較慢或常須修改措辭的工作者。先準備 Claude Desktop 19.28495.0 以上版本、可用網路及麥克風。支援 macOS 14 以上、Windows 與 Linux X11，不支援 Wayland；受管理電腦須遵守 IT 裝置政策。"
+      },
+      {
+        "type": "diagram",
+        "caption": "跨應用擬稿與人工驗收（原創示意）",
+        "nodes": [
+          {
+            "title": "空白文件",
+            "detail": "游標放在安全測試區"
+          },
+          {
+            "title": "選擇快捷鍵",
+            "detail": "聽寫或起草，不混用"
+          },
+          {
+            "title": "檢查文字",
+            "detail": "時間、數量、否定及格式"
+          },
+          {
+            "title": "人工採用",
+            "detail": "確認內容後才貼入或寄送"
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "兩種操作對照",
+        "headers": [
+          "用途",
+          "macOS",
+          "Windows／Linux"
+        ],
+        "rows": [
+          [
+            "聽寫",
+            "右 Command",
+            "右 Ctrl"
+          ],
+          [
+            "請 Claude 起草或改寫（口述）",
+            "右 Command + 右 Option",
+            "右 Ctrl + 右 Shift"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "cost",
+        "text": "免費帳號也可在符合資格時練習",
+        "updatedDate": "2026-12-21",
+        "sourceIds": [
+          "announce",
+          "help",
+          "pricing"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "2026-12-21 查核：Quick Write 正分批提供 Free、Pro、Max、Ultra 個人方案測試，Free 為0美元，受使用額度限制。起草請求及經 AI 整理的聽寫會計入額度；不是所有帳號或組織均已開放。不要為此練習購買方案。"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "先控制輸入及資料權限",
+        "updatedDate": "2026-12-21",
+        "sourceIds": [
+          "help"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "檢查設定",
+            "text": "開 Claude Desktop 的 Settings \u003e Desktop app，找到 Quick write 的 Dictate anywhere；閱讀資料通知再決定是否啟用。macOS 按需要授權麥克風及輔助使用。"
+          },
+          {
+            "title": "先用空白文件",
+            "text": "不要在已填收件人的郵件或即時訊息內測試。把游標放入可輸入文字的空白文件，按住聽寫鍵說話，放開後核對文字。"
+          },
+          {
+            "title": "比較清理選項",
+            "text": "切換 Clean up dictation，對照原話與清理版；若要改寫，以起草快捷鍵說出需求，先用假資料。"
+          },
+          {
+            "title": "收緊權限",
+            "text": "設定不允許輸入的應用清單；若要求讀取視窗文字，先拒絕非必要存取。測試完可關閉 Dictate anywhere。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "example",
+        "text": "用改口與否定句測試擬稿",
+        "updatedDate": "2026-12-21",
+        "sourceIds": [
+          "help",
+          "announce"
+        ]
+      },
+      {
+        "type": "code",
+        "label": "口述測試（虛構）",
+        "text": "週三下午兩點，改成三點。器材清單只有三份，不是十三份。請不要確認訂單，我們要先等主管核對。"
+      },
+      {
+        "type": "table",
+        "caption": "驗收項目（人工設計、非實測）",
+        "headers": [
+          "測試",
+          "應保留的意思",
+          "退回條件"
+        ],
+        "rows": [
+          [
+            "時間",
+            "週三15時",
+            "保留14時或改錯日期"
+          ],
+          [
+            "數量",
+            "3份",
+            "寫成13份"
+          ],
+          [
+            "否定",
+            "尚未確認訂單",
+            "改成已確認"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "若用起草模式，另說：請把以上內容整理成三句簡潔的內部訊息，保留尚未確認，不要新增姓名、日期或承諾。若選取原有文字要求改寫，替換可能移除連結、粗體等格式，先在副本比較。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "outcome",
+          "limits"
+        ],
+        "text": "沒截圖不代表沒有資料傳送",
+        "updatedDate": "2026-12-21",
+        "sourceIds": [
+          "help",
+          "orange"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期得到可人工核對的短文草稿。官方說明按住快捷鍵期間音訊會傳送（可能包括旁人聲音），音訊不儲存，但經整理的聽寫或起草請求及相關文字可能保存；刪除清單後亦可能有有限期間的紀錄。選取的文字或經允許的視窗內容可能被送出。不要在密碼、機密、客戶紀錄或旁人不知情時使用。本文未實際操作 Quick Write。"
+      }
+    ],
+    "sources": [
+      {
+        "id": "orange",
+        "title": "TechOrange｜Claude 新增跨 App 語音擬稿功能",
+        "url": "https://techorange.com/2026/12/18/claude-voice-quick-write-cross-app/",
+        "role": "original",
+        "checked": "2026-12-21",
+        "published": "2026-12-18"
+      },
+      {
+        "id": "announce",
+        "title": "Anthropic｜Talk instead of type with Claude in more apps and languages",
+        "url": "https://claude.com/resources/articles/talk-instead-of-type",
+        "role": "official",
+        "checked": "2026-12-21",
+        "published": "2026-12-17"
+      },
+      {
+        "id": "help",
+        "title": "Claude Help｜Use quick write in Claude Desktop",
+        "url": "https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop",
+        "role": "official",
+        "checked": "2026-12-21"
+      },
+      {
+        "id": "pricing",
+        "title": "Claude｜Plans \u0026 pricing",
+        "url": "https://claude.com/pricing",
+        "role": "official",
+        "checked": "2026-12-21"
+      }
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-21",
+        "summary": "首次建立：Claude Quick Write 語音擬稿：先在空白文件練習，再回覆郵件，提供原創案例與人工驗收方法。",
+        "sourceIds": [
+          "orange",
+          "announce",
+          "help",
+          "pricing"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-21",
+      "score": 91,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "聚焦口述改口、數字與否定句的郵件擬稿實務。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "已讀原報導及官方功能、版本、權限、保存與價格資料。"
+        },
+        "reproducibility": {
+          "score": 18,
+          "reason": "提供兩種操作快捷鍵、空白文件練習和可驗收的三項測試。"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "明確 Free 資格、分批開放及額度，無付費 API。"
+        },
+        "visual": {
+          "score": 8,
+          "reason": "原生流程與快捷鍵、錯誤對照表可直接用於驗收，未渲染整頁。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "先建立安全測試環境，再說明工具、案例和限制。"
+        }
+      }
+    }
+  },
+  {
+    "id": "chatgpt-virtual-try-on-size-check",
+    "topicKey": "chatgpt-virtual-try-on-size-check",
+    "title": "ChatGPT 虛擬試穿只能看風格：用尺寸表做最後一道檢查",
+    "summary": "購物結果的試穿功能能產生穿搭示意，卻不能量出真正的合身程度。用兩件虛構外套比較尺寸與退貨條件，先核對商家資料，再決定是否值得使用照片生成示意。",
+    "category": "AI 生活與學習",
+    "platforms": [
+      "ChatGPT"
+    ],
+    "cost": "免費額度",
+    "difficulty": "入門",
+    "date": "2026-12-21",
+    "updatedDate": "2026-12-21",
+    "originalDate": "2026-12-20",
+    "costChecked": "2026-12-21",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "虛擬試穿",
+      "購物核對",
+      "照片隱私"
+    ],
+    "aliases": [
+      "ChatGPT Try on",
+      "AI 試穿尺寸驗收"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": [
+          "use",
+          "requirements"
+        ],
+        "text": "將穿搭感覺與真實尺寸分成兩道關卡",
+        "updatedDate": "2026-12-21",
+        "sourceIds": [
+          "abmedia",
+          "shopping"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "在網路挑外套時，先整理想要的樣式、預算及已知尺寸。試穿圖屬生成的視覺預覽，不能證明衣物實際大小、材質或活動空間。先準備商家尺寸表及退貨政策；如需照片，限自己有權使用的照片，避免含他人與私人背景。"
+      },
+      {
+        "type": "diagram",
+        "caption": "風格預覽不等於尺寸驗收（原創流程）",
+        "nodes": [
+          {
+            "title": "商家資料",
+            "detail": "先看款式、尺寸及條款"
+          },
+          {
+            "title": "選用試穿",
+            "detail": "有入口且願意提供照片才做"
+          },
+          {
+            "title": "比較風格",
+            "detail": "辨認顏色或細節偏差"
+          },
+          {
+            "title": "人工核對",
+            "detail": "尺寸、總價、退貨後自行決定"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "cost",
+        "text": "先從不需照片的文字核對開始",
+        "updatedDate": "2026-12-21",
+        "sourceIds": [
+          "free",
+          "images",
+          "shopping"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "2026-12-21 查核：ChatGPT 免費方案支援日常文字對話和有限圖像生成；官方購物說明列出網頁與行動版試穿入口，未列獨立的固定免費試穿次數。不要推定每個免費帳號一定有 Try on 按鈕；圖像用量與地區、帳號資格仍依畫面。即使無入口，也能免費練習下列文字比較。"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "有需要才上傳參考照片",
+        "updatedDate": "2026-12-21",
+        "sourceIds": [
+          "shopping",
+          "images"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "先列購物條件",
+            "text": "用商家正式尺寸表抄下同一量測方式的數字，核對含運稅的總價及退貨條件。"
+          },
+          {
+            "title": "確認試穿入口",
+            "text": "在服飾或配件商品結果看到試穿按鈕時才選用；依畫面拍攝或上傳有權使用的照片。無入口可直接做文字比較。"
+          },
+          {
+            "title": "不要用圖推算尺寸",
+            "text": "查看示意圖時只評估風格，核對是否出現商家沒有的花色或配件，不能以看起來寬鬆取代實際尺寸。"
+          },
+          {
+            "title": "管理參考照片",
+            "text": "若使用照片，官方指出會保存供下次使用，可由設定 \u003e 個人化 \u003e 參考照片更換或移除；再核對相關對話及檔案管理。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "example",
+        "text": "兩件外套，先淘汰不符合條件的尺寸",
+        "updatedDate": "2026-12-21",
+        "sourceIds": [
+          "shopping"
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可複製 Prompt（虛構資料、無須照片）",
+        "text": "我在比較兩件外套，不要查真實商品或代我購買。我的既有合適外套平量胸寬55公分；希望候選胸寬至少54公分。A：胸寬56公分，價格新台幣990元，運費80元，退貨條件未確認；B：胸寬52公分，價格790元，運費60元，退貨條件未確認。請比較同一量測方式下的尺寸門檻及含運價格，不要根據試穿圖判定合身，指出仍需確認的資訊。"
+      },
+      {
+        "type": "table",
+        "caption": "人工推導的示例結果（非試穿實測）",
+        "headers": [
+          "款式",
+          "胸寬",
+          "含運金額",
+          "判斷"
+        ],
+        "rows": [
+          [
+            "A",
+            "56 cm",
+            "1,070 元",
+            "符合門檻，待查退貨"
+          ],
+          [
+            "B",
+            "52 cm",
+            "850 元",
+            "低於54 cm門檻"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A 只通過胸寬的單項條件，不等於整件合身。仍需確認肩寬、袖長、布料彈性與商家的量測方法；如果商家以胸圍而非平量胸寬表示，不能直接比較。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "outcome",
+          "limits"
+        ],
+        "text": "圖片只協助選款，最後以實物資訊為準",
+        "updatedDate": "2026-12-21",
+        "sourceIds": [
+          "shopping",
+          "images"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期得到尺寸門檻、費用及待確認清單，不用為不合尺寸的商品浪費生成額度。試穿照片可保留供下次使用，移除參考照片不代表相關聊天或檔案都被刪除。購買前以商家最新資訊及退換貨規則為準。本文沒有上傳真人照片、生成試穿圖或進行購買。"
+      }
+    ],
+    "sources": [
+      {
+        "id": "abmedia",
+        "title": "鏈新聞｜ChatGPT 虛擬試穿怎麼用？上傳自拍看穿搭，官方提醒不保證合身",
+        "url": "https://abmedia.io/chatgpt-virtual-try-on-how-to-use",
+        "role": "original",
+        "checked": "2026-12-21",
+        "published": "2026-12-20"
+      },
+      {
+        "id": "shopping",
+        "title": "OpenAI｜使用 ChatGPT 搜尋購物",
+        "url": "https://help.openai.com/zh-hant/articles/11128490-shopping-with-chatgpt-search",
+        "role": "official",
+        "checked": "2026-12-21"
+      },
+      {
+        "id": "images",
+        "title": "OpenAI｜ChatGPT 中的圖像",
+        "url": "https://help.openai.com/zh-hant/articles/11084440-images-in-chatgpt",
+        "role": "official",
+        "checked": "2026-12-21"
+      },
+      {
+        "id": "free",
+        "title": "OpenAI｜ChatGPT 免費版",
+        "url": "https://chatgpt.com/zh-Hant/plans/free/",
+        "role": "official",
+        "checked": "2026-12-21"
+      }
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-21",
+        "summary": "首次建立：ChatGPT 虛擬試穿只能看風格：用尺寸表做最後一道檢查，提供原創案例與人工驗收方法。",
+        "sourceIds": [
+          "abmedia",
+          "shopping",
+          "images",
+          "free"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-21",
+      "score": 91,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "用可驗算的外套比較，把視覺預覽與尺寸及總價決策分開。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "原文及官方購物、圖像與免費方案支持操作限制，未把生成圖當真實量測。"
+        },
+        "reproducibility": {
+          "score": 18,
+          "reason": "有入口及無入口兩條可操作路徑、完整文字案例與人工核對。"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "已確認免費文字與有限圖像額度，不假設免費試穿入口或固定次數。"
+        },
+        "visual": {
+          "score": 8,
+          "reason": "原生流程及尺寸價格表清楚，無真人影像或未授權素材，未渲染。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "從尺寸需求、選用照片到核對及移除，閱讀順序自然。"
+        }
+      }
+    }
+  },
+  {
+    "id": "chatgpt-subscription-expense-audit",
+    "topicKey": "chatgpt-subscription-expense-audit",
+    "title": "用 ChatGPT 找出忘了退訂的費用：先算清楚，再決定要不要取消",
+    "summary": "把零散的訂閱支出整理成同一張匿名清單，讓 AI 找出可能閒置與功能重疊的項目，並把月費、年費換成相同基準。先以虛構資料練習，核對合約及續約日後才由本人決定是否停用。",
+    "category": "AI 生活與學習",
+    "platforms": [
+      "ChatGPT"
+    ],
+    "cost": "免費額度",
+    "difficulty": "入門",
+    "date": "2026-12-21",
+    "updatedDate": "2026-12-21",
+    "originalDate": "2026-12-18",
+    "costChecked": "2026-12-21",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "訂閱盤點",
+      "費用核對",
+      "續約提醒"
+    ],
+    "aliases": [
+      "懶惰租金",
+      "AI 訂閱健檢"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": [
+          "use",
+          "requirements"
+        ],
+        "text": "把帳單變成待確認清單，而不是退訂指令",
+        "updatedDate": "2026-12-21",
+        "sourceIds": [
+          "manager",
+          "controls"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "平常很少使用的軟體，不代表一定該退訂：可能仍有合約、共用帳號或重要資料。先準備服務代號、月繳或年繳金額、最近使用狀態、下一次續約日和必要性。只用自己手動整理的匿名文字，不上傳銀行明細、卡號或客戶資料。"
+      },
+      {
+        "type": "diagram",
+        "caption": "每月訂閱健檢（原創流程）",
+        "nodes": [
+          {
+            "title": "匿名清單",
+            "detail": "金額、週期、續約日"
+          },
+          {
+            "title": "換算基準",
+            "detail": "月費×12，年費照原值"
+          },
+          {
+            "title": "找出疑點",
+            "detail": "閒置、重疊、資訊不足"
+          },
+          {
+            "title": "人工決定",
+            "detail": "查合約及資料備份，再處理"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "cost",
+        "text": "不需開放銀行或信用卡權限",
+        "updatedDate": "2026-12-21",
+        "sourceIds": [
+          "free"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "2026-12-21 查核：ChatGPT Free 可免費進行日常文字分析，工具及用量有上限。此例只用短文字，沒有 API 費用，也沒有排程、外部金融連線或自動付款；不保證每個帳號有相同額度。"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "把年度費用算在同一個尺度",
+        "updatedDate": "2026-12-21",
+        "sourceIds": [
+          "manager",
+          "free"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "整理原始資料",
+            "text": "從自己的訂閱管理頁核對金額和週期，手動寫成代號，不貼付款資料。"
+          },
+          {
+            "title": "讓 AI 標出疑點",
+            "text": "要求逐筆換算年費，缺漏標待確認，不能把尚未取消的服務算成已節省。"
+          },
+          {
+            "title": "逐項驗算",
+            "text": "用計算機核對每項及合計，檢查幣別與續約日期，確認同一服務沒有重複計入。"
+          },
+          {
+            "title": "建立人工提醒",
+            "text": "在自己的行事曆記下取消期限，查清備份及違約條件再由本人操作。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "example",
+        "text": "四筆虛構訂閱，算出可檢討的上限",
+        "updatedDate": "2026-12-21",
+        "sourceIds": [
+          "manager"
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可複製 Prompt（全部虛構、新台幣）",
+        "text": "今天是2026-12-21。請把以下訂閱換算成年費，保留月繳/年繳及續約日期。A：月繳150，60天未用，續約2027-01-05；B：年繳1200，每週使用，續約2027-06-01；C：月繳300，功能可能與B重疊，續約2027-01-10；D：費用不明，續約不明。請列年度費用、待檢討原因、缺少資料，分開顯示已知費用與假設取消後可能少付的未來年度金額。不要代我退訂、付款、寄信或登入任何服務。"
+      },
+      {
+        "type": "table",
+        "caption": "人工核算示例（不是實測輸出）",
+        "headers": [
+          "服務",
+          "已知年費",
+          "處理"
+        ],
+        "rows": [
+          [
+            "A",
+            "1,800 元",
+            "查閒置及取消期限"
+          ],
+          [
+            "B",
+            "1,200 元",
+            "暫保留"
+          ],
+          [
+            "C",
+            "3,600 元",
+            "核對是否真的重疊"
+          ],
+          [
+            "D",
+            "未知",
+            "不納入合計"
+          ],
+          [
+            "已知合計",
+            "6,600 元",
+            "A+C 潛在 5,400 元"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A、C 合計 5,400 元是未來完整12個月不再付費的假設上限，不是今年已省下的現金，也不包含違約費、替代工具成本或已支付且不退的金額。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "outcome",
+          "limits"
+        ],
+        "text": "保留證據，再確認取消生效",
+        "updatedDate": "2026-12-21",
+        "sourceIds": [
+          "manager",
+          "controls"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期得到可逐月重查的訂閱清單與提醒日期。退訂前先確認服務依賴、資料匯出及退款條款；公司資料只可交給核准的工具。完成取消後核對服務的確認通知及下一期帳單，才記錄真正結果。本文未操作真實帳號或訂閱。"
+      }
+    ],
+    "sources": [
+      {
+        "id": "manager",
+        "title": "經理人｜取消訂閱太麻煩，只好放著一直扣款？用 AI 抓出隱形訂閱支出",
+        "url": "https://www.managertoday.com.tw/articles/view/73623",
+        "role": "original",
+        "checked": "2026-12-21",
+        "published": "2026-12-18"
+      },
+      {
+        "id": "free",
+        "title": "OpenAI｜ChatGPT Free",
+        "url": "https://chatgpt.com/plans/free/",
+        "role": "official",
+        "checked": "2026-12-21"
+      },
+      {
+        "id": "controls",
+        "title": "OpenAI｜Data controls in ChatGPT",
+        "url": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+        "role": "official",
+        "checked": "2026-12-21"
+      }
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-21",
+        "summary": "首次建立：用 ChatGPT 找出忘了退訂的費用：先算清楚，再決定要不要取消，提供原創案例與人工驗收方法。",
+        "sourceIds": [
+          "manager",
+          "free",
+          "controls"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-21",
+      "score": 91,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "以四筆月繳、年繳及未知費用示範日常支出管理。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "原文及官方免費方案與資料控制支持用途及界線，金額由人工算式驗算。"
+        },
+        "reproducibility": {
+          "score": 18,
+          "reason": "完整輸入、換算方式、人工核對與續約確認步驟，未操作帳號。"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "免費文字用途不需 API，說明額度及實際節省不確定。"
+        },
+        "visual": {
+          "score": 8,
+          "reason": "原生流程圖與五列金額對照具有決策價值，未做整頁渲染。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "從支出疑點到驗算及取消結果，段落清楚而不重複。"
+        }
+      }
+    }
+  },
+  {
     "id": "google-vids-free-clip-reuse",
     "title": "Google Vids 限時免費額度：做一段能重複使用的商品素材",
     "summary": "趁 Google Vids 的限時影片額度，把一張自製商品照片變成短素材。先定義畫面必須保留的物件，生成一段就檢查一次，不因有免費額度而反覆重做整支影片。",

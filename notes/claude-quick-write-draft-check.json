@@ -1,0 +1,272 @@
+{
+  "id": "claude-quick-write-draft-check",
+  "topicKey": "claude-quick-write-draft-check",
+  "title": "Claude Quick Write 語音擬稿：先在空白文件練習，再回覆郵件",
+  "summary": "桌面版 Quick Write 可把口述變成游標所在位置的文字，也能根據需求起草或改寫。先用空白文件測試改口、數字與否定句，核對資料傳送範圍後再用在正式郵件。",
+  "category": "AI 辦公與生產力",
+  "platforms": [
+    "Claude"
+  ],
+  "cost": "免費額度",
+  "difficulty": "入門",
+  "date": "2026-12-21",
+  "updatedDate": "2026-12-21",
+  "originalDate": "2026-12-18",
+  "costChecked": "2026-12-21",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "Quick Write",
+    "語音輸入",
+    "郵件草稿"
+  ],
+  "aliases": [
+    "Claude 快速撰寫",
+    "跨 App 聽寫"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "不要讓第一次測試發生在寄信視窗",
+      "updatedDate": "2026-12-21",
+      "sourceIds": [
+        "orange",
+        "help"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "適合打字較慢或常須修改措辭的工作者。先準備 Claude Desktop 19.28495.0 以上版本、可用網路及麥克風。支援 macOS 14 以上、Windows 與 Linux X11，不支援 Wayland；受管理電腦須遵守 IT 裝置政策。"
+    },
+    {
+      "type": "diagram",
+      "caption": "跨應用擬稿與人工驗收（原創示意）",
+      "nodes": [
+        {
+          "title": "空白文件",
+          "detail": "游標放在安全測試區"
+        },
+        {
+          "title": "選擇快捷鍵",
+          "detail": "聽寫或起草，不混用"
+        },
+        {
+          "title": "檢查文字",
+          "detail": "時間、數量、否定及格式"
+        },
+        {
+          "title": "人工採用",
+          "detail": "確認內容後才貼入或寄送"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "caption": "兩種操作對照",
+      "headers": [
+        "用途",
+        "macOS",
+        "Windows／Linux"
+      ],
+      "rows": [
+        [
+          "聽寫",
+          "右 Command",
+          "右 Ctrl"
+        ],
+        [
+          "請 Claude 起草或改寫（口述）",
+          "右 Command + 右 Option",
+          "右 Ctrl + 右 Shift"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "cost",
+      "text": "免費帳號也可在符合資格時練習",
+      "updatedDate": "2026-12-21",
+      "sourceIds": [
+        "announce",
+        "help",
+        "pricing"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-21 查核：Quick Write 正分批提供 Free、Pro、Max、Ultra 個人方案測試，Free 為0美元，受使用額度限制。起草請求及經 AI 整理的聽寫會計入額度；不是所有帳號或組織均已開放。不要為此練習購買方案。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "先控制輸入及資料權限",
+      "updatedDate": "2026-12-21",
+      "sourceIds": [
+        "help"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "檢查設定",
+          "text": "開 Claude Desktop 的 Settings > Desktop app，找到 Quick write 的 Dictate anywhere；閱讀資料通知再決定是否啟用。macOS 按需要授權麥克風及輔助使用。"
+        },
+        {
+          "title": "先用空白文件",
+          "text": "不要在已填收件人的郵件或即時訊息內測試。把游標放入可輸入文字的空白文件，按住聽寫鍵說話，放開後核對文字。"
+        },
+        {
+          "title": "比較清理選項",
+          "text": "切換 Clean up dictation，對照原話與清理版；若要改寫，以起草快捷鍵說出需求，先用假資料。"
+        },
+        {
+          "title": "收緊權限",
+          "text": "設定不允許輸入的應用清單；若要求讀取視窗文字，先拒絕非必要存取。測試完可關閉 Dictate anywhere。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "example",
+      "text": "用改口與否定句測試擬稿",
+      "updatedDate": "2026-12-21",
+      "sourceIds": [
+        "help",
+        "announce"
+      ]
+    },
+    {
+      "type": "code",
+      "label": "口述測試（虛構）",
+      "text": "週三下午兩點，改成三點。器材清單只有三份，不是十三份。請不要確認訂單，我們要先等主管核對。"
+    },
+    {
+      "type": "table",
+      "caption": "驗收項目（人工設計、非實測）",
+      "headers": [
+        "測試",
+        "應保留的意思",
+        "退回條件"
+      ],
+      "rows": [
+        [
+          "時間",
+          "週三15時",
+          "保留14時或改錯日期"
+        ],
+        [
+          "數量",
+          "3份",
+          "寫成13份"
+        ],
+        [
+          "否定",
+          "尚未確認訂單",
+          "改成已確認"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "若用起草模式，另說：請把以上內容整理成三句簡潔的內部訊息，保留尚未確認，不要新增姓名、日期或承諾。若選取原有文字要求改寫，替換可能移除連結、粗體等格式，先在副本比較。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "outcome",
+        "limits"
+      ],
+      "text": "沒截圖不代表沒有資料傳送",
+      "updatedDate": "2026-12-21",
+      "sourceIds": [
+        "help",
+        "orange"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期得到可人工核對的短文草稿。官方說明按住快捷鍵期間音訊會傳送（可能包括旁人聲音），音訊不儲存，但經整理的聽寫或起草請求及相關文字可能保存；刪除清單後亦可能有有限期間的紀錄。選取的文字或經允許的視窗內容可能被送出。不要在密碼、機密、客戶紀錄或旁人不知情時使用。本文未實際操作 Quick Write。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "orange",
+      "title": "TechOrange｜Claude 新增跨 App 語音擬稿功能",
+      "url": "https://techorange.com/2026/12/18/claude-voice-quick-write-cross-app/",
+      "role": "original",
+      "checked": "2026-12-21",
+      "published": "2026-12-18"
+    },
+    {
+      "id": "announce",
+      "title": "Anthropic｜Talk instead of type with Claude in more apps and languages",
+      "url": "https://claude.com/resources/articles/talk-instead-of-type",
+      "role": "official",
+      "checked": "2026-12-21",
+      "published": "2026-12-17"
+    },
+    {
+      "id": "help",
+      "title": "Claude Help｜Use quick write in Claude Desktop",
+      "url": "https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop",
+      "role": "official",
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "pricing",
+      "title": "Claude｜Plans & pricing",
+      "url": "https://claude.com/pricing",
+      "role": "official",
+      "checked": "2026-12-21"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-21",
+      "summary": "首次建立：Claude Quick Write 語音擬稿：先在空白文件練習，再回覆郵件，提供原創案例與人工驗收方法。",
+      "sourceIds": [
+        "orange",
+        "announce",
+        "help",
+        "pricing"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-21",
+    "score": 91,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "聚焦口述改口、數字與否定句的郵件擬稿實務。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "已讀原報導及官方功能、版本、權限、保存與價格資料。"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "提供兩種操作快捷鍵、空白文件練習和可驗收的三項測試。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "明確 Free 資格、分批開放及額度，無付費 API。"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "原生流程與快捷鍵、錯誤對照表可直接用於驗收，未渲染整頁。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "先建立安全測試環境，再說明工具、案例和限制。"
+      }
+    }
+  }
+}

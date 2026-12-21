@@ -1,0 +1,250 @@
+{
+  "id": "chatgpt-subscription-expense-audit",
+  "topicKey": "chatgpt-subscription-expense-audit",
+  "title": "用 ChatGPT 找出忘了退訂的費用：先算清楚，再決定要不要取消",
+  "summary": "把零散的訂閱支出整理成同一張匿名清單，讓 AI 找出可能閒置與功能重疊的項目，並把月費、年費換成相同基準。先以虛構資料練習，核對合約及續約日後才由本人決定是否停用。",
+  "category": "AI 生活與學習",
+  "platforms": [
+    "ChatGPT"
+  ],
+  "cost": "免費額度",
+  "difficulty": "入門",
+  "date": "2026-12-21",
+  "updatedDate": "2026-12-21",
+  "originalDate": "2026-12-18",
+  "costChecked": "2026-12-21",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "訂閱盤點",
+    "費用核對",
+    "續約提醒"
+  ],
+  "aliases": [
+    "懶惰租金",
+    "AI 訂閱健檢"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "把帳單變成待確認清單，而不是退訂指令",
+      "updatedDate": "2026-12-21",
+      "sourceIds": [
+        "manager",
+        "controls"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "平常很少使用的軟體，不代表一定該退訂：可能仍有合約、共用帳號或重要資料。先準備服務代號、月繳或年繳金額、最近使用狀態、下一次續約日和必要性。只用自己手動整理的匿名文字，不上傳銀行明細、卡號或客戶資料。"
+    },
+    {
+      "type": "diagram",
+      "caption": "每月訂閱健檢（原創流程）",
+      "nodes": [
+        {
+          "title": "匿名清單",
+          "detail": "金額、週期、續約日"
+        },
+        {
+          "title": "換算基準",
+          "detail": "月費×12，年費照原值"
+        },
+        {
+          "title": "找出疑點",
+          "detail": "閒置、重疊、資訊不足"
+        },
+        {
+          "title": "人工決定",
+          "detail": "查合約及資料備份，再處理"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "cost",
+      "text": "不需開放銀行或信用卡權限",
+      "updatedDate": "2026-12-21",
+      "sourceIds": [
+        "free"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-21 查核：ChatGPT Free 可免費進行日常文字分析，工具及用量有上限。此例只用短文字，沒有 API 費用，也沒有排程、外部金融連線或自動付款；不保證每個帳號有相同額度。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "把年度費用算在同一個尺度",
+      "updatedDate": "2026-12-21",
+      "sourceIds": [
+        "manager",
+        "free"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "整理原始資料",
+          "text": "從自己的訂閱管理頁核對金額和週期，手動寫成代號，不貼付款資料。"
+        },
+        {
+          "title": "讓 AI 標出疑點",
+          "text": "要求逐筆換算年費，缺漏標待確認，不能把尚未取消的服務算成已節省。"
+        },
+        {
+          "title": "逐項驗算",
+          "text": "用計算機核對每項及合計，檢查幣別與續約日期，確認同一服務沒有重複計入。"
+        },
+        {
+          "title": "建立人工提醒",
+          "text": "在自己的行事曆記下取消期限，查清備份及違約條件再由本人操作。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "example",
+      "text": "四筆虛構訂閱，算出可檢討的上限",
+      "updatedDate": "2026-12-21",
+      "sourceIds": [
+        "manager"
+      ]
+    },
+    {
+      "type": "code",
+      "label": "可複製 Prompt（全部虛構、新台幣）",
+      "text": "今天是2026-12-21。請把以下訂閱換算成年費，保留月繳/年繳及續約日期。A：月繳150，60天未用，續約2027-01-05；B：年繳1200，每週使用，續約2027-06-01；C：月繳300，功能可能與B重疊，續約2027-01-10；D：費用不明，續約不明。請列年度費用、待檢討原因、缺少資料，分開顯示已知費用與假設取消後可能少付的未來年度金額。不要代我退訂、付款、寄信或登入任何服務。"
+    },
+    {
+      "type": "table",
+      "caption": "人工核算示例（不是實測輸出）",
+      "headers": [
+        "服務",
+        "已知年費",
+        "處理"
+      ],
+      "rows": [
+        [
+          "A",
+          "1,800 元",
+          "查閒置及取消期限"
+        ],
+        [
+          "B",
+          "1,200 元",
+          "暫保留"
+        ],
+        [
+          "C",
+          "3,600 元",
+          "核對是否真的重疊"
+        ],
+        [
+          "D",
+          "未知",
+          "不納入合計"
+        ],
+        [
+          "已知合計",
+          "6,600 元",
+          "A+C 潛在 5,400 元"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A、C 合計 5,400 元是未來完整12個月不再付費的假設上限，不是今年已省下的現金，也不包含違約費、替代工具成本或已支付且不退的金額。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "outcome",
+        "limits"
+      ],
+      "text": "保留證據，再確認取消生效",
+      "updatedDate": "2026-12-21",
+      "sourceIds": [
+        "manager",
+        "controls"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期得到可逐月重查的訂閱清單與提醒日期。退訂前先確認服務依賴、資料匯出及退款條款；公司資料只可交給核准的工具。完成取消後核對服務的確認通知及下一期帳單，才記錄真正結果。本文未操作真實帳號或訂閱。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "manager",
+      "title": "經理人｜取消訂閱太麻煩，只好放著一直扣款？用 AI 抓出隱形訂閱支出",
+      "url": "https://www.managertoday.com.tw/articles/view/73623",
+      "role": "original",
+      "checked": "2026-12-21",
+      "published": "2026-12-18"
+    },
+    {
+      "id": "free",
+      "title": "OpenAI｜ChatGPT Free",
+      "url": "https://chatgpt.com/plans/free/",
+      "role": "official",
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "controls",
+      "title": "OpenAI｜Data controls in ChatGPT",
+      "url": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+      "role": "official",
+      "checked": "2026-12-21"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-21",
+      "summary": "首次建立：用 ChatGPT 找出忘了退訂的費用：先算清楚，再決定要不要取消，提供原創案例與人工驗收方法。",
+      "sourceIds": [
+        "manager",
+        "free",
+        "controls"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-21",
+    "score": 91,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "以四筆月繳、年繳及未知費用示範日常支出管理。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "原文及官方免費方案與資料控制支持用途及界線，金額由人工算式驗算。"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "完整輸入、換算方式、人工核對與續約確認步驟，未操作帳號。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "免費文字用途不需 API，說明額度及實際節省不確定。"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "原生流程圖與五列金額對照具有決策價值，未做整頁渲染。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "從支出疑點到驗算及取消結果，段落清楚而不重複。"
+      }
+    }
+  }
+}
