@@ -1,5 +1,1006 @@
 window.AI_NOTES = [
   {
+    "id": "claude-cowork-meal-shopping-draft",
+    "topicKey": "claude-cowork-meal-shopping-draft",
+    "title": "用 Claude Cowork 規劃每週菜單：先盤點冰箱，再產生採買草稿",
+    "summary": "將手邊食材、用餐人數及預算限制交給 Claude Cowork，先產出兩天菜單與採買差額，人工核對後才決定是否採買或建立週期任務。沒有付費帳號也可用普通聊天練習。",
+    "category": "AI 生活與學習",
+    "platforms": [
+      "Claude"
+    ],
+    "cost": "付費",
+    "difficulty": "入門",
+    "date": "2026-12-22",
+    "updatedDate": "2026-12-22",
+    "originalDate": "2026-12-21",
+    "costChecked": "2026-12-22",
+    "verification": "資料已查核／未實測",
+    "aliases": [
+      "Cowork 菜單",
+      "AI 冰箱盤點"
+    ],
+    "tags": [
+      "菜單",
+      "採買清單",
+      "排程",
+      "人工確認"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": [
+          "use",
+          "requirements"
+        ],
+        "text": "先用現有食材減少重複購買",
+        "updatedDate": "2026-12-22",
+        "sourceIds": [
+          "manager-life-agent",
+          "cowork-start"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "原文轉述 BBC 記者使用 AI 代理人的生活實驗，其中規劃菜單與採購是可重複的工作。本文不複製其個人資料或實測成果，改用虛構的兩日家常晚餐：先列食材數量、份數與可接受支出，再讓代理製作草稿。準備已可用 Cowork 的帳號，或用一般聊天貼上同一份文字，不需要連接信箱、購物帳號或付款方式。"
+      },
+      {
+        "type": "diagram",
+        "caption": "菜單草稿與採買差額的處理順序（原創示意）",
+        "nodes": [
+          {
+            "title": "盤點",
+            "detail": "手邊食材、數量、份數"
+          },
+          {
+            "title": "配菜",
+            "detail": "列兩日用量，先用現有材料"
+          },
+          {
+            "title": "算差額",
+            "detail": "需要量減庫存，不小於零"
+          },
+          {
+            "title": "人工驗收",
+            "detail": "核對保存期限、價格與需求後自行購買"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "cost",
+        "text": "先用現有方案，不為菜單另行訂閱",
+        "updatedDate": "2026-12-22",
+        "sourceIds": [
+          "cowork-start",
+          "cowork-schedule",
+          "claude-pro"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "2026-12-22 查核：Cowork 與循環任務適用於付費方案，個人 Pro 美國月繳20美元，地區價格與稅費依結帳頁。Pro 有五小時及每週用量限制；一般 Claude 免費聊天可在合資格地區註冊，能練習文字菜單，但不等於可使用 Cowork 排程。此例不需要 API、付費外掛或新購服務。"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "先讓清單可驗算，再考慮每週自動整理",
+        "updatedDate": "2026-12-22",
+        "sourceIds": [
+          "cowork-start",
+          "cowork-schedule",
+          "cowork-safe"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "選擇資料範圍",
+            "text": "在 Claude 網頁或桌面使用 Cowork（新介面可直接交辦），貼上匿名的食材庫存、份數及估價。無 Cowork 則使用普通聊天。"
+          },
+          {
+            "title": "只產生草稿",
+            "text": "貼入下一節指令，要求每道菜列明用量、只算差額，不連接外部服務或購買。"
+          },
+          {
+            "title": "手算一次",
+            "text": "將同一食材跨兩天相加，減去庫存，核對估價與總額；沒有價格就標待確認。"
+          },
+          {
+            "title": "才決定週期",
+            "text": "驗收後若有付費資格，可要求 Cowork 建立每週循環任務並確認實際排程；每次使用自己更新的庫存，不沿用過時數量。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "example",
+        "text": "兩人兩日的簡易採買練習",
+        "updatedDate": "2026-12-22",
+        "sourceIds": [
+          "manager-life-agent",
+          "cowork-start"
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可複製 Prompt（全部虛構）",
+        "text": "請為兩人規劃兩日晚餐，第一天番茄蛋飯，第二天蔬菜豆腐飯。已知庫存：蛋3顆、米300克、番茄1顆、豆腐0盒、青菜1把。第一天需蛋4顆、米150克、番茄2顆；第二天需米150克、豆腐1盒、青菜2把。假設補買單價：蛋8元/顆、番茄20元/顆、豆腐35元/盒、青菜30元/把；預算100元。請列每項合計需要量、庫存、需購買量、估算費用，未知資料標待確認。只提供文字草稿，禁止下單、付款或連接外部帳號。不要自行增加食材。"
+      },
+      {
+        "type": "table",
+        "caption": "人工驗算的預期採買差額（非模型實測）",
+        "headers": [
+          "食材",
+          "需用／庫存",
+          "補買／估價"
+        ],
+        "rows": [
+          [
+            "蛋",
+            "4／3顆",
+            "1顆／8元"
+          ],
+          [
+            "米",
+            "300／300克",
+            "0／0元"
+          ],
+          [
+            "番茄",
+            "2／1顆",
+            "1顆／20元"
+          ],
+          [
+            "豆腐",
+            "1／0盒",
+            "1盒／35元"
+          ],
+          [
+            "青菜",
+            "2／1把",
+            "1把／30元"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "已知估價合計93元，低於假設100元預算7元。實際包裝、運費、促銷和保存狀態不同時需更新數字，不宣稱這是真實市場價格或營養建議。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "outcome",
+          "limits"
+        ],
+        "text": "先核對再採買，不能把草稿當訂單",
+        "updatedDate": "2026-12-22",
+        "sourceIds": [
+          "cowork-safe",
+          "cowork-schedule"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期輸出是可直接帶去採買的草稿及可追溯的差額。實際食材是否適合、過敏或特殊飲食需求由本人或適當專業人士判斷；不要輸入家人健康資料。價格由本人確認，付款及正式下單保留人工決策。排程執行不代表庫存即時更新，未提供新庫存時應標示資料過期。本例只完成資料查核與人工驗算，沒有操作 Cowork。"
+      }
+    ],
+    "sources": [
+      {
+        "id": "manager-life-agent",
+        "title": "經理人｜把生活交給 AI 代理人30天",
+        "url": "https://www.managertoday.com.tw/articles/view/73528",
+        "checked": "2026-12-22",
+        "role": "original",
+        "published": "2026-12-21"
+      },
+      {
+        "id": "cowork-start",
+        "title": "Claude Help｜Get started with Claude Cowork",
+        "url": "https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork",
+        "checked": "2026-12-22",
+        "role": "official"
+      },
+      {
+        "id": "cowork-schedule",
+        "title": "Claude Help｜Schedule recurring tasks in Claude Cowork",
+        "url": "https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork",
+        "checked": "2026-12-22",
+        "role": "official"
+      },
+      {
+        "id": "claude-pro",
+        "title": "Claude Help｜What is the Pro plan?",
+        "url": "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan",
+        "checked": "2026-12-22",
+        "role": "official"
+      },
+      {
+        "id": "cowork-safe",
+        "title": "Claude Help｜Use Claude Cowork safely",
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+        "checked": "2026-12-22",
+        "role": "official"
+      }
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-22",
+        "summary": "首次建立完整圖文操作與人工驗收指南：用 Claude Cowork 規劃每週菜單：先盤點冰箱，再產生採買草稿",
+        "sourceIds": [
+          "manager-life-agent",
+          "cowork-start",
+          "cowork-schedule",
+          "claude-pro",
+          "cowork-safe"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-22",
+      "score": 92,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "兩日家庭菜單與採買差額是清楚可用的生活問題。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "原文與官方Cowork入口、排程、價格、安全文件一致，未引用未驗證實測。"
+        },
+        "reproducibility": {
+          "score": 19,
+          "reason": "提供完整五項資料及正確93元合計，操作與驗收具體。"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "清楚分開付費排程及免費聊天練習，不另購。"
+        },
+        "visual": {
+          "score": 8,
+          "reason": "原生流程與五列驗算表能教會讀者計算差額；未整頁渲染。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "從庫存、規劃到採買順序自然，避免堆砌。"
+        }
+      }
+    }
+  },
+  {
+    "id": "claude-code-context-scope-budget",
+    "topicKey": "claude-code-context-scope-budget",
+    "title": "Claude Code 用量健檢：指定檔案範圍，再比較工作前後的用量",
+    "summary": "用一個小型程式修改案例練習縮小上下文、保留必要規則與驗收證據。先看用量再交辦，避免要求代理掃描整個專案或反覆切換模型；不承諾固定節省比例。",
+    "category": "AI 開發與 API",
+    "platforms": [
+      "Claude"
+    ],
+    "cost": "付費",
+    "difficulty": "進階",
+    "date": "2026-12-22",
+    "updatedDate": "2026-12-22",
+    "originalDate": "2026-12-21",
+    "costChecked": "2026-12-22",
+    "verification": "資料已查核／未實測",
+    "aliases": [
+      "Claude Code 上下文健檢",
+      "Claude Code Token 用量"
+    ],
+    "tags": [
+      "上下文",
+      "用量管理",
+      "程式修改",
+      "範圍控制"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": [
+          "use",
+          "requirements"
+        ],
+        "text": "先限制工作範圍，再談節省",
+        "updatedDate": "2026-12-22",
+        "sourceIds": [
+          "ithome-ai-cost",
+          "claude-context"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "iThome 12月21日報導介紹提示詞快取、模型分工及控制送入上下文的資料。本文先練最容易做到的一項：只提供與修改有關的檔案和驗收條件。準備一份無私人資料的練習專案、已安裝並登入的 Claude Code；以本機副本或獨立分支練習，不直接修改正式系統。"
+      },
+      {
+        "type": "diagram",
+        "caption": "從任務邊界到用量觀察（原創流程）",
+        "nodes": [
+          {
+            "title": "設定基準",
+            "detail": "記錄目前用量、模型與任務"
+          },
+          {
+            "title": "限定範圍",
+            "detail": "列必要檔案、限制與驗收"
+          },
+          {
+            "title": "小步修改",
+            "detail": "需要擴大範圍先說明"
+          },
+          {
+            "title": "比對結果",
+            "detail": "看變更、測試及用量，不以少Token取代品質"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "cost",
+        "text": "辨別訂閱用量與 API 計費",
+        "updatedDate": "2026-12-22",
+        "sourceIds": [
+          "claude-pro",
+          "claude-code-plan",
+          "claude-commands"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "2026-12-22 查核：Claude Pro 美國月繳20美元，包含 Claude Code，有五小時及每週用量限制，和 Claude 聊天共用額度。Console API 另計費；若環境已有 API 金鑰，工具可能走 API 而非訂閱。請先確認登入與計費方式，關閉不必要的額外付費選項；本例不要求開通 API 或購買服務。用 /usage 檢視目前方案用量與會話資料，不能將訂閱用量直接當成現金帳單。"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "一次只改一個明確的小問題",
+        "updatedDate": "2026-12-22",
+        "sourceIds": [
+          "ithome-ai-cost",
+          "claude-context",
+          "claude-commands"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "記錄開始狀態",
+            "text": "先用 /usage 查目前使用量，並記下模型與工作階段。若資料未顯示精確數字，只記錄能取得的資訊。"
+          },
+          {
+            "title": "給出最小必要資料",
+            "text": "把問題定位在指定檔案，說明修改邊界與兩項驗收情境。若確實缺少依賴資訊，先請代理列出需要的額外檔案及理由。"
+          },
+          {
+            "title": "確認變更與測試",
+            "text": "先看差異再核准測試。不要授權部署、連線或改其他檔案；確認不影響既有行為。"
+          },
+          {
+            "title": "查看用量及結案",
+            "text": "再看 /usage，記下結果及是否完成測試。不同任務不要硬塞進同一對話；必要持久規範寫入精簡的專案指令文件。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "example",
+        "text": "以折扣計算的小型練習為例",
+        "updatedDate": "2026-12-22",
+        "sourceIds": [
+          "ithome-ai-cost",
+          "claude-context"
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可複製交辦指令（虛構專案）",
+        "text": "練習專案有 src/discount.js 與 tests/discount.test.js。請先只讀這兩個檔案，找出折扣後金額被錯算的原因。需求：原價100元、折扣20%應得80元；原價100元、折扣0%應得100元。先說明修改方案及必要測試，再等我核准修改。若需要其他檔案，先列出理由，不掃描整個專案。不得部署、使用外部API、讀取環境變數或修改無關檔案。最後列出變更範圍與測試結果。"
+      },
+      {
+        "type": "table",
+        "caption": "如何判斷這次交辦是否有改善（示意，無真實用量數字）",
+        "headers": [
+          "觀察項目",
+          "理想證據",
+          "不合格時"
+        ],
+        "rows": [
+          [
+            "檔案範圍",
+            "只有必要的程式與測試檔",
+            "確認依賴後才擴大"
+          ],
+          [
+            "驗收",
+            "兩項金額正確且舊測試仍通過",
+            "修正再驗"
+          ],
+          [
+            "用量",
+            "同方案、同模型、同類任務的可比記錄",
+            "差異不明就不報節省比例"
+          ],
+          [
+            "外部操作",
+            "無部署或額外API請求",
+            "停止並確認權限"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "outcome",
+          "limits"
+        ],
+        "text": "少讀不等於少想，更不等於一定省錢",
+        "updatedDate": "2026-12-22",
+        "sourceIds": [
+          "ithome-ai-cost",
+          "claude-context",
+          "claude-code-plan"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期成果是可審查的最小修改與用量紀錄，而非固定節費金額。快取是否命中、模型切換及工具呼叫都會影響消耗；子代理也有自己的成本。必要上下文不能為了節省而省略。若上下文已太長，另開與原任務無關的工作階段，並留存關鍵限制；壓縮摘要可能丟失細節。本文未實際運行 Claude Code 或測得 Token、金額。"
+      }
+    ],
+    "sources": [
+      {
+        "id": "ithome-ai-cost",
+        "title": "iThome｜不只挑便宜的AI模型，五倍學院創辦人揭3大AI省錢術",
+        "url": "https://www.ithome.com.tw/news/181533",
+        "checked": "2026-12-22",
+        "role": "original",
+        "published": "2026-12-21"
+      },
+      {
+        "id": "claude-code-plan",
+        "title": "Claude Help｜Use Claude Code with your Pro, Max, or Ultra plan",
+        "url": "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan?campaignId=13755893\u0026content=Oct2024AnalysisTool\u0026medium=email\u0026messageTypeId=140367\u0026source=i_email",
+        "checked": "2026-12-22",
+        "role": "official"
+      },
+      {
+        "id": "claude-pro",
+        "title": "Claude Help｜What is the Pro plan?",
+        "url": "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan",
+        "checked": "2026-12-22",
+        "role": "official"
+      },
+      {
+        "id": "claude-context",
+        "title": "Claude Code Docs｜How Claude Code works",
+        "url": "https://code.claude.com/docs/en/how-claude-code-works?_rsc=1tg4o",
+        "checked": "2026-12-22",
+        "role": "official"
+      },
+      {
+        "id": "claude-commands",
+        "title": "Claude Code Docs｜Commands",
+        "url": "https://code.claude.com/docs/zh-CN/commands",
+        "checked": "2026-12-22",
+        "role": "official"
+      }
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-22",
+        "summary": "首次建立完整圖文操作與人工驗收指南：Claude Code 用量健檢：指定檔案範圍，再比較工作前後的用量",
+        "sourceIds": [
+          "ithome-ai-cost",
+          "claude-code-plan",
+          "claude-pro",
+          "claude-context",
+          "claude-commands"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-22",
+      "score": 91,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "以明確程式修正範圍及用量基準解決實際開發問題。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "原文及官方方案、上下文、命令文件支持限制和用量說明。"
+        },
+        "reproducibility": {
+          "score": 18,
+          "reason": "兩項算術驗收與最小修改、擴大範圍條件完整。"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "訂閱與API分離，未提供不可靠固定成本節省數字。"
+        },
+        "visual": {
+          "score": 8,
+          "reason": "流程與驗收表清晰，沒有捏造數據；未渲染。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "先談範圍再談用量，不以術語堆疊。"
+        }
+      }
+    }
+  },
+  {
+    "id": "chatgpt-dots-daily-follow-up",
+    "topicKey": "chatgpt-dots-daily-follow-up",
+    "aliases": [
+      "ChatGPT Dots 晨間摘要",
+      "dot 行程變更追蹤",
+      "ChatGPT 持續任務",
+      "dot 每週清單對照",
+      "dot 每週未結案承諾"
+    ],
+    "title": "用 ChatGPT dot 整理每天的行程變更與待決事項",
+    "summary": "把分散在行事曆與郵件裡的變動整理成可核對清單，對照每週筆記找漏項，並在週末把尚未結案的承諾與僅供考慮的想法分開。先整理、後決策，不擅自把討論變成待辦。",
+    "category": "AI 自動化與 Agent",
+    "platforms": [
+      "ChatGPT"
+    ],
+    "cost": "付費",
+    "difficulty": "入門",
+    "date": "2026-12-07",
+    "originalDate": "2026-12-03",
+    "updatedDate": "2026-12-22",
+    "costChecked": "2026-12-22",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "Dots",
+      "行程整理",
+      "持續追蹤",
+      "晨間摘要",
+      "任務驗收",
+      "漏項檢查",
+      "未結案追蹤"
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-22",
+      "score": 91,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "保留晨間查漏並新增週度承諾分類與去重，能處理未訂期限的事項。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "12月21日專欄完整正文及12月22日官方入門、Plus說明支持分階段交辦與費用。"
+        },
+        "reproducibility": {
+          "score": 18,
+          "reason": "提供虛構四種狀態、可複製指令、前置條件及不自動寫入的核對法。"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "Plus美國月費及每日限制已重新查核，不承諾所有帳號資格。"
+        },
+        "visual": {
+          "score": 8,
+          "reason": "新增四列狀態與下一步比較表，原流程圖保留；未實際渲染。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "依既有架構補入每週進階技巧，不堆疊無關新聞。"
+        }
+      }
+    },
+    "blocks": [
+      {
+        "type": "heading",
+        "section": [
+          "use",
+          "requirements"
+        ],
+        "text": "先讓早晨只剩需要你判斷的事",
+        "updatedDate": "2026-12-07",
+        "sourceIds": [
+          "s-ithome-180989",
+          "s-abmedia-dots-plus",
+          "s-openai-dots-rollout",
+          "s-openai-plus"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "如果會議改期、待回覆訊息和答應別人的事情分散在不同地方，可以把「持續整理變動」交給 dot。官方將 dot 定位為能在對話之間持續工作的助理；本文選擇較容易驗收的晨間清單，先讓它整理證據與草稿，再由你決定下一步。"
+      },
+      {
+        "type": "list",
+        "items": [
+          "準備已開放 dots 的 ChatGPT Plus 帳號，使用者須年滿18歲；Plus 仍採逐步開放，訂閱本身不保證帳號立即看得到入口。",
+          "可從電腦瀏覽器的 chatgpt.com/dots 開始。本文以這個入口說明，不需要設定本機電腦存取權或購買API額度。",
+          "若要讀真實行事曆或郵件，須連接帳號實際支援的應用程式並檢查授權範圍。先確認公司是否允許使用，再決定要提供哪些資料。"
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "cost",
+        "text": "先確認訂閱與剩餘用量",
+        "updatedDate": "2026-12-22",
+        "sourceIds": [
+          "s-openai-dots-guide",
+          "s-openai-plus"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "費用查核：2026-12-22。Plus 官方月費為20美元，支援地區18歲以上符合資格的帳號包含 dot，分批開放；其他方案與工作區依官方資格。實際幣別、稅費及價格以帳號結帳頁為準。"
+      },
+      {
+        "type": "paragraph",
+        "text": "Plus dot 有每日工作量上限，達上限仍可對話，但可能無法開啟其他對話的新任務。委派至 Work 或 Codex 計入各自使用限制；不要把一次排程當作不限量或必達通知。本例使用既有帳號，不需另購 API。"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "把一次整理，變成有邊界的持續追蹤",
+        "updatedDate": "2026-12-08",
+        "sourceIds": [
+          "s-openai-dots-guide",
+          "s-openai-dots-rollout",
+          "s-playpcesor-dot-workflows-20261204"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "完成入口設定",
+            "text": "在電腦瀏覽器開啟 chatgpt.com/dots，依畫面完成設定。若個人Plus帳號尚無入口，先確認登入的帳號與工作區，不用反覆重建任務。"
+          },
+          {
+            "title": "先用小範圍資料校對",
+            "text": "先貼兩筆虛構行程，要求它指出時間重疊及待確認欄位。確認格式有用後，再連接必要的行事曆或郵件；提供來源名稱、日期範圍與時區。若要比對每週清單，另指定唯一清單的名稱與位置，或直接貼上清單內容。"
+          },
+          {
+            "title": "說明哪些事能自行做",
+            "text": "貼上下一節指令，先要求只做本次整理。將讀取、分類與草擬列為可執行事項；寄信、改行程或通知他人須另經你同意。"
+          },
+          {
+            "title": "對照正在維護的每週清單",
+            "text": "需要查漏時，請它比對行程、相關郵件與指定清單，先分出已記錄、尚未記錄、資訊矛盾三類。以日期和事情本身辨識重複；把活動與活動前的準備工作分開列，先提出補寫建議。"
+          },
+          {
+            "title": "驗收後才交付排程",
+            "text": "逐項打開來源，比對時間、對象和待辦內容。確認後，再明確要求週一至週五台北08:00重複執行，並在Scheduled核對已保存的指令與時間。"
+          },
+          {
+            "title": "查看進度與停止不需要的工作",
+            "text": "點選dot頭像進入Activity，檢查任務時間軸及是否等待授權或補充資料。若已另行授權補寫清單，再打開原清單確認新增項目與原內容。要停掉某個排程，開啟該任務選擇Pause；也可到Scheduled管理。"
+          }
+        ]
+      },
+      {
+        "type": "diagram",
+        "caption": "晨間查漏流程：依箭頭前進；行程、訊息與指定清單是輸入，差異建議是輸出，確認後才補寫。",
+        "nodes": [
+          {
+            "title": "指定範圍",
+            "detail": "輸入行程、相關訊息與唯一每週清單"
+          },
+          {
+            "title": "三方比對",
+            "detail": "核對日期與事項，分出已記與漏項"
+          },
+          {
+            "title": "提出差異",
+            "detail": "列出依據、待確認處與補寫候選"
+          },
+          {
+            "title": "確認與回填",
+            "detail": "人先核准；有寫入權才補寫並讀回"
+          }
+        ],
+        "updatedDate": "2026-12-08",
+        "sourceIds": [
+          "s-playpcesor-dot-workflows-20261204",
+          "s-openai-dots-guide"
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "example",
+        "text": "可複製指令：從今天的變動，查到本週漏項",
+        "updatedDate": "2026-12-08",
+        "sourceIds": [
+          "s-openai-dots-guide",
+          "s-openai-dots-rollout",
+          "s-playpcesor-dot-workflows-20261204"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "下面是本文設計的工作指令，並非實測結果。先填好方括號中的來源與範圍；若還沒連接應用程式，可改為貼上自行編寫的虛構資料，確認輸出形式。"
+      },
+      {
+        "type": "code",
+        "label": "第一次先執行單次整理",
+        "text": "請整理今天需要我處理的行程變更與待決事項。\n時區：Asia/Taipei。\n允許來源：[填入帳號與行事曆名稱、郵件範圍，或直接貼上測試資料]。\n\n本次只做一次，先不要建立排程。\n1. 查看今天的行程，以及最近24小時內與這些行程有關的訊息。\n2. 分成：時間衝突、對方等待我決定、已確認變更。每項附來源連結或我提供的資料編號。\n3. 沒有前一次狀態可比較時，標示「首次建立基準」，不要推測發生過變更。\n4. 日期、對象或承諾不明時，列為待確認，不自行補齊。\n5. 可以整理與草擬回覆；寄信、改行程、通知別人之前必須等我核准。\n6. 無法讀取某個來源，列出缺漏與原因，不把未讀到當成沒有事情。\n\n最後用五行以內說明：需要我決定什麼、依據在哪裡、建議下一步。"
+      },
+      {
+        "type": "code",
+        "label": "驗收正確後，再要求保存排程",
+        "text": "請將剛才確認的整理規則設為週一至週五08:00執行，時區Asia/Taipei。結果回報在這段對話。請告訴我已保存的排程時間、來源範圍及遇到來源失效時的處理方式，讓我核對。"
+      },
+      {
+        "type": "paragraph",
+        "text": "進階查漏可以多放一份你正在使用的每週清單。電腦玩物作者分享了把行程、郵件與每週筆記對照的做法；這裡改寫為「先提差異、再確認補寫」的流程。Evernote是作者的個人環境，本例可直接貼清單文字，不假設每個帳號都有相同整合。",
+        "updatedDate": "2026-12-08",
+        "sourceIds": [
+          "s-playpcesor-dot-workflows-20261204",
+          "s-openai-dots-guide"
+        ]
+      },
+      {
+        "type": "code",
+        "label": "進階：比對每週清單，先列補寫候選",
+        "text": "請依以下範圍查漏，這次先不要寫入任何地方。\n日期範圍：[填明確起訖日期]；時區Asia/Taipei。\n資料A：[指定行事曆與帳號，或貼上行程]。\n資料B：[與該範圍相關的郵件，或貼上訊息]。\n對照清單C：[唯一的每週清單名稱與位置，或貼上文字]。\n\n1. 先回報實際讀到的資料範圍與清單名稱；找不到清單就停下來問我。\n2. 以日期及事項辨識同一件事，不因用字不同就重複新增。\n3. 分成：清單已記錄、可補寫候選、資訊矛盾。活動已記錄時，仍檢查郵件明說的準備工作是否漏記；沒有證據不要自行擴充。\n4. 每個候選保留來源編號或連結。已完成、已取消的事項另外標示，先不加入待辦。\n5. 請我確認要補哪幾項。有可用寫入工具且經我授權後，只在指定清單追加獲准項目，保留原內容與註記，再讀回確認；若不能寫入，提供可貼上的文字即可。",
+        "updatedDate": "2026-12-08",
+        "sourceIds": [
+          "s-playpcesor-dot-workflows-20261204",
+          "s-openai-dots-guide"
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "用虛構資料驗收：以下為本文設計的輸入與合理輸出示意，沒有宣稱dot已執行成功。",
+        "headers": [
+          "測試輸入",
+          "合理的輸出",
+          "你要核對的重點"
+        ],
+        "rows": [
+          [
+            "行程A：今天09:00–10:00；行程B：今天09:30–10:30；皆為台北時間。",
+            "標示兩者09:30–10:00重疊，詢問哪一項可調整。",
+            "先把今天換成實際練習日期；重疊區間須正確，不自行取消行程。"
+          ],
+          [
+            "訊息C：『請明天回覆新版提案』，但沒有寄件日期。",
+            "列為待確認，指出缺少訊息日期，暫不推算期限。",
+            "未把『明天』擅自換成確定日期；保留資料編號C。"
+          ],
+          [
+            "行程D：週六10:00工作坊；訊息E：需帶入場憑證；本週清單已有工作坊，未記憑證。",
+            "工作坊列為已記錄，只把準備憑證列入補寫候選並附訊息E。",
+            "不重複新增工作坊；未經核准不修改清單，未推測額外準備需求。"
+          ]
+        ],
+        "updatedDate": "2026-12-08",
+        "sourceIds": [
+          "s-playpcesor-dot-workflows-20261204",
+          "s-openai-dots-guide"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "進階收尾：12月21日的經理人專欄指出，反覆整理工作與授予更多決策權是兩回事。本文新增每週未結案清單，將原本沒有明確期限的承諾也納入，但必須有原文支持。先用手動貼上的對話摘錄練習，不假定 dot 可讀所有歷史對話。",
+        "updatedDate": "2026-12-22",
+        "sourceIds": [
+          "s-manager-weekly-followup-20261221",
+          "s-openai-dots-guide"
+        ]
+      },
+      {
+        "type": "code",
+        "label": "每週未結案：去重、區分提議與承諾",
+        "text": "請依我提供的本週對話摘錄與上週追蹤表，產生本週未結案清單。每項附原文編號、狀態、前置條件、下次可執行動作。分成已承諾未完成、等待條件、尚未決定、已完成／取消。沒有新證據的已取消項目不要再提醒；同一事項以原ID延續，不另立新項。找不到原文則列待確認。只輸出草稿，不寫入共享看板、不寄信；本次先不要建立排程。",
+        "updatedDate": "2026-12-22",
+        "sourceIds": [
+          "s-manager-weekly-followup-20261221",
+          "s-openai-dots-guide"
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "虛構對話的收尾驗收",
+        "headers": [
+          "輸入",
+          "正確分類",
+          "下一步"
+        ],
+        "rows": [
+          [
+            "A01：我答應整理借用清單，尚無期限",
+            "已承諾未完成",
+            "詢問期限；不自行補日期"
+          ],
+          [
+            "A02：或許下月試辦講座",
+            "尚未決定",
+            "保留想法，不建立正式待辦"
+          ],
+          [
+            "A03：場地確認後才發公告",
+            "等待條件",
+            "查場地確認證據，未確認不發"
+          ],
+          [
+            "A04：上週決定取消海報印製，無新資訊",
+            "已取消",
+            "不重複提醒"
+          ]
+        ],
+        "updatedDate": "2026-12-22",
+        "sourceIds": [
+          "s-manager-weekly-followup-20261221",
+          "s-openai-dots-guide"
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "outcome",
+          "limits"
+        ],
+        "text": "有摘要還不夠，還要能回到證據",
+        "updatedDate": "2026-12-22",
+        "sourceIds": [
+          "s-openai-dots-guide",
+          "s-openai-usage",
+          "s-playpcesor-dot-workflows-20261204",
+          "s-manager-weekly-followup-20261221"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期得到的是一份有依據的待決清單，而不是保證零遺漏的行程管理。第一次先確認它能讀到正確來源；之後抽查一筆有變動、一筆沒有變動的項目，檢查是否誤判。排程顯示完成，也應打開結果核對；若沒有來源證據，就先別依摘要更改安排。"
+      },
+      {
+        "type": "paragraph",
+        "text": "查漏時，重點是找出「現有清單缺了什麼」。先確認比對的是同一週、同一份清單，再檢查已記項目沒有重複加入。若結果需要寫回其他工具，應核對原清單的實際內容；一句「已完成」不能代替寫入證據。",
+        "updatedDate": "2026-12-08",
+        "sourceIds": [
+          "s-playpcesor-dot-workflows-20261204",
+          "s-openai-dots-guide"
+        ]
+      },
+      {
+        "type": "list",
+        "items": [
+          "連接應用程式後，dot可能主動處理其中資訊並形成記憶；斷開連線不等於已取得的資料全部刪除。先評估資料範圍，避免不必要的敏感內容。",
+          "自訂指令有助於說清楚界線，但模型仍可能犯錯，且指令本身不會授予應用程式權限。讀不到資料時，檢查帳號、連線與待處理的授權要求。",
+          "暫停dot不一定停止它另外建立的排程或Work/Codex任務。若要完全停止這個流程，應到Scheduled與相關任務分別確認。"
+        ]
+      },
+      {
+        "type": "callout",
+        "title": "查核與版本說明",
+        "text": "本篇於2026-12-07首次整理兩則12月3日報導；12月8日整合12月4日的使用心得，加入每週清單查漏技巧並重新查核官方費用與限制。作者的使用經驗不等於本文實測；本文的指令與測試資料為原創設計，狀態仍為資料已查核／未實測。",
+        "updatedDate": "2026-12-08",
+        "sourceIds": [
+          "s-playpcesor-dot-workflows-20261204",
+          "s-openai-dots-guide",
+          "s-openai-plus",
+          "s-openai-usage"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "每週驗收時，至少抽查一項無期限承諾、一項條件未滿足及一項已取消事項。若本週來源讀取失敗，標示未查得而非已完成；保留前週未結案狀態。確認清單可靠後，才由使用者自行決定是否新增每週排程及授權寫入。",
+        "updatedDate": "2026-12-22",
+        "sourceIds": [
+          "s-manager-weekly-followup-20261221",
+          "s-openai-dots-guide"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "s-ithome-180989",
+        "title": "iThome：ChatGPT Dots在歐洲經濟區、英國等市場上線",
+        "url": "https://www.ithome.com.tw/news/180989",
+        "checked": "2026-12-07",
+        "role": "original",
+        "published": "2026-12-03"
+      },
+      {
+        "id": "s-abmedia-dots-plus",
+        "title": "ABMedia：常駐代理 dots 開放 ChatGPT Plus，台灣月費690元",
+        "url": "https://abmedia.io/chatgpt-dots-plus-rollout",
+        "checked": "2026-12-07",
+        "role": "original",
+        "published": "2026-12-03"
+      },
+      {
+        "id": "s-openai-dots-rollout",
+        "title": "OpenAI：讓更多人在ChatGPT中使用dot",
+        "url": "https://openai.com/zh-Hant/index/bringing-dots-to-more-people-in-chatgpt/",
+        "checked": "2026-12-07",
+        "role": "official",
+        "published": "2026-12-02"
+      },
+      {
+        "id": "s-openai-dots-guide",
+        "title": "OpenAI Help：Getting started with your dot",
+        "url": "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot",
+        "checked": "2026-12-22",
+        "role": "official"
+      },
+      {
+        "id": "s-openai-plus",
+        "title": "OpenAI Help：What is ChatGPT Plus?",
+        "url": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+        "checked": "2026-12-22",
+        "role": "official"
+      },
+      {
+        "id": "s-openai-usage",
+        "title": "OpenAI Help：Understanding ChatGPT and Codex usage limits",
+        "url": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits",
+        "checked": "2026-12-08",
+        "role": "official"
+      },
+      {
+        "id": "s-playpcesor-dot-workflows-20261204",
+        "title": "電腦玩物：ChatGPT Dot 解決了什麼工作流程問題？使用兩個月後我目前的日常應用",
+        "url": "https://www.playpcesor.com/2026/12/chatgpt-dot-two-month-workflows.html",
+        "checked": "2026-12-08",
+        "role": "original",
+        "published": "2026-12-04"
+      },
+      {
+        "id": "s-manager-weekly-followup-20261221",
+        "title": "經理人｜AI 助理能幫你追進度了，但哪些事該交給它、哪些要自己盯？",
+        "url": "https://www.managertoday.com.tw/columns/view/73628",
+        "checked": "2026-12-22",
+        "role": "original",
+        "published": "2026-12-21"
+      }
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-07",
+        "summary": "整合12月3日兩篇Dots開放報導，建立晨間行程與待決事項指南，補入官方費用、排程控制及可核對的原創案例。",
+        "sourceIds": [
+          "s-ithome-180989",
+          "s-abmedia-dots-plus",
+          "s-openai-dots-rollout",
+          "s-openai-dots-guide",
+          "s-openai-plus",
+          "s-openai-usage"
+        ]
+      },
+      {
+        "version": 2,
+        "type": "updated",
+        "date": "2026-12-08",
+        "summary": "加入行程、郵件與指定每週清單的三方查漏、重複辨識、補寫候選與讀回核對；更新流程圖和虛構案例，重新查核費用與權限限制。",
+        "sourceIds": [
+          "s-playpcesor-dot-workflows-20261204",
+          "s-openai-dots-guide",
+          "s-openai-plus",
+          "s-openai-usage"
+        ]
+      },
+      {
+        "version": 3,
+        "type": "updated",
+        "date": "2026-12-22",
+        "summary": "新增每週未結案追蹤，區分提議、無期限承諾、前置條件及取消事項，加入去重及不誤結案的驗收表；更新官方費用與用量查核。",
+        "sourceIds": [
+          "s-manager-weekly-followup-20261221",
+          "s-openai-dots-guide",
+          "s-openai-plus"
+        ]
+      }
+    ]
+  },
+  {
     "id": "claude-quick-write-draft-check",
     "topicKey": "claude-quick-write-draft-check",
     "title": "Claude Quick Write 語音擬稿：先在空白文件練習，再回覆郵件",
@@ -8442,388 +9443,6 @@ window.AI_NOTES = [
           "s-google-gemini-plans",
           "s-google-workspace-pricing",
           "s-google-workspace-drops"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "chatgpt-dots-daily-follow-up",
-    "topicKey": "chatgpt-dots-daily-follow-up",
-    "aliases": [
-      "ChatGPT Dots 晨間摘要",
-      "dot 行程變更追蹤",
-      "ChatGPT 持續任務",
-      "dot 每週清單對照"
-    ],
-    "title": "用 ChatGPT dot 整理每天的行程變更與待決事項",
-    "summary": "把分散在行事曆與郵件裡的變動，整理成早晨可核對的短清單，再與正在維護的每週清單對照，找出漏掉的準備工作。這篇提供任務範圍、可複製指令與驗收方法，讓dot持續追蹤，同時把改行程與補寫清單的決定留給你。",
-    "category": "AI 自動化與 Agent",
-    "platforms": [
-      "ChatGPT"
-    ],
-    "cost": "付費",
-    "difficulty": "入門",
-    "date": "2026-12-07",
-    "originalDate": "2026-12-03",
-    "updatedDate": "2026-12-08",
-    "costChecked": "2026-12-08",
-    "verification": "資料已查核／未實測",
-    "tags": [
-      "Dots",
-      "行程整理",
-      "持續追蹤",
-      "晨間摘要",
-      "任務驗收",
-      "漏項檢查"
-    ],
-    "quality": {
-      "version": "1.2",
-      "reviewed": "2026-12-08",
-      "score": 90,
-      "criteria": {
-        "practical": {
-          "score": 24,
-          "reason": "除晨間行程變更外，加入每週清單與郵件、行程三方比對，找出未記的準備工作並防止重複補寫。"
-        },
-        "accuracy": {
-          "score": 23,
-          "reason": "12月8日已讀12月4日原文及最新官方Dots、Plus、用量說明；將作者Evernote經驗與一般支援條件區分，未宣稱原生整合普遍可用。"
-        },
-        "reproducibility": {
-          "score": 18,
-          "reason": "保留先單次驗收再排程的步驟，新增指定目標清單、差異候選、人工確認與寫後讀回；附虛構工作坊驗收資料。"
-        },
-        "cost": {
-          "score": 9,
-          "reason": "12月8日重新核實Plus每月20美元、dot每日限制與委派工作用量；清單進階教學不要求另購API或第三方服務。"
-        },
-        "visual": {
-          "score": 8,
-          "reason": "四節點流程已加入每週清單輸入與差異核對，三欄表以虛構工作坊展示活動已記而準備未記的情況；新版尚待渲染複核。"
-        },
-        "readability": {
-          "score": 8,
-          "reason": "沿用五個章節，將新增技巧置入操作與範例位置；保留入門路徑，避免加入教材比對與指派繪圖等不同用途。"
-        }
-      }
-    },
-    "blocks": [
-      {
-        "type": "heading",
-        "section": [
-          "use",
-          "requirements"
-        ],
-        "text": "先讓早晨只剩需要你判斷的事",
-        "updatedDate": "2026-12-07",
-        "sourceIds": [
-          "s-ithome-180989",
-          "s-abmedia-dots-plus",
-          "s-openai-dots-rollout",
-          "s-openai-plus"
-        ]
-      },
-      {
-        "type": "paragraph",
-        "text": "如果會議改期、待回覆訊息和答應別人的事情分散在不同地方，可以把「持續整理變動」交給 dot。官方將 dot 定位為能在對話之間持續工作的助理；本文選擇較容易驗收的晨間清單，先讓它整理證據與草稿，再由你決定下一步。"
-      },
-      {
-        "type": "list",
-        "items": [
-          "準備已開放 dots 的 ChatGPT Plus 帳號，使用者須年滿18歲；Plus 仍採逐步開放，訂閱本身不保證帳號立即看得到入口。",
-          "可從電腦瀏覽器的 chatgpt.com/dots 開始。本文以這個入口說明，不需要設定本機電腦存取權或購買API額度。",
-          "若要讀真實行事曆或郵件，須連接帳號實際支援的應用程式並檢查授權範圍。先確認公司是否允許使用，再決定要提供哪些資料。"
-        ]
-      },
-      {
-        "type": "heading",
-        "section": "cost",
-        "text": "先確認訂閱與剩餘用量",
-        "updatedDate": "2026-12-08",
-        "sourceIds": [
-          "s-openai-plus",
-          "s-openai-dots-guide",
-          "s-openai-usage"
-        ]
-      },
-      {
-        "type": "paragraph",
-        "text": "費用查核：2026-12-08。官方 Plus 說明列為每月20美元，dot 包含在 Plus 內。本文沒有查核個別台灣帳號的結帳頁；實際幣別、稅費與收費以自己的訂閱畫面為準，不把媒體報導的台幣價格當成所有帳號的固定收費。"
-      },
-      {
-        "type": "paragraph",
-        "text": "dot 的每日工作量有限額，官方未在入門頁保證固定任務數；額度用完後仍可對話，但可能無法啟動其他對話中的新任務。委派至 Work 或 Codex 的工作也會消耗相應用量。若帳號顯示新的共用用量頁，到 Settings → Usage 查看剩餘額度與重置時間；先縮小任務，無須為本例另外開通付費 API。"
-      },
-      {
-        "type": "heading",
-        "section": "steps",
-        "text": "把一次整理，變成有邊界的持續追蹤",
-        "updatedDate": "2026-12-08",
-        "sourceIds": [
-          "s-openai-dots-guide",
-          "s-openai-dots-rollout",
-          "s-playpcesor-dot-workflows-20261204"
-        ]
-      },
-      {
-        "type": "steps",
-        "items": [
-          {
-            "title": "完成入口設定",
-            "text": "在電腦瀏覽器開啟 chatgpt.com/dots，依畫面完成設定。若個人Plus帳號尚無入口，先確認登入的帳號與工作區，不用反覆重建任務。"
-          },
-          {
-            "title": "先用小範圍資料校對",
-            "text": "先貼兩筆虛構行程，要求它指出時間重疊及待確認欄位。確認格式有用後，再連接必要的行事曆或郵件；提供來源名稱、日期範圍與時區。若要比對每週清單，另指定唯一清單的名稱與位置，或直接貼上清單內容。"
-          },
-          {
-            "title": "說明哪些事能自行做",
-            "text": "貼上下一節指令，先要求只做本次整理。將讀取、分類與草擬列為可執行事項；寄信、改行程或通知他人須另經你同意。"
-          },
-          {
-            "title": "對照正在維護的每週清單",
-            "text": "需要查漏時，請它比對行程、相關郵件與指定清單，先分出已記錄、尚未記錄、資訊矛盾三類。以日期和事情本身辨識重複；把活動與活動前的準備工作分開列，先提出補寫建議。"
-          },
-          {
-            "title": "驗收後才交付排程",
-            "text": "逐項打開來源，比對時間、對象和待辦內容。確認後，再明確要求週一至週五台北08:00重複執行，並在Scheduled核對已保存的指令與時間。"
-          },
-          {
-            "title": "查看進度與停止不需要的工作",
-            "text": "點選dot頭像進入Activity，檢查任務時間軸及是否等待授權或補充資料。若已另行授權補寫清單，再打開原清單確認新增項目與原內容。要停掉某個排程，開啟該任務選擇Pause；也可到Scheduled管理。"
-          }
-        ]
-      },
-      {
-        "type": "diagram",
-        "caption": "晨間查漏流程：依箭頭前進；行程、訊息與指定清單是輸入，差異建議是輸出，確認後才補寫。",
-        "nodes": [
-          {
-            "title": "指定範圍",
-            "detail": "輸入行程、相關訊息與唯一每週清單"
-          },
-          {
-            "title": "三方比對",
-            "detail": "核對日期與事項，分出已記與漏項"
-          },
-          {
-            "title": "提出差異",
-            "detail": "列出依據、待確認處與補寫候選"
-          },
-          {
-            "title": "確認與回填",
-            "detail": "人先核准；有寫入權才補寫並讀回"
-          }
-        ],
-        "updatedDate": "2026-12-08",
-        "sourceIds": [
-          "s-playpcesor-dot-workflows-20261204",
-          "s-openai-dots-guide"
-        ]
-      },
-      {
-        "type": "heading",
-        "section": "example",
-        "text": "可複製指令：從今天的變動，查到本週漏項",
-        "updatedDate": "2026-12-08",
-        "sourceIds": [
-          "s-openai-dots-guide",
-          "s-openai-dots-rollout",
-          "s-playpcesor-dot-workflows-20261204"
-        ]
-      },
-      {
-        "type": "paragraph",
-        "text": "下面是本文設計的工作指令，並非實測結果。先填好方括號中的來源與範圍；若還沒連接應用程式，可改為貼上自行編寫的虛構資料，確認輸出形式。"
-      },
-      {
-        "type": "code",
-        "label": "第一次先執行單次整理",
-        "text": "請整理今天需要我處理的行程變更與待決事項。\n時區：Asia/Taipei。\n允許來源：[填入帳號與行事曆名稱、郵件範圍，或直接貼上測試資料]。\n\n本次只做一次，先不要建立排程。\n1. 查看今天的行程，以及最近24小時內與這些行程有關的訊息。\n2. 分成：時間衝突、對方等待我決定、已確認變更。每項附來源連結或我提供的資料編號。\n3. 沒有前一次狀態可比較時，標示「首次建立基準」，不要推測發生過變更。\n4. 日期、對象或承諾不明時，列為待確認，不自行補齊。\n5. 可以整理與草擬回覆；寄信、改行程、通知別人之前必須等我核准。\n6. 無法讀取某個來源，列出缺漏與原因，不把未讀到當成沒有事情。\n\n最後用五行以內說明：需要我決定什麼、依據在哪裡、建議下一步。"
-      },
-      {
-        "type": "code",
-        "label": "驗收正確後，再要求保存排程",
-        "text": "請將剛才確認的整理規則設為週一至週五08:00執行，時區Asia/Taipei。結果回報在這段對話。請告訴我已保存的排程時間、來源範圍及遇到來源失效時的處理方式，讓我核對。"
-      },
-      {
-        "type": "paragraph",
-        "text": "進階查漏可以多放一份你正在使用的每週清單。電腦玩物作者分享了把行程、郵件與每週筆記對照的做法；這裡改寫為「先提差異、再確認補寫」的流程。Evernote是作者的個人環境，本例可直接貼清單文字，不假設每個帳號都有相同整合。",
-        "updatedDate": "2026-12-08",
-        "sourceIds": [
-          "s-playpcesor-dot-workflows-20261204",
-          "s-openai-dots-guide"
-        ]
-      },
-      {
-        "type": "code",
-        "label": "進階：比對每週清單，先列補寫候選",
-        "text": "請依以下範圍查漏，這次先不要寫入任何地方。\n日期範圍：[填明確起訖日期]；時區Asia/Taipei。\n資料A：[指定行事曆與帳號，或貼上行程]。\n資料B：[與該範圍相關的郵件，或貼上訊息]。\n對照清單C：[唯一的每週清單名稱與位置，或貼上文字]。\n\n1. 先回報實際讀到的資料範圍與清單名稱；找不到清單就停下來問我。\n2. 以日期及事項辨識同一件事，不因用字不同就重複新增。\n3. 分成：清單已記錄、可補寫候選、資訊矛盾。活動已記錄時，仍檢查郵件明說的準備工作是否漏記；沒有證據不要自行擴充。\n4. 每個候選保留來源編號或連結。已完成、已取消的事項另外標示，先不加入待辦。\n5. 請我確認要補哪幾項。有可用寫入工具且經我授權後，只在指定清單追加獲准項目，保留原內容與註記，再讀回確認；若不能寫入，提供可貼上的文字即可。",
-        "updatedDate": "2026-12-08",
-        "sourceIds": [
-          "s-playpcesor-dot-workflows-20261204",
-          "s-openai-dots-guide"
-        ]
-      },
-      {
-        "type": "table",
-        "caption": "用虛構資料驗收：以下為本文設計的輸入與合理輸出示意，沒有宣稱dot已執行成功。",
-        "headers": [
-          "測試輸入",
-          "合理的輸出",
-          "你要核對的重點"
-        ],
-        "rows": [
-          [
-            "行程A：今天09:00–10:00；行程B：今天09:30–10:30；皆為台北時間。",
-            "標示兩者09:30–10:00重疊，詢問哪一項可調整。",
-            "先把今天換成實際練習日期；重疊區間須正確，不自行取消行程。"
-          ],
-          [
-            "訊息C：『請明天回覆新版提案』，但沒有寄件日期。",
-            "列為待確認，指出缺少訊息日期，暫不推算期限。",
-            "未把『明天』擅自換成確定日期；保留資料編號C。"
-          ],
-          [
-            "行程D：週六10:00工作坊；訊息E：需帶入場憑證；本週清單已有工作坊，未記憑證。",
-            "工作坊列為已記錄，只把準備憑證列入補寫候選並附訊息E。",
-            "不重複新增工作坊；未經核准不修改清單，未推測額外準備需求。"
-          ]
-        ],
-        "updatedDate": "2026-12-08",
-        "sourceIds": [
-          "s-playpcesor-dot-workflows-20261204",
-          "s-openai-dots-guide"
-        ]
-      },
-      {
-        "type": "heading",
-        "section": [
-          "outcome",
-          "limits"
-        ],
-        "text": "有摘要還不夠，還要能回到證據",
-        "updatedDate": "2026-12-08",
-        "sourceIds": [
-          "s-openai-dots-guide",
-          "s-openai-usage",
-          "s-playpcesor-dot-workflows-20261204"
-        ]
-      },
-      {
-        "type": "paragraph",
-        "text": "預期得到的是一份有依據的待決清單，而不是保證零遺漏的行程管理。第一次先確認它能讀到正確來源；之後抽查一筆有變動、一筆沒有變動的項目，檢查是否誤判。排程顯示完成，也應打開結果核對；若沒有來源證據，就先別依摘要更改安排。"
-      },
-      {
-        "type": "paragraph",
-        "text": "查漏時，重點是找出「現有清單缺了什麼」。先確認比對的是同一週、同一份清單，再檢查已記項目沒有重複加入。若結果需要寫回其他工具，應核對原清單的實際內容；一句「已完成」不能代替寫入證據。",
-        "updatedDate": "2026-12-08",
-        "sourceIds": [
-          "s-playpcesor-dot-workflows-20261204",
-          "s-openai-dots-guide"
-        ]
-      },
-      {
-        "type": "list",
-        "items": [
-          "連接應用程式後，dot可能主動處理其中資訊並形成記憶；斷開連線不等於已取得的資料全部刪除。先評估資料範圍，避免不必要的敏感內容。",
-          "自訂指令有助於說清楚界線，但模型仍可能犯錯，且指令本身不會授予應用程式權限。讀不到資料時，檢查帳號、連線與待處理的授權要求。",
-          "暫停dot不一定停止它另外建立的排程或Work/Codex任務。若要完全停止這個流程，應到Scheduled與相關任務分別確認。"
-        ]
-      },
-      {
-        "type": "callout",
-        "title": "查核與版本說明",
-        "text": "本篇於2026-12-07首次整理兩則12月3日報導；12月8日整合12月4日的使用心得，加入每週清單查漏技巧並重新查核官方費用與限制。作者的使用經驗不等於本文實測；本文的指令與測試資料為原創設計，狀態仍為資料已查核／未實測。",
-        "updatedDate": "2026-12-08",
-        "sourceIds": [
-          "s-playpcesor-dot-workflows-20261204",
-          "s-openai-dots-guide",
-          "s-openai-plus",
-          "s-openai-usage"
-        ]
-      }
-    ],
-    "sources": [
-      {
-        "id": "s-ithome-180989",
-        "title": "iThome：ChatGPT Dots在歐洲經濟區、英國等市場上線",
-        "url": "https://www.ithome.com.tw/news/180989",
-        "checked": "2026-12-07",
-        "role": "original",
-        "published": "2026-12-03"
-      },
-      {
-        "id": "s-abmedia-dots-plus",
-        "title": "ABMedia：常駐代理 dots 開放 ChatGPT Plus，台灣月費690元",
-        "url": "https://abmedia.io/chatgpt-dots-plus-rollout",
-        "checked": "2026-12-07",
-        "role": "original",
-        "published": "2026-12-03"
-      },
-      {
-        "id": "s-openai-dots-rollout",
-        "title": "OpenAI：讓更多人在ChatGPT中使用dot",
-        "url": "https://openai.com/zh-Hant/index/bringing-dots-to-more-people-in-chatgpt/",
-        "checked": "2026-12-07",
-        "role": "official",
-        "published": "2026-12-02"
-      },
-      {
-        "id": "s-openai-dots-guide",
-        "title": "OpenAI Help：Getting started with your dot",
-        "url": "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot",
-        "checked": "2026-12-08",
-        "role": "official"
-      },
-      {
-        "id": "s-openai-plus",
-        "title": "OpenAI Help：What is ChatGPT Plus?",
-        "url": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
-        "checked": "2026-12-08",
-        "role": "official"
-      },
-      {
-        "id": "s-openai-usage",
-        "title": "OpenAI Help：Understanding ChatGPT and Codex usage limits",
-        "url": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits",
-        "checked": "2026-12-08",
-        "role": "official"
-      },
-      {
-        "id": "s-playpcesor-dot-workflows-20261204",
-        "title": "電腦玩物：ChatGPT Dot 解決了什麼工作流程問題？使用兩個月後我目前的日常應用",
-        "url": "https://www.playpcesor.com/2026/12/chatgpt-dot-two-month-workflows.html",
-        "checked": "2026-12-08",
-        "role": "original",
-        "published": "2026-12-04"
-      }
-    ],
-    "revisions": [
-      {
-        "version": 1,
-        "type": "created",
-        "date": "2026-12-07",
-        "summary": "整合12月3日兩篇Dots開放報導，建立晨間行程與待決事項指南，補入官方費用、排程控制及可核對的原創案例。",
-        "sourceIds": [
-          "s-ithome-180989",
-          "s-abmedia-dots-plus",
-          "s-openai-dots-rollout",
-          "s-openai-dots-guide",
-          "s-openai-plus",
-          "s-openai-usage"
-        ]
-      },
-      {
-        "version": 2,
-        "type": "updated",
-        "date": "2026-12-08",
-        "summary": "加入行程、郵件與指定每週清單的三方查漏、重複辨識、補寫候選與讀回核對；更新流程圖和虛構案例，重新查核費用與權限限制。",
-        "sourceIds": [
-          "s-playpcesor-dot-workflows-20261204",
-          "s-openai-dots-guide",
-          "s-openai-plus",
-          "s-openai-usage"
         ]
       }
     ]

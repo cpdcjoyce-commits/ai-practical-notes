@@ -1,0 +1,271 @@
+{
+  "id": "claude-cowork-meal-shopping-draft",
+  "topicKey": "claude-cowork-meal-shopping-draft",
+  "title": "用 Claude Cowork 規劃每週菜單：先盤點冰箱，再產生採買草稿",
+  "summary": "將手邊食材、用餐人數及預算限制交給 Claude Cowork，先產出兩天菜單與採買差額，人工核對後才決定是否採買或建立週期任務。沒有付費帳號也可用普通聊天練習。",
+  "category": "AI 生活與學習",
+  "platforms": [
+    "Claude"
+  ],
+  "cost": "付費",
+  "difficulty": "入門",
+  "date": "2026-12-22",
+  "updatedDate": "2026-12-22",
+  "originalDate": "2026-12-21",
+  "costChecked": "2026-12-22",
+  "verification": "資料已查核／未實測",
+  "aliases": [
+    "Cowork 菜單",
+    "AI 冰箱盤點"
+  ],
+  "tags": [
+    "菜單",
+    "採買清單",
+    "排程",
+    "人工確認"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "先用現有食材減少重複購買",
+      "updatedDate": "2026-12-22",
+      "sourceIds": [
+        "manager-life-agent",
+        "cowork-start"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "原文轉述 BBC 記者使用 AI 代理人的生活實驗，其中規劃菜單與採購是可重複的工作。本文不複製其個人資料或實測成果，改用虛構的兩日家常晚餐：先列食材數量、份數與可接受支出，再讓代理製作草稿。準備已可用 Cowork 的帳號，或用一般聊天貼上同一份文字，不需要連接信箱、購物帳號或付款方式。"
+    },
+    {
+      "type": "diagram",
+      "caption": "菜單草稿與採買差額的處理順序（原創示意）",
+      "nodes": [
+        {
+          "title": "盤點",
+          "detail": "手邊食材、數量、份數"
+        },
+        {
+          "title": "配菜",
+          "detail": "列兩日用量，先用現有材料"
+        },
+        {
+          "title": "算差額",
+          "detail": "需要量減庫存，不小於零"
+        },
+        {
+          "title": "人工驗收",
+          "detail": "核對保存期限、價格與需求後自行購買"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "cost",
+      "text": "先用現有方案，不為菜單另行訂閱",
+      "updatedDate": "2026-12-22",
+      "sourceIds": [
+        "cowork-start",
+        "cowork-schedule",
+        "claude-pro"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-22 查核：Cowork 與循環任務適用於付費方案，個人 Pro 美國月繳20美元，地區價格與稅費依結帳頁。Pro 有五小時及每週用量限制；一般 Claude 免費聊天可在合資格地區註冊，能練習文字菜單，但不等於可使用 Cowork 排程。此例不需要 API、付費外掛或新購服務。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "先讓清單可驗算，再考慮每週自動整理",
+      "updatedDate": "2026-12-22",
+      "sourceIds": [
+        "cowork-start",
+        "cowork-schedule",
+        "cowork-safe"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "選擇資料範圍",
+          "text": "在 Claude 網頁或桌面使用 Cowork（新介面可直接交辦），貼上匿名的食材庫存、份數及估價。無 Cowork 則使用普通聊天。"
+        },
+        {
+          "title": "只產生草稿",
+          "text": "貼入下一節指令，要求每道菜列明用量、只算差額，不連接外部服務或購買。"
+        },
+        {
+          "title": "手算一次",
+          "text": "將同一食材跨兩天相加，減去庫存，核對估價與總額；沒有價格就標待確認。"
+        },
+        {
+          "title": "才決定週期",
+          "text": "驗收後若有付費資格，可要求 Cowork 建立每週循環任務並確認實際排程；每次使用自己更新的庫存，不沿用過時數量。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "example",
+      "text": "兩人兩日的簡易採買練習",
+      "updatedDate": "2026-12-22",
+      "sourceIds": [
+        "manager-life-agent",
+        "cowork-start"
+      ]
+    },
+    {
+      "type": "code",
+      "label": "可複製 Prompt（全部虛構）",
+      "text": "請為兩人規劃兩日晚餐，第一天番茄蛋飯，第二天蔬菜豆腐飯。已知庫存：蛋3顆、米300克、番茄1顆、豆腐0盒、青菜1把。第一天需蛋4顆、米150克、番茄2顆；第二天需米150克、豆腐1盒、青菜2把。假設補買單價：蛋8元/顆、番茄20元/顆、豆腐35元/盒、青菜30元/把；預算100元。請列每項合計需要量、庫存、需購買量、估算費用，未知資料標待確認。只提供文字草稿，禁止下單、付款或連接外部帳號。不要自行增加食材。"
+    },
+    {
+      "type": "table",
+      "caption": "人工驗算的預期採買差額（非模型實測）",
+      "headers": [
+        "食材",
+        "需用／庫存",
+        "補買／估價"
+      ],
+      "rows": [
+        [
+          "蛋",
+          "4／3顆",
+          "1顆／8元"
+        ],
+        [
+          "米",
+          "300／300克",
+          "0／0元"
+        ],
+        [
+          "番茄",
+          "2／1顆",
+          "1顆／20元"
+        ],
+        [
+          "豆腐",
+          "1／0盒",
+          "1盒／35元"
+        ],
+        [
+          "青菜",
+          "2／1把",
+          "1把／30元"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "已知估價合計93元，低於假設100元預算7元。實際包裝、運費、促銷和保存狀態不同時需更新數字，不宣稱這是真實市場價格或營養建議。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "outcome",
+        "limits"
+      ],
+      "text": "先核對再採買，不能把草稿當訂單",
+      "updatedDate": "2026-12-22",
+      "sourceIds": [
+        "cowork-safe",
+        "cowork-schedule"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期輸出是可直接帶去採買的草稿及可追溯的差額。實際食材是否適合、過敏或特殊飲食需求由本人或適當專業人士判斷；不要輸入家人健康資料。價格由本人確認，付款及正式下單保留人工決策。排程執行不代表庫存即時更新，未提供新庫存時應標示資料過期。本例只完成資料查核與人工驗算，沒有操作 Cowork。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "manager-life-agent",
+      "title": "經理人｜把生活交給 AI 代理人30天",
+      "url": "https://www.managertoday.com.tw/articles/view/73528",
+      "checked": "2026-12-22",
+      "role": "original",
+      "published": "2026-12-21"
+    },
+    {
+      "id": "cowork-start",
+      "title": "Claude Help｜Get started with Claude Cowork",
+      "url": "https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork",
+      "checked": "2026-12-22",
+      "role": "official"
+    },
+    {
+      "id": "cowork-schedule",
+      "title": "Claude Help｜Schedule recurring tasks in Claude Cowork",
+      "url": "https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork",
+      "checked": "2026-12-22",
+      "role": "official"
+    },
+    {
+      "id": "claude-pro",
+      "title": "Claude Help｜What is the Pro plan?",
+      "url": "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan",
+      "checked": "2026-12-22",
+      "role": "official"
+    },
+    {
+      "id": "cowork-safe",
+      "title": "Claude Help｜Use Claude Cowork safely",
+      "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+      "checked": "2026-12-22",
+      "role": "official"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-22",
+      "summary": "首次建立完整圖文操作與人工驗收指南：用 Claude Cowork 規劃每週菜單：先盤點冰箱，再產生採買草稿",
+      "sourceIds": [
+        "manager-life-agent",
+        "cowork-start",
+        "cowork-schedule",
+        "claude-pro",
+        "cowork-safe"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-22",
+    "score": 92,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "兩日家庭菜單與採買差額是清楚可用的生活問題。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "原文與官方Cowork入口、排程、價格、安全文件一致，未引用未驗證實測。"
+      },
+      "reproducibility": {
+        "score": 19,
+        "reason": "提供完整五項資料及正確93元合計，操作與驗收具體。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "清楚分開付費排程及免費聊天練習，不另購。"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "原生流程與五列驗算表能教會讀者計算差額；未整頁渲染。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "從庫存、規劃到採買順序自然，避免堆砌。"
+      }
+    }
+  }
+}

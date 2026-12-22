@@ -1,0 +1,263 @@
+{
+  "id": "claude-code-context-scope-budget",
+  "topicKey": "claude-code-context-scope-budget",
+  "title": "Claude Code 用量健檢：指定檔案範圍，再比較工作前後的用量",
+  "summary": "用一個小型程式修改案例練習縮小上下文、保留必要規則與驗收證據。先看用量再交辦，避免要求代理掃描整個專案或反覆切換模型；不承諾固定節省比例。",
+  "category": "AI 開發與 API",
+  "platforms": [
+    "Claude"
+  ],
+  "cost": "付費",
+  "difficulty": "進階",
+  "date": "2026-12-22",
+  "updatedDate": "2026-12-22",
+  "originalDate": "2026-12-21",
+  "costChecked": "2026-12-22",
+  "verification": "資料已查核／未實測",
+  "aliases": [
+    "Claude Code 上下文健檢",
+    "Claude Code Token 用量"
+  ],
+  "tags": [
+    "上下文",
+    "用量管理",
+    "程式修改",
+    "範圍控制"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "先限制工作範圍，再談節省",
+      "updatedDate": "2026-12-22",
+      "sourceIds": [
+        "ithome-ai-cost",
+        "claude-context"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "iThome 12月21日報導介紹提示詞快取、模型分工及控制送入上下文的資料。本文先練最容易做到的一項：只提供與修改有關的檔案和驗收條件。準備一份無私人資料的練習專案、已安裝並登入的 Claude Code；以本機副本或獨立分支練習，不直接修改正式系統。"
+    },
+    {
+      "type": "diagram",
+      "caption": "從任務邊界到用量觀察（原創流程）",
+      "nodes": [
+        {
+          "title": "設定基準",
+          "detail": "記錄目前用量、模型與任務"
+        },
+        {
+          "title": "限定範圍",
+          "detail": "列必要檔案、限制與驗收"
+        },
+        {
+          "title": "小步修改",
+          "detail": "需要擴大範圍先說明"
+        },
+        {
+          "title": "比對結果",
+          "detail": "看變更、測試及用量，不以少Token取代品質"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "cost",
+      "text": "辨別訂閱用量與 API 計費",
+      "updatedDate": "2026-12-22",
+      "sourceIds": [
+        "claude-pro",
+        "claude-code-plan",
+        "claude-commands"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-22 查核：Claude Pro 美國月繳20美元，包含 Claude Code，有五小時及每週用量限制，和 Claude 聊天共用額度。Console API 另計費；若環境已有 API 金鑰，工具可能走 API 而非訂閱。請先確認登入與計費方式，關閉不必要的額外付費選項；本例不要求開通 API 或購買服務。用 /usage 檢視目前方案用量與會話資料，不能將訂閱用量直接當成現金帳單。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "一次只改一個明確的小問題",
+      "updatedDate": "2026-12-22",
+      "sourceIds": [
+        "ithome-ai-cost",
+        "claude-context",
+        "claude-commands"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "記錄開始狀態",
+          "text": "先用 /usage 查目前使用量，並記下模型與工作階段。若資料未顯示精確數字，只記錄能取得的資訊。"
+        },
+        {
+          "title": "給出最小必要資料",
+          "text": "把問題定位在指定檔案，說明修改邊界與兩項驗收情境。若確實缺少依賴資訊，先請代理列出需要的額外檔案及理由。"
+        },
+        {
+          "title": "確認變更與測試",
+          "text": "先看差異再核准測試。不要授權部署、連線或改其他檔案；確認不影響既有行為。"
+        },
+        {
+          "title": "查看用量及結案",
+          "text": "再看 /usage，記下結果及是否完成測試。不同任務不要硬塞進同一對話；必要持久規範寫入精簡的專案指令文件。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "example",
+      "text": "以折扣計算的小型練習為例",
+      "updatedDate": "2026-12-22",
+      "sourceIds": [
+        "ithome-ai-cost",
+        "claude-context"
+      ]
+    },
+    {
+      "type": "code",
+      "label": "可複製交辦指令（虛構專案）",
+      "text": "練習專案有 src/discount.js 與 tests/discount.test.js。請先只讀這兩個檔案，找出折扣後金額被錯算的原因。需求：原價100元、折扣20%應得80元；原價100元、折扣0%應得100元。先說明修改方案及必要測試，再等我核准修改。若需要其他檔案，先列出理由，不掃描整個專案。不得部署、使用外部API、讀取環境變數或修改無關檔案。最後列出變更範圍與測試結果。"
+    },
+    {
+      "type": "table",
+      "caption": "如何判斷這次交辦是否有改善（示意，無真實用量數字）",
+      "headers": [
+        "觀察項目",
+        "理想證據",
+        "不合格時"
+      ],
+      "rows": [
+        [
+          "檔案範圍",
+          "只有必要的程式與測試檔",
+          "確認依賴後才擴大"
+        ],
+        [
+          "驗收",
+          "兩項金額正確且舊測試仍通過",
+          "修正再驗"
+        ],
+        [
+          "用量",
+          "同方案、同模型、同類任務的可比記錄",
+          "差異不明就不報節省比例"
+        ],
+        [
+          "外部操作",
+          "無部署或額外API請求",
+          "停止並確認權限"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "outcome",
+        "limits"
+      ],
+      "text": "少讀不等於少想，更不等於一定省錢",
+      "updatedDate": "2026-12-22",
+      "sourceIds": [
+        "ithome-ai-cost",
+        "claude-context",
+        "claude-code-plan"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期成果是可審查的最小修改與用量紀錄，而非固定節費金額。快取是否命中、模型切換及工具呼叫都會影響消耗；子代理也有自己的成本。必要上下文不能為了節省而省略。若上下文已太長，另開與原任務無關的工作階段，並留存關鍵限制；壓縮摘要可能丟失細節。本文未實際運行 Claude Code 或測得 Token、金額。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "ithome-ai-cost",
+      "title": "iThome｜不只挑便宜的AI模型，五倍學院創辦人揭3大AI省錢術",
+      "url": "https://www.ithome.com.tw/news/181533",
+      "checked": "2026-12-22",
+      "role": "original",
+      "published": "2026-12-21"
+    },
+    {
+      "id": "claude-code-plan",
+      "title": "Claude Help｜Use Claude Code with your Pro, Max, or Ultra plan",
+      "url": "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan?campaignId=13755893&content=Oct2024AnalysisTool&medium=email&messageTypeId=140367&source=i_email",
+      "checked": "2026-12-22",
+      "role": "official"
+    },
+    {
+      "id": "claude-pro",
+      "title": "Claude Help｜What is the Pro plan?",
+      "url": "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan",
+      "checked": "2026-12-22",
+      "role": "official"
+    },
+    {
+      "id": "claude-context",
+      "title": "Claude Code Docs｜How Claude Code works",
+      "url": "https://code.claude.com/docs/en/how-claude-code-works?_rsc=1tg4o",
+      "checked": "2026-12-22",
+      "role": "official"
+    },
+    {
+      "id": "claude-commands",
+      "title": "Claude Code Docs｜Commands",
+      "url": "https://code.claude.com/docs/zh-CN/commands",
+      "checked": "2026-12-22",
+      "role": "official"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-22",
+      "summary": "首次建立完整圖文操作與人工驗收指南：Claude Code 用量健檢：指定檔案範圍，再比較工作前後的用量",
+      "sourceIds": [
+        "ithome-ai-cost",
+        "claude-code-plan",
+        "claude-pro",
+        "claude-context",
+        "claude-commands"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-22",
+    "score": 91,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "以明確程式修正範圍及用量基準解決實際開發問題。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "原文及官方方案、上下文、命令文件支持限制和用量說明。"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "兩項算術驗收與最小修改、擴大範圍條件完整。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "訂閱與API分離，未提供不可靠固定成本節省數字。"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "流程與驗收表清晰，沒有捏造數據；未渲染。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "先談範圍再談用量，不以術語堆疊。"
+      }
+    }
+  }
+}

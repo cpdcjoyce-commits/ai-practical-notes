@@ -5,10 +5,11 @@
     "ChatGPT Dots 晨間摘要",
     "dot 行程變更追蹤",
     "ChatGPT 持續任務",
-    "dot 每週清單對照"
+    "dot 每週清單對照",
+    "dot 每週未結案承諾"
   ],
   "title": "用 ChatGPT dot 整理每天的行程變更與待決事項",
-  "summary": "把分散在行事曆與郵件裡的變動，整理成早晨可核對的短清單，再與正在維護的每週清單對照，找出漏掉的準備工作。這篇提供任務範圍、可複製指令與驗收方法，讓dot持續追蹤，同時把改行程與補寫清單的決定留給你。",
+  "summary": "把分散在行事曆與郵件裡的變動整理成可核對清單，對照每週筆記找漏項，並在週末把尚未結案的承諾與僅供考慮的想法分開。先整理、後決策，不擅自把討論變成待辦。",
   "category": "AI 自動化與 Agent",
   "platforms": [
     "ChatGPT"
@@ -17,8 +18,8 @@
   "difficulty": "入門",
   "date": "2026-12-07",
   "originalDate": "2026-12-03",
-  "updatedDate": "2026-12-08",
-  "costChecked": "2026-12-08",
+  "updatedDate": "2026-12-22",
+  "costChecked": "2026-12-22",
   "verification": "資料已查核／未實測",
   "tags": [
     "Dots",
@@ -26,36 +27,37 @@
     "持續追蹤",
     "晨間摘要",
     "任務驗收",
-    "漏項檢查"
+    "漏項檢查",
+    "未結案追蹤"
   ],
   "quality": {
     "version": "1.2",
-    "reviewed": "2026-12-08",
-    "score": 90,
+    "reviewed": "2026-12-22",
+    "score": 91,
     "criteria": {
       "practical": {
         "score": 24,
-        "reason": "除晨間行程變更外，加入每週清單與郵件、行程三方比對，找出未記的準備工作並防止重複補寫。"
+        "reason": "保留晨間查漏並新增週度承諾分類與去重，能處理未訂期限的事項。"
       },
       "accuracy": {
         "score": 23,
-        "reason": "12月8日已讀12月4日原文及最新官方Dots、Plus、用量說明；將作者Evernote經驗與一般支援條件區分，未宣稱原生整合普遍可用。"
+        "reason": "12月21日專欄完整正文及12月22日官方入門、Plus說明支持分階段交辦與費用。"
       },
       "reproducibility": {
         "score": 18,
-        "reason": "保留先單次驗收再排程的步驟，新增指定目標清單、差異候選、人工確認與寫後讀回；附虛構工作坊驗收資料。"
+        "reason": "提供虛構四種狀態、可複製指令、前置條件及不自動寫入的核對法。"
       },
       "cost": {
         "score": 9,
-        "reason": "12月8日重新核實Plus每月20美元、dot每日限制與委派工作用量；清單進階教學不要求另購API或第三方服務。"
+        "reason": "Plus美國月費及每日限制已重新查核，不承諾所有帳號資格。"
       },
       "visual": {
         "score": 8,
-        "reason": "四節點流程已加入每週清單輸入與差異核對，三欄表以虛構工作坊展示活動已記而準備未記的情況；新版尚待渲染複核。"
+        "reason": "新增四列狀態與下一步比較表，原流程圖保留；未實際渲染。"
       },
       "readability": {
-        "score": 8,
-        "reason": "沿用五個章節，將新增技巧置入操作與範例位置；保留入門路徑，避免加入教材比對與指派繪圖等不同用途。"
+        "score": 9,
+        "reason": "依既有架構補入每週進階技巧，不堆疊無關新聞。"
       }
     }
   },
@@ -91,20 +93,19 @@
       "type": "heading",
       "section": "cost",
       "text": "先確認訂閱與剩餘用量",
-      "updatedDate": "2026-12-08",
+      "updatedDate": "2026-12-22",
       "sourceIds": [
-        "s-openai-plus",
         "s-openai-dots-guide",
-        "s-openai-usage"
+        "s-openai-plus"
       ]
     },
     {
       "type": "paragraph",
-      "text": "費用查核：2026-12-08。官方 Plus 說明列為每月20美元，dot 包含在 Plus 內。本文沒有查核個別台灣帳號的結帳頁；實際幣別、稅費與收費以自己的訂閱畫面為準，不把媒體報導的台幣價格當成所有帳號的固定收費。"
+      "text": "費用查核：2026-12-22。Plus 官方月費為20美元，支援地區18歲以上符合資格的帳號包含 dot，分批開放；其他方案與工作區依官方資格。實際幣別、稅費及價格以帳號結帳頁為準。"
     },
     {
       "type": "paragraph",
-      "text": "dot 的每日工作量有限額，官方未在入門頁保證固定任務數；額度用完後仍可對話，但可能無法啟動其他對話中的新任務。委派至 Work 或 Codex 的工作也會消耗相應用量。若帳號顯示新的共用用量頁，到 Settings → Usage 查看剩餘額度與重置時間；先縮小任務，無須為本例另外開通付費 API。"
+      "text": "Plus dot 有每日工作量上限，達上限仍可對話，但可能無法開啟其他對話的新任務。委派至 Work 或 Codex 計入各自使用限制；不要把一次排程當作不限量或必達通知。本例使用既有帳號，不需另購 API。"
     },
     {
       "type": "heading",
@@ -249,17 +250,73 @@
       ]
     },
     {
+      "type": "paragraph",
+      "text": "進階收尾：12月21日的經理人專欄指出，反覆整理工作與授予更多決策權是兩回事。本文新增每週未結案清單，將原本沒有明確期限的承諾也納入，但必須有原文支持。先用手動貼上的對話摘錄練習，不假定 dot 可讀所有歷史對話。",
+      "updatedDate": "2026-12-22",
+      "sourceIds": [
+        "s-manager-weekly-followup-20261221",
+        "s-openai-dots-guide"
+      ]
+    },
+    {
+      "type": "code",
+      "label": "每週未結案：去重、區分提議與承諾",
+      "text": "請依我提供的本週對話摘錄與上週追蹤表，產生本週未結案清單。每項附原文編號、狀態、前置條件、下次可執行動作。分成已承諾未完成、等待條件、尚未決定、已完成／取消。沒有新證據的已取消項目不要再提醒；同一事項以原ID延續，不另立新項。找不到原文則列待確認。只輸出草稿，不寫入共享看板、不寄信；本次先不要建立排程。",
+      "updatedDate": "2026-12-22",
+      "sourceIds": [
+        "s-manager-weekly-followup-20261221",
+        "s-openai-dots-guide"
+      ]
+    },
+    {
+      "type": "table",
+      "caption": "虛構對話的收尾驗收",
+      "headers": [
+        "輸入",
+        "正確分類",
+        "下一步"
+      ],
+      "rows": [
+        [
+          "A01：我答應整理借用清單，尚無期限",
+          "已承諾未完成",
+          "詢問期限；不自行補日期"
+        ],
+        [
+          "A02：或許下月試辦講座",
+          "尚未決定",
+          "保留想法，不建立正式待辦"
+        ],
+        [
+          "A03：場地確認後才發公告",
+          "等待條件",
+          "查場地確認證據，未確認不發"
+        ],
+        [
+          "A04：上週決定取消海報印製，無新資訊",
+          "已取消",
+          "不重複提醒"
+        ]
+      ],
+      "updatedDate": "2026-12-22",
+      "sourceIds": [
+        "s-manager-weekly-followup-20261221",
+        "s-openai-dots-guide"
+      ]
+    },
+    {
       "type": "heading",
       "section": [
         "outcome",
         "limits"
       ],
       "text": "有摘要還不夠，還要能回到證據",
-      "updatedDate": "2026-12-08",
+      "updatedDate": "2026-12-22",
       "sourceIds": [
         "s-openai-dots-guide",
         "s-openai-usage",
-        "s-playpcesor-dot-workflows-20261204"
+        "s-playpcesor-dot-workflows-20261204",
+        "s-manager-weekly-followup-20261221"
       ]
     },
     {
@@ -294,6 +351,15 @@
         "s-openai-plus",
         "s-openai-usage"
       ]
+    },
+    {
+      "type": "paragraph",
+      "text": "每週驗收時，至少抽查一項無期限承諾、一項條件未滿足及一項已取消事項。若本週來源讀取失敗，標示未查得而非已完成；保留前週未結案狀態。確認清單可靠後，才由使用者自行決定是否新增每週排程及授權寫入。",
+      "updatedDate": "2026-12-22",
+      "sourceIds": [
+        "s-manager-weekly-followup-20261221",
+        "s-openai-dots-guide"
+      ]
     }
   ],
   "sources": [
@@ -325,14 +391,14 @@
       "id": "s-openai-dots-guide",
       "title": "OpenAI Help：Getting started with your dot",
       "url": "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot",
-      "checked": "2026-12-08",
+      "checked": "2026-12-22",
       "role": "official"
     },
     {
       "id": "s-openai-plus",
       "title": "OpenAI Help：What is ChatGPT Plus?",
       "url": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
-      "checked": "2026-12-08",
+      "checked": "2026-12-22",
       "role": "official"
     },
     {
@@ -349,6 +415,14 @@
       "checked": "2026-12-08",
       "role": "original",
       "published": "2026-12-04"
+    },
+    {
+      "id": "s-manager-weekly-followup-20261221",
+      "title": "經理人｜AI 助理能幫你追進度了，但哪些事該交給它、哪些要自己盯？",
+      "url": "https://www.managertoday.com.tw/columns/view/73628",
+      "checked": "2026-12-22",
+      "role": "original",
+      "published": "2026-12-21"
     }
   ],
   "revisions": [
@@ -376,6 +450,17 @@
         "s-openai-dots-guide",
         "s-openai-plus",
         "s-openai-usage"
+      ]
+    },
+    {
+      "version": 3,
+      "type": "updated",
+      "date": "2026-12-22",
+      "summary": "新增每週未結案追蹤，區分提議、無期限承諾、前置條件及取消事項，加入去重及不誤結案的驗收表；更新官方費用與用量查核。",
+      "sourceIds": [
+        "s-manager-weekly-followup-20261221",
+        "s-openai-dots-guide",
+        "s-openai-plus"
       ]
     }
   ]
