@@ -1,0 +1,272 @@
+{
+  "id": "claude-3d-builds-desk-tray",
+  "title": "Claude 3D Builds：先量尺寸，再做桌面零件收納盤",
+  "summary": "用 Claude 3D Builds 將尺寸需求變成可編輯模型，先用簡單收納盤學會核對外徑、分格和輸出格式，再交給切片軟體。模型不是實物驗證，避免從承重零件開始。",
+  "category": "AI 簡報與設計",
+  "platforms": [
+    "Claude"
+  ],
+  "cost": "付費",
+  "difficulty": "入門",
+  "originalDate": "2026-12-22",
+  "tags": [
+    "3D建模",
+    "收納",
+    "3D列印"
+  ],
+  "aliases": [
+    "Claude 3D Builds",
+    "Claude 3D 建模",
+    "桌面收納盤"
+  ],
+  "sources": [
+    {
+      "id": "to-3d-builds",
+      "title": "科技報橘：Claude 新模型與 3D Builds",
+      "url": "https://techorange.com/2026/12/22/claude-opus-sonnet-5-6-launch/",
+      "checked": "2026-12-23",
+      "role": "original",
+      "published": "2026-12-22"
+    },
+    {
+      "id": "claude-3d-help",
+      "title": "Claude 3D Builds 操作說明",
+      "url": "https://support.claude.com/en/articles/19151300-get-started-with-claude-3d-builds",
+      "checked": "2026-12-23",
+      "role": "official"
+    },
+    {
+      "id": "claude-3d-launch",
+      "title": "Claude 3D Builds 官方發布",
+      "url": "https://claude.com/changelog/design-3d-parts-in-claude",
+      "checked": "2026-12-23",
+      "role": "official",
+      "published": "2026-12-21"
+    },
+    {
+      "id": "claude-pricing",
+      "title": "Claude 方案與價格",
+      "url": "https://claude.com/pricing",
+      "checked": "2026-12-23",
+      "role": "official"
+    }
+  ],
+  "date": "2026-12-23",
+  "updatedDate": "2026-12-23",
+  "costChecked": "2026-12-23",
+  "verification": "資料已查核／未實測",
+  "topicKey": "claude-3d-builds-desk-tray",
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-23",
+      "summary": "首次建立完整操作、原創案例、驗收圖表及費用限制。",
+      "sourceIds": [
+        "to-3d-builds",
+        "claude-3d-help",
+        "claude-3d-launch",
+        "claude-pricing"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-23",
+    "score": 92,
+    "criteria": {
+      "practical": {
+        "score": 23,
+        "reason": "收納盤是低風險、能量測和核對的具體生活案例。"
+      },
+      "accuracy": {
+        "score": 24,
+        "reason": "原文與官方操作、功能發布、定價文件交叉核對，無捏造測試。"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "涵蓋能力啟用、建模、修訂、匯出、切片驗收及可複製需求。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "區分付費功能、免費文字規格和額外製作費。"
+      },
+      "visual": {
+        "score": 9,
+        "reason": "尺寸驗收流程與表格能直接協助決策，不仿造介面。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "以量測與製作流程安排章節，名詞有明確用途。"
+      }
+    }
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "從一個不承重的小物開始",
+      "updatedDate": "2026-12-23",
+      "sourceIds": [
+        "to-3d-builds",
+        "claude-3d-help",
+        "claude-3d-launch",
+        "claude-pricing"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "科技報橘 12 月 22 日介紹 Claude 3D Builds；官方 12 月 21 日宣布推出測試版。此功能能根據文字、草圖或模型檔建立和修改可匯出的 3D 成品。先練桌面收納盤，不碰電器、食品接觸、承重與安全零件。準備尺、尺寸紀錄、已有合資格 Claude 帳號；若要列印，另需切片軟體與印表機或合規列印服務。"
+    },
+    {
+      "type": "diagram",
+      "caption": "原創尺寸驗收流程｜不是實際列印畫面",
+      "nodes": [
+        {
+          "title": "量測",
+          "detail": "可用空間與要放的物品"
+        },
+        {
+          "title": "建立模型",
+          "detail": "指定外徑、格數與圓角"
+        },
+        {
+          "title": "核對尺寸",
+          "detail": "外徑、內格、底部及單位"
+        },
+        {
+          "title": "匯出檢查",
+          "detail": "切片預覽後才製作"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "cost"
+      ],
+      "text": "一般免費對話不等於 3D Builds",
+      "updatedDate": "2026-12-23",
+      "sourceIds": [
+        "to-3d-builds",
+        "claude-3d-help",
+        "claude-3d-launch",
+        "claude-pricing"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-23 查核：官方說明此測試功能限 Pro、Max、Ultra；Pro 官網美元月繳為 20 美元，年繳另有折扣。3D 建模計入方案用量且通常比文字聊天消耗更多。材料及列印費另計，依現有設備或服務而定。沒有合資格方案時，只先用一般免費 Claude 整理尺寸規格，不購買或假稱能匯出模型。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "steps"
+      ],
+      "text": "操作：從尺寸草稿到切片預覽",
+      "updatedDate": "2026-12-23",
+      "sourceIds": [
+        "to-3d-builds",
+        "claude-3d-help",
+        "claude-3d-launch",
+        "claude-pricing"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "準備規格",
+          "text": "量實際桌面空間和物品，所有尺寸統一毫米。在草稿記錄外徑、內部空間、底部厚度和想使用的材料，沒有量測就標未定。"
+        },
+        {
+          "title": "開啟 3D Builds",
+          "text": "在 Claude 設定 Capabilities 啟用雲端程式執行與檔案建立；在對話要求使用 3D Builds，或從網頁／桌面版 Library 或 Artifacts 的新增入口選取。"
+        },
+        {
+          "title": "調整並複核",
+          "text": "用下方需求建立模型，逐項核對尺寸與分格是否合理；若手動編輯後 Build it 製作說明過期，使用 Update 同步。"
+        },
+        {
+          "title": "匯出與預覽",
+          "text": "依用途在 Share → Export 選 STL、3MF 或 STEP；3D 列印可從 Build it 選擇印表機後下載 3MF。先在切片軟體檢查比例、方向、支撐和材料設定，不直接量產。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "example",
+        "outcome"
+      ],
+      "text": "虛構例子：三格桌面收納盤",
+      "updatedDate": "2026-12-23",
+      "sourceIds": [
+        "to-3d-builds",
+        "claude-3d-help",
+        "claude-3d-launch",
+        "claude-pricing"
+      ]
+    },
+    {
+      "type": "code",
+      "label": "可複製設計需求",
+      "text": "請用 Claude 3D Builds 建立一個不承重的桌面零件收納盤。目標外徑 120 × 80 mm，高 15 mm，分成三格，底厚目標 2 mm，隔板厚度目標 2 mm，外角圓滑。先列尺寸表與各格可用內部尺寸；如有幾何衝突請指出並提出選項，不擅自縮小外徑。模型以概念驗證為主，請提供切片前檢查項目，不宣稱已列印或通過強度測試。"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "檢查項",
+        "目標（示意）",
+        "驗收方式"
+      ],
+      "rows": [
+        [
+          "外徑",
+          "120 × 80 mm",
+          "確認軟體單位與模型邊界"
+        ],
+        [
+          "高度",
+          "15 mm",
+          "核對是否符合放置空間"
+        ],
+        [
+          "底／隔板",
+          "各目標 2 mm",
+          "檢查模型與切片是否可成形"
+        ],
+        [
+          "分格",
+          "三格",
+          "檢查內部尺寸能否放物品"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期取得可編輯模型、尺寸清單與製作前檢查項。STL 主要保存形狀，3MF 可含列印資訊，STEP 適合其他 CAD 軟體但不保留建模特徵歷史；匯出並不代表模型可直接製作。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "limits"
+      ],
+      "text": "模擬不是實物品質保證",
+      "updatedDate": "2026-12-23",
+      "sourceIds": [
+        "to-3d-builds",
+        "claude-3d-help",
+        "claude-3d-launch",
+        "claude-pricing"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "官方提醒模擬和應力結果只是估算。尺寸、材料和製程需人工確認，若關乎安全應由專業人員測試；本文不設計這類物件。請勿上傳未授權的 CAD 圖、照片或私人資料。官方亦提醒 iOS 與 Safari 需符合版本條件。此案例為原創規格示意，未實際建模、切片或列印。"
+    }
+  ]
+}

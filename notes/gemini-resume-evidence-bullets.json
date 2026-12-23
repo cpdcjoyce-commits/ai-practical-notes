@@ -1,0 +1,253 @@
+{
+  "id": "gemini-resume-evidence-bullets",
+  "title": "用 Gemini 整理履歷：每一句成果都要有證據",
+  "summary": "把零散工作紀錄轉成符合職缺的履歷要點，同時標示不能證明的數字。先建立證據表，再用 Gemini 草擬，避免把參與工作寫成主導專案。",
+  "category": "AI 辦公與生產力",
+  "platforms": [
+    "Gemini"
+  ],
+  "cost": "免費額度",
+  "difficulty": "入門",
+  "originalDate": "2026-12-21",
+  "tags": [
+    "履歷",
+    "求職",
+    "資料查核"
+  ],
+  "aliases": [
+    "Gemini 履歷",
+    "履歷成果改寫",
+    "resume bullets"
+  ],
+  "sources": [
+    {
+      "id": "google-tips-2026",
+      "title": "Google 2026 年 AI 實用技巧",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+      "checked": "2026-12-23",
+      "role": "original_official",
+      "published": "2026-12-21"
+    },
+    {
+      "id": "google-gemini-limits",
+      "title": "Gemini Apps 使用限制與功能",
+      "url": "https://support.google.com/gemini/answer/16275805?hl=en-12",
+      "checked": "2026-12-23",
+      "role": "official"
+    },
+    {
+      "id": "google-gemini-privacy",
+      "title": "Gemini Apps 隱私中心",
+      "url": "https://support.google.com/gemini/answer/13594961?hl=en-12",
+      "checked": "2026-12-23",
+      "role": "official"
+    }
+  ],
+  "date": "2026-12-23",
+  "updatedDate": "2026-12-23",
+  "costChecked": "2026-12-23",
+  "verification": "資料已查核／未實測",
+  "topicKey": "gemini-resume-evidence-bullets",
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-23",
+      "summary": "首次建立完整操作、原創案例、驗收圖表及費用限制。",
+      "sourceIds": [
+        "google-tips-2026",
+        "google-gemini-limits",
+        "google-gemini-privacy"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-23",
+    "score": 93,
+    "criteria": {
+      "practical": {
+        "score": 23,
+        "reason": "從匿名工作記錄到求職用三欄證據對照，具可直接套用用途。"
+      },
+      "accuracy": {
+        "score": 24,
+        "reason": "Google 年度原文、使用額度及隱私文件支持關鍵功能，區分來源日期。"
+      },
+      "reproducibility": {
+        "score": 19,
+        "reason": "具體三步驟、完整可複製提示及可核對虛構輸出。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "核實無付費方案標準額度，不承諾固定用量或升級。"
+      },
+      "visual": {
+        "score": 9,
+        "reason": "原生流程圖與三欄對照表直接說明誇大風險與驗收。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "先說用途、再說操作與案例，短段落無重複摘要。"
+      }
+    }
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "先整理證據，而不是先寫漂亮文字",
+      "updatedDate": "2026-12-23",
+      "sourceIds": [
+        "google-tips-2026",
+        "google-gemini-limits",
+        "google-gemini-privacy"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "原文是 Google 12 月 21 日發表的年度技巧整理（收錄來源日期為 12 月 22 日）。這裡取履歷改寫的實用方法，適合求職、年度自評和內部轉職。準備公開職缺描述、自己能證明的工作紀錄，以及匿名化的成果清單；不必上傳完整履歷或公司文件。"
+    },
+    {
+      "type": "diagram",
+      "caption": "原創示意｜履歷草擬與證據核對",
+      "nodes": [
+        {
+          "title": "原始紀錄",
+          "detail": "工作、角色、可證明成果"
+        },
+        {
+          "title": "職缺條件",
+          "detail": "挑出相關能力與缺口"
+        },
+        {
+          "title": "Gemini 草稿",
+          "detail": "改寫並標示待確認項目"
+        },
+        {
+          "title": "人工驗收",
+          "detail": "逐句對照，確認後才採用"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "cost"
+      ],
+      "text": "免費文字對話就能練習",
+      "updatedDate": "2026-12-23",
+      "sourceIds": [
+        "google-tips-2026",
+        "google-gemini-limits",
+        "google-gemini-privacy"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-23 查核：Gemini Apps 無 Google AI 付費方案亦有標準使用額度；額度及模型會調整。這個練習只需文字對話，不需要付費 API 或連接公司帳號。若達用量限制，依介面提示等待重設，不必為一次改寫升級。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "steps"
+      ],
+      "text": "三步完成一份可核對的草稿",
+      "updatedDate": "2026-12-23",
+      "sourceIds": [
+        "google-tips-2026",
+        "google-gemini-limits",
+        "google-gemini-privacy"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "寫三欄原始紀錄",
+          "text": "列出工作項目、自己的責任、證據或可核對數字。沒有數據就填未記錄，勿讓 AI 補猜。"
+        },
+        {
+          "title": "貼上職缺與匿名資料",
+          "text": "開啟 Gemini 新對話，貼上公開職缺摘要和匿名化紀錄，使用下方 Prompt 產出履歷與證據對照表。"
+        },
+        {
+          "title": "逐句審稿",
+          "text": "核對職責動詞、數量、期間和成果是否一致；刪掉無證據的因果關係，確認後自行貼回履歷。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "example",
+        "outcome"
+      ],
+      "text": "案例：從工作流水帳到履歷要點",
+      "updatedDate": "2026-12-23",
+      "sourceIds": [
+        "google-tips-2026",
+        "google-gemini-limits",
+        "google-gemini-privacy"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "以下為虛構練習：應徵行政助理，職缺需要表格整理及跨部門協作。原始紀錄 A：整理三份每週庫存表；B：協助同事核對缺漏，未記錄節省時間；C：參加新表單討論，非負責人。"
+    },
+    {
+      "type": "code",
+      "label": "可複製 Prompt",
+      "text": "你是履歷編輯。目標職缺：行政助理，重視表格整理與協作。資料：A 整理三份每週庫存表；B 協助核對缺漏，未記錄節省時間；C 參加新表單討論，非負責人。請輸出三欄：履歷要點、證據編號、待確認內容。只能改寫我提供的事實，不得創造數字、職稱、成效或主導權。若資訊不足，提出可回查的問題，不要替我回答。"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "原始證據",
+        "合理改寫（示意）",
+        "禁止自行補入"
+      ],
+      "rows": [
+        [
+          "A",
+          "整理三份每週庫存表",
+          "提升效率 50%"
+        ],
+        [
+          "B",
+          "協助核對資料缺漏",
+          "節省 10 小時"
+        ],
+        [
+          "C",
+          "參與新表單需求討論",
+          "主導系統導入"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期成果是一份可追溯至原始紀錄的要點清單，而非保證錄取或通過履歷篩選。最後確認每個數字都有來源、職責沒有被誇大。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "limits"
+      ],
+      "text": "不把私人資訊交給不需要它的工具",
+      "updatedDate": "2026-12-23",
+      "sourceIds": [
+        "google-tips-2026",
+        "google-gemini-limits",
+        "google-gemini-privacy"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Gemini 隱私說明列出會處理使用者分享的內容。勿輸入姓名、電話、客戶資料、員工名單、未公開營運數字或未授權文件；先匿名化。若職缺或資格有更新，要自行回查。以上是查核官方功能後設計的案例，沒有實際操作或求職成效測試。"
+    }
+  ]
+}

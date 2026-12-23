@@ -1,5 +1,834 @@
 window.AI_NOTES = [
   {
+    "id": "gemini-resume-evidence-bullets",
+    "title": "用 Gemini 整理履歷：每一句成果都要有證據",
+    "summary": "把零散工作紀錄轉成符合職缺的履歷要點，同時標示不能證明的數字。先建立證據表，再用 Gemini 草擬，避免把參與工作寫成主導專案。",
+    "category": "AI 辦公與生產力",
+    "platforms": [
+      "Gemini"
+    ],
+    "cost": "免費額度",
+    "difficulty": "入門",
+    "originalDate": "2026-12-21",
+    "tags": [
+      "履歷",
+      "求職",
+      "資料查核"
+    ],
+    "aliases": [
+      "Gemini 履歷",
+      "履歷成果改寫",
+      "resume bullets"
+    ],
+    "sources": [
+      {
+        "id": "google-tips-2026",
+        "title": "Google 2026 年 AI 實用技巧",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+        "checked": "2026-12-23",
+        "role": "original_official",
+        "published": "2026-12-21"
+      },
+      {
+        "id": "google-gemini-limits",
+        "title": "Gemini Apps 使用限制與功能",
+        "url": "https://support.google.com/gemini/answer/16275805?hl=en-12",
+        "checked": "2026-12-23",
+        "role": "official"
+      },
+      {
+        "id": "google-gemini-privacy",
+        "title": "Gemini Apps 隱私中心",
+        "url": "https://support.google.com/gemini/answer/13594961?hl=en-12",
+        "checked": "2026-12-23",
+        "role": "official"
+      }
+    ],
+    "date": "2026-12-23",
+    "updatedDate": "2026-12-23",
+    "costChecked": "2026-12-23",
+    "verification": "資料已查核／未實測",
+    "topicKey": "gemini-resume-evidence-bullets",
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-23",
+        "summary": "首次建立完整操作、原創案例、驗收圖表及費用限制。",
+        "sourceIds": [
+          "google-tips-2026",
+          "google-gemini-limits",
+          "google-gemini-privacy"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-23",
+      "score": 93,
+      "criteria": {
+        "practical": {
+          "score": 23,
+          "reason": "從匿名工作記錄到求職用三欄證據對照，具可直接套用用途。"
+        },
+        "accuracy": {
+          "score": 24,
+          "reason": "Google 年度原文、使用額度及隱私文件支持關鍵功能，區分來源日期。"
+        },
+        "reproducibility": {
+          "score": 19,
+          "reason": "具體三步驟、完整可複製提示及可核對虛構輸出。"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "核實無付費方案標準額度，不承諾固定用量或升級。"
+        },
+        "visual": {
+          "score": 9,
+          "reason": "原生流程圖與三欄對照表直接說明誇大風險與驗收。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "先說用途、再說操作與案例，短段落無重複摘要。"
+        }
+      }
+    },
+    "blocks": [
+      {
+        "type": "heading",
+        "section": [
+          "use",
+          "requirements"
+        ],
+        "text": "先整理證據，而不是先寫漂亮文字",
+        "updatedDate": "2026-12-23",
+        "sourceIds": [
+          "google-tips-2026",
+          "google-gemini-limits",
+          "google-gemini-privacy"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "原文是 Google 12 月 21 日發表的年度技巧整理（收錄來源日期為 12 月 22 日）。這裡取履歷改寫的實用方法，適合求職、年度自評和內部轉職。準備公開職缺描述、自己能證明的工作紀錄，以及匿名化的成果清單；不必上傳完整履歷或公司文件。"
+      },
+      {
+        "type": "diagram",
+        "caption": "原創示意｜履歷草擬與證據核對",
+        "nodes": [
+          {
+            "title": "原始紀錄",
+            "detail": "工作、角色、可證明成果"
+          },
+          {
+            "title": "職缺條件",
+            "detail": "挑出相關能力與缺口"
+          },
+          {
+            "title": "Gemini 草稿",
+            "detail": "改寫並標示待確認項目"
+          },
+          {
+            "title": "人工驗收",
+            "detail": "逐句對照，確認後才採用"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "cost"
+        ],
+        "text": "免費文字對話就能練習",
+        "updatedDate": "2026-12-23",
+        "sourceIds": [
+          "google-tips-2026",
+          "google-gemini-limits",
+          "google-gemini-privacy"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "2026-12-23 查核：Gemini Apps 無 Google AI 付費方案亦有標準使用額度；額度及模型會調整。這個練習只需文字對話，不需要付費 API 或連接公司帳號。若達用量限制，依介面提示等待重設，不必為一次改寫升級。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "steps"
+        ],
+        "text": "三步完成一份可核對的草稿",
+        "updatedDate": "2026-12-23",
+        "sourceIds": [
+          "google-tips-2026",
+          "google-gemini-limits",
+          "google-gemini-privacy"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "寫三欄原始紀錄",
+            "text": "列出工作項目、自己的責任、證據或可核對數字。沒有數據就填未記錄，勿讓 AI 補猜。"
+          },
+          {
+            "title": "貼上職缺與匿名資料",
+            "text": "開啟 Gemini 新對話，貼上公開職缺摘要和匿名化紀錄，使用下方 Prompt 產出履歷與證據對照表。"
+          },
+          {
+            "title": "逐句審稿",
+            "text": "核對職責動詞、數量、期間和成果是否一致；刪掉無證據的因果關係，確認後自行貼回履歷。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "example",
+          "outcome"
+        ],
+        "text": "案例：從工作流水帳到履歷要點",
+        "updatedDate": "2026-12-23",
+        "sourceIds": [
+          "google-tips-2026",
+          "google-gemini-limits",
+          "google-gemini-privacy"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "以下為虛構練習：應徵行政助理，職缺需要表格整理及跨部門協作。原始紀錄 A：整理三份每週庫存表；B：協助同事核對缺漏，未記錄節省時間；C：參加新表單討論，非負責人。"
+      },
+      {
+        "type": "code",
+        "label": "可複製 Prompt",
+        "text": "你是履歷編輯。目標職缺：行政助理，重視表格整理與協作。資料：A 整理三份每週庫存表；B 協助核對缺漏，未記錄節省時間；C 參加新表單討論，非負責人。請輸出三欄：履歷要點、證據編號、待確認內容。只能改寫我提供的事實，不得創造數字、職稱、成效或主導權。若資訊不足，提出可回查的問題，不要替我回答。"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "原始證據",
+          "合理改寫（示意）",
+          "禁止自行補入"
+        ],
+        "rows": [
+          [
+            "A",
+            "整理三份每週庫存表",
+            "提升效率 50%"
+          ],
+          [
+            "B",
+            "協助核對資料缺漏",
+            "節省 10 小時"
+          ],
+          [
+            "C",
+            "參與新表單需求討論",
+            "主導系統導入"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期成果是一份可追溯至原始紀錄的要點清單，而非保證錄取或通過履歷篩選。最後確認每個數字都有來源、職責沒有被誇大。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "limits"
+        ],
+        "text": "不把私人資訊交給不需要它的工具",
+        "updatedDate": "2026-12-23",
+        "sourceIds": [
+          "google-tips-2026",
+          "google-gemini-limits",
+          "google-gemini-privacy"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Gemini 隱私說明列出會處理使用者分享的內容。勿輸入姓名、電話、客戶資料、員工名單、未公開營運數字或未授權文件；先匿名化。若職缺或資格有更新，要自行回查。以上是查核官方功能後設計的案例，沒有實際操作或求職成效測試。"
+      }
+    ]
+  },
+  {
+    "id": "claude-3d-builds-desk-tray",
+    "title": "Claude 3D Builds：先量尺寸，再做桌面零件收納盤",
+    "summary": "用 Claude 3D Builds 將尺寸需求變成可編輯模型，先用簡單收納盤學會核對外徑、分格和輸出格式，再交給切片軟體。模型不是實物驗證，避免從承重零件開始。",
+    "category": "AI 簡報與設計",
+    "platforms": [
+      "Claude"
+    ],
+    "cost": "付費",
+    "difficulty": "入門",
+    "originalDate": "2026-12-22",
+    "tags": [
+      "3D建模",
+      "收納",
+      "3D列印"
+    ],
+    "aliases": [
+      "Claude 3D Builds",
+      "Claude 3D 建模",
+      "桌面收納盤"
+    ],
+    "sources": [
+      {
+        "id": "to-3d-builds",
+        "title": "科技報橘：Claude 新模型與 3D Builds",
+        "url": "https://techorange.com/2026/12/22/claude-opus-sonnet-5-6-launch/",
+        "checked": "2026-12-23",
+        "role": "original",
+        "published": "2026-12-22"
+      },
+      {
+        "id": "claude-3d-help",
+        "title": "Claude 3D Builds 操作說明",
+        "url": "https://support.claude.com/en/articles/19151300-get-started-with-claude-3d-builds",
+        "checked": "2026-12-23",
+        "role": "official"
+      },
+      {
+        "id": "claude-3d-launch",
+        "title": "Claude 3D Builds 官方發布",
+        "url": "https://claude.com/changelog/design-3d-parts-in-claude",
+        "checked": "2026-12-23",
+        "role": "official",
+        "published": "2026-12-21"
+      },
+      {
+        "id": "claude-pricing",
+        "title": "Claude 方案與價格",
+        "url": "https://claude.com/pricing",
+        "checked": "2026-12-23",
+        "role": "official"
+      }
+    ],
+    "date": "2026-12-23",
+    "updatedDate": "2026-12-23",
+    "costChecked": "2026-12-23",
+    "verification": "資料已查核／未實測",
+    "topicKey": "claude-3d-builds-desk-tray",
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-23",
+        "summary": "首次建立完整操作、原創案例、驗收圖表及費用限制。",
+        "sourceIds": [
+          "to-3d-builds",
+          "claude-3d-help",
+          "claude-3d-launch",
+          "claude-pricing"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-23",
+      "score": 92,
+      "criteria": {
+        "practical": {
+          "score": 23,
+          "reason": "收納盤是低風險、能量測和核對的具體生活案例。"
+        },
+        "accuracy": {
+          "score": 24,
+          "reason": "原文與官方操作、功能發布、定價文件交叉核對，無捏造測試。"
+        },
+        "reproducibility": {
+          "score": 18,
+          "reason": "涵蓋能力啟用、建模、修訂、匯出、切片驗收及可複製需求。"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "區分付費功能、免費文字規格和額外製作費。"
+        },
+        "visual": {
+          "score": 9,
+          "reason": "尺寸驗收流程與表格能直接協助決策，不仿造介面。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "以量測與製作流程安排章節，名詞有明確用途。"
+        }
+      }
+    },
+    "blocks": [
+      {
+        "type": "heading",
+        "section": [
+          "use",
+          "requirements"
+        ],
+        "text": "從一個不承重的小物開始",
+        "updatedDate": "2026-12-23",
+        "sourceIds": [
+          "to-3d-builds",
+          "claude-3d-help",
+          "claude-3d-launch",
+          "claude-pricing"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "科技報橘 12 月 22 日介紹 Claude 3D Builds；官方 12 月 21 日宣布推出測試版。此功能能根據文字、草圖或模型檔建立和修改可匯出的 3D 成品。先練桌面收納盤，不碰電器、食品接觸、承重與安全零件。準備尺、尺寸紀錄、已有合資格 Claude 帳號；若要列印，另需切片軟體與印表機或合規列印服務。"
+      },
+      {
+        "type": "diagram",
+        "caption": "原創尺寸驗收流程｜不是實際列印畫面",
+        "nodes": [
+          {
+            "title": "量測",
+            "detail": "可用空間與要放的物品"
+          },
+          {
+            "title": "建立模型",
+            "detail": "指定外徑、格數與圓角"
+          },
+          {
+            "title": "核對尺寸",
+            "detail": "外徑、內格、底部及單位"
+          },
+          {
+            "title": "匯出檢查",
+            "detail": "切片預覽後才製作"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "cost"
+        ],
+        "text": "一般免費對話不等於 3D Builds",
+        "updatedDate": "2026-12-23",
+        "sourceIds": [
+          "to-3d-builds",
+          "claude-3d-help",
+          "claude-3d-launch",
+          "claude-pricing"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "2026-12-23 查核：官方說明此測試功能限 Pro、Max、Ultra；Pro 官網美元月繳為 20 美元，年繳另有折扣。3D 建模計入方案用量且通常比文字聊天消耗更多。材料及列印費另計，依現有設備或服務而定。沒有合資格方案時，只先用一般免費 Claude 整理尺寸規格，不購買或假稱能匯出模型。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "steps"
+        ],
+        "text": "操作：從尺寸草稿到切片預覽",
+        "updatedDate": "2026-12-23",
+        "sourceIds": [
+          "to-3d-builds",
+          "claude-3d-help",
+          "claude-3d-launch",
+          "claude-pricing"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "準備規格",
+            "text": "量實際桌面空間和物品，所有尺寸統一毫米。在草稿記錄外徑、內部空間、底部厚度和想使用的材料，沒有量測就標未定。"
+          },
+          {
+            "title": "開啟 3D Builds",
+            "text": "在 Claude 設定 Capabilities 啟用雲端程式執行與檔案建立；在對話要求使用 3D Builds，或從網頁／桌面版 Library 或 Artifacts 的新增入口選取。"
+          },
+          {
+            "title": "調整並複核",
+            "text": "用下方需求建立模型，逐項核對尺寸與分格是否合理；若手動編輯後 Build it 製作說明過期，使用 Update 同步。"
+          },
+          {
+            "title": "匯出與預覽",
+            "text": "依用途在 Share → Export 選 STL、3MF 或 STEP；3D 列印可從 Build it 選擇印表機後下載 3MF。先在切片軟體檢查比例、方向、支撐和材料設定，不直接量產。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "example",
+          "outcome"
+        ],
+        "text": "虛構例子：三格桌面收納盤",
+        "updatedDate": "2026-12-23",
+        "sourceIds": [
+          "to-3d-builds",
+          "claude-3d-help",
+          "claude-3d-launch",
+          "claude-pricing"
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可複製設計需求",
+        "text": "請用 Claude 3D Builds 建立一個不承重的桌面零件收納盤。目標外徑 120 × 80 mm，高 15 mm，分成三格，底厚目標 2 mm，隔板厚度目標 2 mm，外角圓滑。先列尺寸表與各格可用內部尺寸；如有幾何衝突請指出並提出選項，不擅自縮小外徑。模型以概念驗證為主，請提供切片前檢查項目，不宣稱已列印或通過強度測試。"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "檢查項",
+          "目標（示意）",
+          "驗收方式"
+        ],
+        "rows": [
+          [
+            "外徑",
+            "120 × 80 mm",
+            "確認軟體單位與模型邊界"
+          ],
+          [
+            "高度",
+            "15 mm",
+            "核對是否符合放置空間"
+          ],
+          [
+            "底／隔板",
+            "各目標 2 mm",
+            "檢查模型與切片是否可成形"
+          ],
+          [
+            "分格",
+            "三格",
+            "檢查內部尺寸能否放物品"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期取得可編輯模型、尺寸清單與製作前檢查項。STL 主要保存形狀，3MF 可含列印資訊，STEP 適合其他 CAD 軟體但不保留建模特徵歷史；匯出並不代表模型可直接製作。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "limits"
+        ],
+        "text": "模擬不是實物品質保證",
+        "updatedDate": "2026-12-23",
+        "sourceIds": [
+          "to-3d-builds",
+          "claude-3d-help",
+          "claude-3d-launch",
+          "claude-pricing"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "官方提醒模擬和應力結果只是估算。尺寸、材料和製程需人工確認，若關乎安全應由專業人員測試；本文不設計這類物件。請勿上傳未授權的 CAD 圖、照片或私人資料。官方亦提醒 iOS 與 Safari 需符合版本條件。此案例為原創規格示意，未實際建模、切片或列印。"
+      }
+    ]
+  },
+  {
+    "id": "antigravity-mobile-remote-task-review",
+    "title": "Antigravity 手機遠端開發：先分清雲端與自己的電腦",
+    "summary": "手機可以建立雲端開發任務，也可以遙控已配對的本機開發環境。以一個不連外的簡單計算頁為練習，從手機查看進度、檢查修改與測試，再決定是否接受。",
+    "category": "AI 開發與 API",
+    "platforms": [
+      "Gemini",
+      "Google Antigravity"
+    ],
+    "cost": "免費額度",
+    "difficulty": "入門",
+    "originalDate": "2026-12-22",
+    "tags": [
+      "Antigravity",
+      "遠端代理",
+      "程式驗收"
+    ],
+    "aliases": [
+      "Antigravity Mobile",
+      "Remote Agents",
+      "Remote Control"
+    ],
+    "sources": [
+      {
+        "id": "ithome-antigravity-mobile",
+        "title": "iThome：Antigravity 行動版",
+        "url": "https://www.ithome.com.tw/news/181561",
+        "checked": "2026-12-23",
+        "role": "original",
+        "published": "2026-12-22"
+      },
+      {
+        "id": "google-antigravity-remote",
+        "title": "Google Antigravity Remote Agents 文件",
+        "url": "https://antigravity.google/docs/remote-agents/",
+        "checked": "2026-12-23",
+        "role": "official"
+      },
+      {
+        "id": "google-antigravity-plans",
+        "title": "Google Antigravity 方案與額度",
+        "url": "https://antigravity.google/docs/plans/",
+        "checked": "2026-12-23",
+        "role": "official"
+      },
+      {
+        "id": "google-antigravity-control",
+        "title": "Google Antigravity Remote Control 文件",
+        "url": "https://antigravity.google/docs/remote-control/",
+        "checked": "2026-12-23",
+        "role": "official"
+      },
+      {
+        "id": "google-antigravity-mobile",
+        "title": "Google AI Developers Forum 行動版公告",
+        "url": "https://discuss.ai.google.dev/t/google-antigravity-mobile-app-is-now-on-android-and-ios/216846",
+        "checked": "2026-12-23",
+        "role": "official",
+        "published": "2026-12-22"
+      }
+    ],
+    "date": "2026-12-23",
+    "updatedDate": "2026-12-23",
+    "costChecked": "2026-12-23",
+    "verification": "資料已查核／未實測",
+    "topicKey": "antigravity-mobile-remote-task-review",
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-23",
+        "summary": "首次建立完整操作、原創案例、驗收圖表及費用限制。",
+        "sourceIds": [
+          "ithome-antigravity-mobile",
+          "google-antigravity-remote",
+          "google-antigravity-plans",
+          "google-antigravity-control",
+          "google-antigravity-mobile"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-23",
+      "score": 94,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "具體手機交辦、審查及低風險 HTML 練習，直接對應開發工作。"
+        },
+        "accuracy": {
+          "score": 24,
+          "reason": "原文和官方雲端、本機、方案、行動端文件核對，區分兩種環境。"
+        },
+        "reproducibility": {
+          "score": 19,
+          "reason": "具操作路徑、權限預設、完整需求與可人工測試案例。"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "核實免費個人資格與週期額度，區分工作付費及不啟用超額。"
+        },
+        "visual": {
+          "score": 9,
+          "reason": "原生模式比較、流程圖及測試表説明執行位置與驗收。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "依選環境、費用、操作與例子編排，未以新功能新聞取代教學。"
+        }
+      }
+    },
+    "blocks": [
+      {
+        "type": "heading",
+        "section": [
+          "use",
+          "requirements"
+        ],
+        "text": "不在電腦旁，也能看進度，但先選執行環境",
+        "updatedDate": "2026-12-23",
+        "sourceIds": [
+          "ithome-antigravity-mobile",
+          "google-antigravity-remote",
+          "google-antigravity-plans",
+          "google-antigravity-control",
+          "google-antigravity-mobile"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "iThome 12 月 22 日報導 Google Antigravity 行動版。它是代理式開發工具，可從手機交辦及審查。官方行動版支援 Android 14 以上、iOS／iPadOS 26 以上，需合資格 Google 帳號；電腦不用裝軟體就可使用雲端模式，但本機模式需先配對 Antigravity 桌面版或 CLI。"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "模式",
+          "執行位置",
+          "電腦關機",
+          "適合情境"
+        ],
+        "rows": [
+          [
+            "Remote Agents",
+            "Google 隔離雲端環境",
+            "仍可執行",
+            "不需本機資料的小型練習"
+          ],
+          [
+            "Remote Control",
+            "已配對的本機",
+            "不能繼續本機運算",
+            "需使用本機檔案及工具的專案"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "cost"
+        ],
+        "text": "先使用個人帳號的基本額度",
+        "updatedDate": "2026-12-23",
+        "sourceIds": [
+          "ithome-antigravity-mobile",
+          "google-antigravity-remote",
+          "google-antigravity-plans",
+          "google-antigravity-control",
+          "google-antigravity-mobile"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "2026-12-23 查核：Remote Agents 與 Remote Control 對符合資格的個人 Google 帳號開放，包括 Free。免費方案具週期用量限制，官方列出週更新額度；實際可用模型、次數依容量與帳號。工作帳號需合資格方案且由管理員開啟，可能按使用量計費。本文用免費個人帳號的一次性練習，不啟用額外付費用量、雲端排程或 API。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "steps"
+        ],
+        "text": "在手機開新任務並保留審查權",
+        "updatedDate": "2026-12-23",
+        "sourceIds": [
+          "ithome-antigravity-mobile",
+          "google-antigravity-remote",
+          "google-antigravity-plans",
+          "google-antigravity-control",
+          "google-antigravity-mobile"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "登入並選 Remote",
+            "text": "從官方下載入口安裝 Antigravity Mobile，或在手機瀏覽器登入 antigravity.google.com。在裝置切換器選 Remote，不連接私人儲存庫或雲端硬碟。"
+          },
+          {
+            "title": "建立隔離練習",
+            "text": "選無專案或空白專案，選免費可用模型，將權限模式設為 Request Review（要求審查），避免預設快速批准模式。貼上下方範例需求。"
+          },
+          {
+            "title": "確認代理回報",
+            "text": "切換離開應用程式後可回首頁查看 Running、Needs you 或 Finished；在手機上檢查預覽、檔案變更、計畫與終端機請求，拒絕未說明的網路或安裝操作。"
+          },
+          {
+            "title": "對照驗收清單",
+            "text": "逐一用測試值核對頁面計算與錯誤提示，查看實際測試輸出。只有確認符合規格才接受；不將狀態 Finished 或推播當成驗收證據。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "example",
+          "outcome"
+        ],
+        "text": "案例：一個不連外的活動費用分攤頁",
+        "updatedDate": "2026-12-23",
+        "sourceIds": [
+          "ithome-antigravity-mobile",
+          "google-antigravity-remote",
+          "google-antigravity-plans",
+          "google-antigravity-control",
+          "google-antigravity-mobile"
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可複製交辦 Prompt",
+        "text": "請在空白雲端專案建立一個單檔 HTML 活動費用分攤頁，輸入總金額（非負整數新台幣）和人數（正整數）。輸出每人應付整數及餘數，說明餘數由幾人各加付 1 元。不要安裝套件、連線外部服務、讀取其他檔案、公開部署或提交 GitHub。先提出計畫與驗收表，完成後列出改動及實際執行的測試，無法測試要明說。"
+      },
+      {
+        "type": "diagram",
+        "caption": "原創流程｜手機交辦到人工驗收",
+        "nodes": [
+          {
+            "title": "手機輸入",
+            "detail": "小範圍需求與審查模式"
+          },
+          {
+            "title": "雲端代理",
+            "detail": "隔離環境製作單檔"
+          },
+          {
+            "title": "查看成果",
+            "detail": "預覽、差異與測試記錄"
+          },
+          {
+            "title": "人工決定",
+            "detail": "符合才接受，不自動發布"
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "headers": [
+          "輸入（虛構）",
+          "預期",
+          "核對重點"
+        ],
+        "rows": [
+          [
+            "100 元／3 人",
+            "33 元，餘 1 元",
+            "一人多付 1 元，合計 100"
+          ],
+          [
+            "120 元／4 人",
+            "30 元，餘 0 元",
+            "所有人同額"
+          ],
+          [
+            "100 元／0 人",
+            "顯示錯誤",
+            "不輸出無效金額"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期是一個可預覽的簡單頁面及測試證據。若代理只聲稱測試成功而未提供輸入輸出，請要求補證據；本文表格是設計的驗收條件，不是已執行結果。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "limits"
+        ],
+        "text": "雲端隔離不是自動安全保證",
+        "updatedDate": "2026-12-23",
+        "sourceIds": [
+          "ithome-antigravity-mobile",
+          "google-antigravity-remote",
+          "google-antigravity-plans",
+          "google-antigravity-control",
+          "google-antigravity-mobile"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "不要給代理私密檔案、憑證或正式部署權限。雲端任務與本機控制的資料位置、可用資源不同，不能把本機關機後的運算保證套用到 Remote Control。通知受裝置權限和連線影響，請直接查任務狀態。官方功能、費用及限制已查核，未在真實裝置實測。"
+      }
+    ]
+  },
+  {
     "id": "claude-cowork-meal-shopping-draft",
     "topicKey": "claude-cowork-meal-shopping-draft",
     "title": "用 Claude Cowork 規劃每週菜單：先盤點冰箱，再產生採買草稿",

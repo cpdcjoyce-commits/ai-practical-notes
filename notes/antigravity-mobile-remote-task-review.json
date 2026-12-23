@@ -1,0 +1,304 @@
+{
+  "id": "antigravity-mobile-remote-task-review",
+  "title": "Antigravity 手機遠端開發：先分清雲端與自己的電腦",
+  "summary": "手機可以建立雲端開發任務，也可以遙控已配對的本機開發環境。以一個不連外的簡單計算頁為練習，從手機查看進度、檢查修改與測試，再決定是否接受。",
+  "category": "AI 開發與 API",
+  "platforms": [
+    "Gemini",
+    "Google Antigravity"
+  ],
+  "cost": "免費額度",
+  "difficulty": "入門",
+  "originalDate": "2026-12-22",
+  "tags": [
+    "Antigravity",
+    "遠端代理",
+    "程式驗收"
+  ],
+  "aliases": [
+    "Antigravity Mobile",
+    "Remote Agents",
+    "Remote Control"
+  ],
+  "sources": [
+    {
+      "id": "ithome-antigravity-mobile",
+      "title": "iThome：Antigravity 行動版",
+      "url": "https://www.ithome.com.tw/news/181561",
+      "checked": "2026-12-23",
+      "role": "original",
+      "published": "2026-12-22"
+    },
+    {
+      "id": "google-antigravity-remote",
+      "title": "Google Antigravity Remote Agents 文件",
+      "url": "https://antigravity.google/docs/remote-agents/",
+      "checked": "2026-12-23",
+      "role": "official"
+    },
+    {
+      "id": "google-antigravity-plans",
+      "title": "Google Antigravity 方案與額度",
+      "url": "https://antigravity.google/docs/plans/",
+      "checked": "2026-12-23",
+      "role": "official"
+    },
+    {
+      "id": "google-antigravity-control",
+      "title": "Google Antigravity Remote Control 文件",
+      "url": "https://antigravity.google/docs/remote-control/",
+      "checked": "2026-12-23",
+      "role": "official"
+    },
+    {
+      "id": "google-antigravity-mobile",
+      "title": "Google AI Developers Forum 行動版公告",
+      "url": "https://discuss.ai.google.dev/t/google-antigravity-mobile-app-is-now-on-android-and-ios/216846",
+      "checked": "2026-12-23",
+      "role": "official",
+      "published": "2026-12-22"
+    }
+  ],
+  "date": "2026-12-23",
+  "updatedDate": "2026-12-23",
+  "costChecked": "2026-12-23",
+  "verification": "資料已查核／未實測",
+  "topicKey": "antigravity-mobile-remote-task-review",
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-23",
+      "summary": "首次建立完整操作、原創案例、驗收圖表及費用限制。",
+      "sourceIds": [
+        "ithome-antigravity-mobile",
+        "google-antigravity-remote",
+        "google-antigravity-plans",
+        "google-antigravity-control",
+        "google-antigravity-mobile"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-23",
+    "score": 94,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "具體手機交辦、審查及低風險 HTML 練習，直接對應開發工作。"
+      },
+      "accuracy": {
+        "score": 24,
+        "reason": "原文和官方雲端、本機、方案、行動端文件核對，區分兩種環境。"
+      },
+      "reproducibility": {
+        "score": 19,
+        "reason": "具操作路徑、權限預設、完整需求與可人工測試案例。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "核實免費個人資格與週期額度，區分工作付費及不啟用超額。"
+      },
+      "visual": {
+        "score": 9,
+        "reason": "原生模式比較、流程圖及測試表説明執行位置與驗收。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "依選環境、費用、操作與例子編排，未以新功能新聞取代教學。"
+      }
+    }
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "section": [
+        "use",
+        "requirements"
+      ],
+      "text": "不在電腦旁，也能看進度，但先選執行環境",
+      "updatedDate": "2026-12-23",
+      "sourceIds": [
+        "ithome-antigravity-mobile",
+        "google-antigravity-remote",
+        "google-antigravity-plans",
+        "google-antigravity-control",
+        "google-antigravity-mobile"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "iThome 12 月 22 日報導 Google Antigravity 行動版。它是代理式開發工具，可從手機交辦及審查。官方行動版支援 Android 14 以上、iOS／iPadOS 26 以上，需合資格 Google 帳號；電腦不用裝軟體就可使用雲端模式，但本機模式需先配對 Antigravity 桌面版或 CLI。"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "模式",
+        "執行位置",
+        "電腦關機",
+        "適合情境"
+      ],
+      "rows": [
+        [
+          "Remote Agents",
+          "Google 隔離雲端環境",
+          "仍可執行",
+          "不需本機資料的小型練習"
+        ],
+        [
+          "Remote Control",
+          "已配對的本機",
+          "不能繼續本機運算",
+          "需使用本機檔案及工具的專案"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "cost"
+      ],
+      "text": "先使用個人帳號的基本額度",
+      "updatedDate": "2026-12-23",
+      "sourceIds": [
+        "ithome-antigravity-mobile",
+        "google-antigravity-remote",
+        "google-antigravity-plans",
+        "google-antigravity-control",
+        "google-antigravity-mobile"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-23 查核：Remote Agents 與 Remote Control 對符合資格的個人 Google 帳號開放，包括 Free。免費方案具週期用量限制，官方列出週更新額度；實際可用模型、次數依容量與帳號。工作帳號需合資格方案且由管理員開啟，可能按使用量計費。本文用免費個人帳號的一次性練習，不啟用額外付費用量、雲端排程或 API。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "steps"
+      ],
+      "text": "在手機開新任務並保留審查權",
+      "updatedDate": "2026-12-23",
+      "sourceIds": [
+        "ithome-antigravity-mobile",
+        "google-antigravity-remote",
+        "google-antigravity-plans",
+        "google-antigravity-control",
+        "google-antigravity-mobile"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "登入並選 Remote",
+          "text": "從官方下載入口安裝 Antigravity Mobile，或在手機瀏覽器登入 antigravity.google.com。在裝置切換器選 Remote，不連接私人儲存庫或雲端硬碟。"
+        },
+        {
+          "title": "建立隔離練習",
+          "text": "選無專案或空白專案，選免費可用模型，將權限模式設為 Request Review（要求審查），避免預設快速批准模式。貼上下方範例需求。"
+        },
+        {
+          "title": "確認代理回報",
+          "text": "切換離開應用程式後可回首頁查看 Running、Needs you 或 Finished；在手機上檢查預覽、檔案變更、計畫與終端機請求，拒絕未說明的網路或安裝操作。"
+        },
+        {
+          "title": "對照驗收清單",
+          "text": "逐一用測試值核對頁面計算與錯誤提示，查看實際測試輸出。只有確認符合規格才接受；不將狀態 Finished 或推播當成驗收證據。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "example",
+        "outcome"
+      ],
+      "text": "案例：一個不連外的活動費用分攤頁",
+      "updatedDate": "2026-12-23",
+      "sourceIds": [
+        "ithome-antigravity-mobile",
+        "google-antigravity-remote",
+        "google-antigravity-plans",
+        "google-antigravity-control",
+        "google-antigravity-mobile"
+      ]
+    },
+    {
+      "type": "code",
+      "label": "可複製交辦 Prompt",
+      "text": "請在空白雲端專案建立一個單檔 HTML 活動費用分攤頁，輸入總金額（非負整數新台幣）和人數（正整數）。輸出每人應付整數及餘數，說明餘數由幾人各加付 1 元。不要安裝套件、連線外部服務、讀取其他檔案、公開部署或提交 GitHub。先提出計畫與驗收表，完成後列出改動及實際執行的測試，無法測試要明說。"
+    },
+    {
+      "type": "diagram",
+      "caption": "原創流程｜手機交辦到人工驗收",
+      "nodes": [
+        {
+          "title": "手機輸入",
+          "detail": "小範圍需求與審查模式"
+        },
+        {
+          "title": "雲端代理",
+          "detail": "隔離環境製作單檔"
+        },
+        {
+          "title": "查看成果",
+          "detail": "預覽、差異與測試記錄"
+        },
+        {
+          "title": "人工決定",
+          "detail": "符合才接受，不自動發布"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        "輸入（虛構）",
+        "預期",
+        "核對重點"
+      ],
+      "rows": [
+        [
+          "100 元／3 人",
+          "33 元，餘 1 元",
+          "一人多付 1 元，合計 100"
+        ],
+        [
+          "120 元／4 人",
+          "30 元，餘 0 元",
+          "所有人同額"
+        ],
+        [
+          "100 元／0 人",
+          "顯示錯誤",
+          "不輸出無效金額"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期是一個可預覽的簡單頁面及測試證據。若代理只聲稱測試成功而未提供輸入輸出，請要求補證據；本文表格是設計的驗收條件，不是已執行結果。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "limits"
+      ],
+      "text": "雲端隔離不是自動安全保證",
+      "updatedDate": "2026-12-23",
+      "sourceIds": [
+        "ithome-antigravity-mobile",
+        "google-antigravity-remote",
+        "google-antigravity-plans",
+        "google-antigravity-control",
+        "google-antigravity-mobile"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "不要給代理私密檔案、憑證或正式部署權限。雲端任務與本機控制的資料位置、可用資源不同，不能把本機關機後的運算保證套用到 Remote Control。通知受裝置權限和連線影響，請直接查任務狀態。官方功能、費用及限制已查核，未在真實裝置實測。"
+    }
+  ]
+}
