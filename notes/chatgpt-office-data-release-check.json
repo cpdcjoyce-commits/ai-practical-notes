@@ -1,0 +1,260 @@
+{
+  "id": "chatgpt-office-data-release-check",
+  "title": "用 ChatGPT 整理工作資料前，先做一張可上傳／不可上傳檢查表",
+  "summary": "把員工的 AI 資料治理轉成三個可執行動作：先判斷資料能否離開公司、以虛構或最少資料練習、送出前回查證據與責任人。關閉模型訓練不代表取得公司上傳許可。",
+  "category": "AI 辦公與生產力",
+  "platforms": [
+    "ChatGPT",
+    "Claude",
+    "Gemini"
+  ],
+  "cost": "免費額度",
+  "difficulty": "入門",
+  "date": "2026-12-25",
+  "originalDate": "2026-12-24",
+  "costChecked": "2026-12-25",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "資料治理",
+    "隱私",
+    "人工覆核"
+  ],
+  "topicKey": "chatgpt-office-data-release-check",
+  "aliases": [
+    "員工 AI 資料審查",
+    "工作資料上傳門檻"
+  ],
+  "updatedDate": "2026-12-25",
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-25",
+      "summary": "首次整理實作路徑、原創驗收案例及限制，提供可重複使用的操作指南。",
+      "sourceIds": [
+        "104-ai-governance",
+        "openai-data-controls",
+        "openai-free",
+        "nist-ai-rmf"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-25",
+    "score": 93,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "主管摘要練習把資料分類、數字重算、責任歸屬串成可用流程。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "原始全文與官方資料控管、免費方案及 NIST 框架核對，不使用未查統計。"
+      },
+      "reproducibility": {
+        "score": 19,
+        "reason": "從上傳前到交付，四步與可複製虛構資料皆具體。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "明確免費文字練習及使用量、企業核准條件。"
+      },
+      "visual": {
+        "score": 9,
+        "reason": "分類表及流程圖教讀者何時停下，數字示例可自行核算。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "先回答上傳決策，最後說明限制；內容不依賴術語或真實個資。"
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "104-ai-governance",
+      "title": "104職場力｜AI治理是什麼？上班族為什麼要學？",
+      "url": "https://blog.104.com.tw/ai-governance-training-basics-for-employees/",
+      "role": "original",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "openai-data-controls",
+      "title": "OpenAI Help｜ChatGPT 中的資料控管",
+      "url": "https://help.openai.com/zh-hant/articles/7730893-data-controls-in-chatgpt",
+      "role": "official",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "openai-free",
+      "title": "OpenAI Help｜ChatGPT Free Tier FAQ",
+      "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+      "role": "official",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "nist-ai-rmf",
+      "title": "NIST｜Generative Artificial Intelligence Profile",
+      "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+      "role": "official",
+      "checked": "2026-12-25",
+      "published": "2024-07-26"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": "use",
+      "text": "資料不必全部貼給 AI 才能開始",
+      "updatedDate": "2026-12-25",
+      "sourceIds": [
+        "104-ai-governance",
+        "nist-ai-rmf"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "上班族常見的需求是把一份客訴表或銷售報表整理成主管摘要。先判斷資料是否可外傳，再保留完成任務必要的部分。AI 治理不是讓人永遠不能使用工具，而是把權限、查核及責任寫進工作流程。"
+    },
+    {
+      "type": "diagram",
+      "caption": "原創流程：資料先分類，輸出再人工驗收",
+      "nodes": [
+        {
+          "title": "核准工具",
+          "detail": "公司允許的帳號與用途"
+        },
+        {
+          "title": "資料最小化",
+          "detail": "只用必要且可上傳的欄位"
+        },
+        {
+          "title": "AI 產出草稿",
+          "detail": "不自動寄送或承諾"
+        },
+        {
+          "title": "回查與簽核",
+          "detail": "證據、數字、負責人"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "requirements",
+        "cost"
+      ],
+      "text": "先確認政策與資料控管",
+      "updatedDate": "2026-12-25",
+      "sourceIds": [
+        "openai-data-controls",
+        "openai-free"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "需要公司的核准工具與資料分類規範，以及一份完全虛構的練習表。ChatGPT Free 可使用聊天及部分資料分析功能，受用量限制；本練習只需文字提示與人工核對，不需要訂閱、外掛或 API。若公司未核准個人 AI 帳號，不要以免費方案為由上傳公司文件。"
+    },
+    {
+      "type": "paragraph",
+      "text": "以 ChatGPT 個人工作區為例，可在設定的資料控管檢查模型改善選項。關閉訓練不會刪除聊天；帳號與管理工作區設定不同。公司規定優先於個人的隱私設定，不應把不同平台的留存或訓練政策視為相同。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "三個關卡：上傳前、產出後、交付前",
+      "updatedDate": "2026-12-25",
+      "sourceIds": [
+        "104-ai-governance",
+        "openai-data-controls"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "先看分類",
+          "text": "確認工具和用途經公司允許。若資料內有客戶識別資訊、合約或未公開數字，先停下並依公司規範處理；不確定就先找權責單位。"
+        },
+        {
+          "title": "只保留必要資料",
+          "text": "在公司核准的環境內將姓名換為不具識別性的虛構代號，移除不必要的欄位；若仍可重識別或有機密，不上傳。"
+        },
+        {
+          "title": "核對結果",
+          "text": "要求 AI 列原始資料編號、算式及待確認項目。使用原始紀錄重新計算數值，標出無法佐證的句子。"
+        },
+        {
+          "title": "保留交付證據",
+          "text": "記錄使用工具、資料版本、人工覆核及決策人，重要決策由有權責的人確認；如誤傳資料，依公司流程通報。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "example",
+        "outcome"
+      ],
+      "text": "示範：一份虛構客訴摘要怎麼判斷",
+      "updatedDate": "2026-12-25",
+      "sourceIds": [
+        "104-ai-governance",
+        "openai-data-controls"
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        "資料",
+        "處理方式",
+        "理由"
+      ],
+      "rows": [
+        [
+          "公開退貨規則",
+          "經公司核准後可引用",
+          "公開並仍需核對版本"
+        ],
+        [
+          "姓名及電話",
+          "不貼入個人 AI",
+          "不必要的識別資訊"
+        ],
+        [
+          "匿名虛構件數",
+          "可做練習",
+          "沒有真實客戶資料"
+        ],
+        [
+          "未公開合約單價",
+          "停止並查公司規範",
+          "可能是商業機密"
+        ]
+      ]
+    },
+    {
+      "type": "code",
+      "label": "可複製 Prompt（只使用虛構資料）",
+      "text": "請根據下列虛構資料整理主管週報：A01 退貨詢問 3 件；A02 配送詢問 5 件；A03 退款原因未記錄。請輸出分類、件數、資料編號、需補查項目。沒有資料就寫待確認，不猜測、不增加人名或未提供的百分比。"
+    },
+    {
+      "type": "paragraph",
+      "text": "示意驗收：已知件數合計 8，A03 沒有提供件數，不加入合計；退款原因列待確認。預期得到含原始編號的草稿，讀者可自己重算。"
+    },
+    {
+      "type": "heading",
+      "section": "limits",
+      "text": "匿名不等於一定安全，AI 也不負最終責任",
+      "updatedDate": "2026-12-25",
+      "sourceIds": [
+        "openai-data-controls",
+        "nist-ai-rmf"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "即使去掉姓名，其他欄位組合仍可能辨認個人；只使用虛構資料或公司明確核准的資料。關閉模型改善選項不是保密保證，提交產品回饋也可能涉及整段對話。不要用這張表取代公司法遵、資安規範及事件通報程序。來源表日期為 2026-12-24，本篇不引用未獨立核對的產業成長數字。"
+    }
+  ]
+}

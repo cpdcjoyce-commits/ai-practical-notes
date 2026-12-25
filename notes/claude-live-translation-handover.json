@@ -1,0 +1,266 @@
+{
+  "id": "claude-live-translation-handover",
+  "title": "Claude 即時口譯：接待外賓時，把交期與數量留給書面確認",
+  "summary": "用一支手機協助兩人跨語溝通，先確認對方同意，再用短句翻譯，最後把會影響交付的數字整理成待確認文字。適合出差與接待，不把 AI 口譯當正式承諾。",
+  "category": "AI 生活與學習",
+  "platforms": [
+    "Claude"
+  ],
+  "cost": "付費",
+  "difficulty": "入門",
+  "date": "2026-12-25",
+  "originalDate": "2026-12-24",
+  "costChecked": "2026-12-25",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "即時口譯",
+    "外賓接待",
+    "書面驗收"
+  ],
+  "topicKey": "claude-live-translation-handover",
+  "aliases": [
+    "Claude live translation",
+    "雙語接待確認"
+  ],
+  "updatedDate": "2026-12-25",
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-25",
+      "summary": "首次整理實作路徑、原創驗收案例及限制，提供可重複使用的操作指南。",
+      "sourceIds": [
+        "104-claude-translation",
+        "claude-live-translation",
+        "claude-live-release",
+        "claude-plan",
+        "claude-ultra-plan"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-25",
+    "score": 93,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "接待樣品案例可直接使用，數量與日期有清楚驗收界線。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "官方操作、支援方案、隱私及費用文件與原始文章互核。"
+      },
+      "reproducibility": {
+        "score": 19,
+        "reason": "手機入口、語言、告知同意及書面確認均有具體步驟。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "區分付費即時口譯、免費文字準備及當地價格差異。"
+      },
+      "visual": {
+        "score": 9,
+        "reason": "流程圖與三欄確認表可辨識何時須停止及人工處理。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "依接待順序整理，短段落，明確標示虛構案例與未實測。"
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "104-claude-translation",
+      "title": "104職場力｜Claude即時口譯怎麼用？",
+      "url": "https://blog.104.com.tw/claude-live-translation-guide-business-trip/",
+      "role": "original",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "claude-live-translation",
+      "title": "Anthropic｜Use live translation",
+      "url": "https://support.claude.com/en/articles/19080023-use-live-translation",
+      "role": "official",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "claude-live-release",
+      "title": "Anthropic｜Claude can now translate conversations out loud",
+      "url": "https://claude.com/changelog/claude-translates-face-to-face-conversations",
+      "role": "official",
+      "checked": "2026-12-25",
+      "published": "2026-12-17"
+    },
+    {
+      "id": "claude-plan",
+      "title": "Claude｜Plans & Pricing",
+      "url": "https://claude.com/pricing?content_language=English",
+      "role": "official",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "claude-ultra-plan",
+      "title": "Anthropic｜The Max 20x plan is now called Ultra",
+      "url": "https://claude.com/changelog/ultra-plan",
+      "role": "official",
+      "checked": "2026-12-25",
+      "published": "2026-10-30"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": "use",
+      "text": "讓手機協助接待，而不是替你答應訂單",
+      "updatedDate": "2026-12-25",
+      "sourceIds": [
+        "104-claude-translation",
+        "claude-live-translation"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "接待外賓最怕聽懂大意，卻把交付日期或數量聽反。Claude 的面對面口譯可讓兩個人共用一支手機，輪流說話並看譯文；將需要承擔責任的資訊另外記下來，避免一段流暢的語音被誤認為確認過的商業條件。"
+    },
+    {
+      "type": "diagram",
+      "caption": "原創流程：口譯只協助理解，承諾另行確認",
+      "nodes": [
+        {
+          "title": "取得同意",
+          "detail": "說明 AI 翻譯及文字保存"
+        },
+        {
+          "title": "輪流說短句",
+          "detail": "確認語言與譯文"
+        },
+        {
+          "title": "辨識關鍵數字",
+          "detail": "金額、數量、日期分開"
+        },
+        {
+          "title": "書面確認",
+          "detail": "雙方確認後才交辦"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "requirements",
+        "cost"
+      ],
+      "text": "先確認手機、方案與資料界線",
+      "updatedDate": "2026-12-25",
+      "sourceIds": [
+        "claude-live-translation",
+        "claude-live-release",
+        "claude-plan",
+        "claude-ultra-plan"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "截至 2026-12-25，即時口譯是 iPhone、Android 上的 Beta 功能，限 Pro、Max、Ultra 個人方案，消耗一般用量。官網資料顯示 Pro 月繳 US$20、Max US$100、Ultra US$200；未含適用稅，實際當地或 App 內價格可能不同。免費帳號可先用一般文字聊天準備句子，但不是免費即時口譯。不要為本練習升級或購買服務。"
+    },
+    {
+      "type": "paragraph",
+      "text": "先更新手機 App、確認網路及麥克風權限。官方指出即使連接耳機也會使用手機喇叭和麥克風。只選可公開的接待情境，勿在旁人可聽見的場所談機密。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "把一場會面拆成四個小動作",
+      "updatedDate": "2026-12-25",
+      "sourceIds": [
+        "claude-live-translation"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "建立口譯",
+          "text": "開啟手機 Claude 新聊天，請它協助與說日語的人交談，檢查語言卡片；如未出現則不假設功能可用。"
+        },
+        {
+          "title": "確認同意",
+          "text": "告訴對方正在使用 AI，轉譯文字會留在聊天紀錄，對方同意後再把手機放在中間並開始。"
+        },
+        {
+          "title": "逐項覆述",
+          "text": "一次只說一件事。數量、日期、幣別分開覆述；聽不清楚時長按該譯文並要求再次朗讀。"
+        },
+        {
+          "title": "結束並整理",
+          "text": "按關閉結束，從聊天紀錄摘出待確認條件；由負責人撰寫並核對訊息，取得對方書面確認。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "example",
+        "outcome"
+      ],
+      "text": "練習：把樣品會面變成三個確認欄位",
+      "updatedDate": "2026-12-25",
+      "sourceIds": [
+        "104-claude-translation",
+        "claude-live-translation"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "以下是虛構場景，不是軟體實測。雙方約定樣品 12 件、2027 年 1 月 8 日交付、配送費尚未談妥。若譯文將 12 件寫為 20 件，不能靠猜測修正。"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "欄位",
+        "口譯紀錄",
+        "書面確認"
+      ],
+      "rows": [
+        [
+          "樣品數量",
+          "12 或 20 件？",
+          "請對方確認 12 件"
+        ],
+        [
+          "交付日期",
+          "1 月 8 日",
+          "確認年份為 2027"
+        ],
+        [
+          "配送費",
+          "沒有說明",
+          "待確認，不填 0"
+        ]
+      ]
+    },
+    {
+      "type": "code",
+      "label": "會後文字整理 Prompt",
+      "text": "請整理以下匿名口譯逐字內容。欄位為：事項、對方原句、我方理解、待對方確認。數量、日期及費用若有歧義就並列，不自行補值；尚未確認的項目不得寫成承諾。輸出一份待人工核對的雙語訊息草稿。"
+    },
+    {
+      "type": "paragraph",
+      "text": "預期得到可逐項核對的會後清單，而非自動成立的合約。只有對方回覆並確認後，才將內容輸入正式交付表。"
+    },
+    {
+      "type": "heading",
+      "section": "limits",
+      "text": "什麼時候不要用口譯",
+      "updatedDate": "2026-12-25",
+      "sourceIds": [
+        "claude-live-translation"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "官方說明音訊轉成文字後刪除，即時口譯聊天不作訓練，但文字保留在聊天紀錄，不能因此認為沒有資料風險。離開 App 或鎖定手機會結束口譯；需要緊急、醫療或法律翻譯時改由適當專業人員處理。本文未實測，請以帳號實際入口及公司政策為準。來源表日期為 2026-12-24；官方功能公告為 12/17。"
+    }
+  ]
+}

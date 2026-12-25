@@ -1,5 +1,781 @@
 window.AI_NOTES = [
   {
+    "id": "claude-structured-output-response-gate",
+    "title": "Claude 5.6 JSON 驗收：HTTP 成功不代表資料能入帳",
+    "summary": "把 API 回應的停止原因、JSON 解析和業務條件分成三道檢查。先用免費離線 Python 模擬發票資料，確認不合格回應不能進入帳務流程，再考慮改版。",
+    "category": "AI 開發與 API",
+    "platforms": [
+      "Claude"
+    ],
+    "cost": "付費",
+    "difficulty": "進階",
+    "date": "2026-12-25",
+    "originalDate": "2026-12-24",
+    "costChecked": "2026-12-25",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "JSON",
+      "API",
+      "離線測試",
+      "資料驗收"
+    ],
+    "topicKey": "claude-structured-output-response-gate",
+    "aliases": [
+      "Structured Outputs v2",
+      "schema_enforcement_failed"
+    ],
+    "updatedDate": "2026-12-25",
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-25",
+        "summary": "首次整理實作路徑、原創驗收案例及限制，提供可重複使用的操作指南。",
+        "sourceIds": [
+          "ithome-json",
+          "claude-json-trouble",
+          "claude-opus-migration",
+          "claude-api-price"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-25",
+      "score": 93,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "用發票資料入帳風險呈現三道可用驗收，避免錯誤直接寫入。"
+        },
+        "accuracy": {
+          "score": 24,
+          "reason": "原始報導與官方停止原因、遷移及費用文件互核。"
+        },
+        "reproducibility": {
+          "score": 18,
+          "reason": "有完整離線程式與四組預期結果；未宣稱實際執行。"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "列出 API 基本單價、失敗可能計費與零 API 的練習路徑。"
+        },
+        "visual": {
+          "score": 9,
+          "reason": "三關流程和測試表清楚分出傳輸、格式、業務及人工。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "以問題、做法、案例和限制展開，避免過量 SDK 術語。"
+        }
+      }
+    },
+    "sources": [
+      {
+        "id": "ithome-json",
+        "title": "iThome｜Claude新模型不再保證JSON輸出符合指定格式，規格不符仍計費",
+        "url": "https://www.ithome.com.tw/news/181643",
+        "role": "original",
+        "checked": "2026-12-25",
+        "published": "2026-12-24"
+      },
+      {
+        "id": "claude-json-trouble",
+        "title": "Claude Platform Docs｜Troubleshooting structured outputs",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
+        "role": "official",
+        "checked": "2026-12-25"
+      },
+      {
+        "id": "claude-opus-migration",
+        "title": "Claude Platform Docs｜Claude Opus 5.6 migration guide",
+        "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide?trk=public_post_comment-text",
+        "role": "official",
+        "checked": "2026-12-25"
+      },
+      {
+        "id": "claude-api-price",
+        "title": "Claude Platform Docs｜定價",
+        "url": "https://platform.claude.com/docs/zh-TW/about-claude/pricing",
+        "role": "official",
+        "checked": "2026-12-25"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": "use",
+        "text": "先把成功傳輸與成功交付分開",
+        "updatedDate": "2026-12-25",
+        "sourceIds": [
+          "ithome-json",
+          "claude-json-trouble"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Claude Opus 5.6 與 Sonnet 5.6 的結構化輸出可能在 HTTP 成功時仍不符合預期。報表或發票系統若直接讀出金額寫入資料庫，錯誤就會悄悄擴散。先建立一個接收資料的關卡，不依賴模型回覆看起來像 JSON。"
+      },
+      {
+        "type": "diagram",
+        "caption": "原創流程：三道關卡全部通過才交給人工或下游系統",
+        "nodes": [
+          {
+            "title": "停止原因",
+            "detail": "end_turn 才解析文字 JSON"
+          },
+          {
+            "title": "格式驗收",
+            "detail": "解析且欄位型別符合"
+          },
+          {
+            "title": "業務規則",
+            "detail": "金額、幣別等合理性檢查"
+          },
+          {
+            "title": "待覆核輸出",
+            "detail": "僅列資料草稿，不執行付款"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "requirements",
+          "cost"
+        ],
+        "text": "不必呼叫 API 就能先練習",
+        "updatedDate": "2026-12-25",
+        "sourceIds": [
+          "claude-api-price",
+          "ithome-json"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "練習使用 Python 3 標準函式庫，不需要帳號、網路或付費 API。正式 Claude API 則按使用量計價：截至 2026-12-25，Opus 5.6 基本輸入／輸出每百萬 Token 分別 US$4／20，Sonnet 5.6 為 US$2／10；快取等另依官方定價。失敗的生成也可能計費，勿無限重試。"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "把驗收放在資料庫之前",
+        "updatedDate": "2026-12-25",
+        "sourceIds": [
+          "claude-json-trouble",
+          "claude-opus-migration"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "保留停止原因",
+            "text": "在現有程式記錄 HTTP 狀態及 stop_reason；只有 end_turn 才嘗試解析文字 JSON，其他狀態列入失敗佇列。"
+          },
+          {
+            "title": "檢查格式",
+            "text": "解析文字後核對必填欄位與型別；實際使用應搭配完整 JSON Schema 驗證器，不能只檢查括號。"
+          },
+          {
+            "title": "檢查業務",
+            "text": "確認金額為非負整數、幣別為本範例允許的 TWD，並將資料和原始發票核對後才交給會計人員。"
+          },
+          {
+            "title": "先在離線測試重跑",
+            "text": "以三種壞輸入及一種好輸入驗證程式；如須重試 API，限定次數並確認先前工具是否已執行，防止重複寫入。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "example",
+          "outcome"
+        ],
+        "text": "用四筆合成回應驗證攔截條件",
+        "updatedDate": "2026-12-25",
+        "sourceIds": [
+          "claude-json-trouble"
+        ]
+      },
+      {
+        "type": "code",
+        "label": "Python 3：不連網的最小驗收範例",
+        "text": "import json\n\ndef check(reason, raw):\n    if reason != \"end_turn\":\n        return \"拒收：停止原因\"\n    try:\n        x = json.loads(raw)\n    except (ValueError, TypeError):\n        return \"拒收：JSON 不完整\"\n    if (not isinstance(x, dict)\n        or set(x) != {\"amount\", \"currency\"}\n        or type(x[\"amount\"]) is not int\n        or x[\"amount\"] \u003c 0\n        or x[\"currency\"] != \"TWD\"):\n        return \"拒收：欄位或業務規則\"\n    return \"待人工覆核\"\n\ncases = [\n    (\"end_turn\", '{\"amount\":1200,\"currency\":\"TWD\"}'),\n    (\"schema_enforcement_failed\", '{\"amount\":1200}'),\n    (\"end_turn\", '{\"amount\":'),\n    (\"end_turn\", '{\"amount\":\"1200\",\"currency\":\"TWD\"}'),\n]\nfor reason, raw in cases:\n    print(check(reason, raw))"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "停止原因或資料",
+          "預期結果（示意）"
+        ],
+        "rows": [
+          [
+            "end_turn，正確金額及幣別",
+            "待人工覆核"
+          ],
+          [
+            "schema_enforcement_failed",
+            "拒收：停止原因"
+          ],
+          [
+            "end_turn，JSON 截斷",
+            "拒收：JSON 不完整"
+          ],
+          [
+            "end_turn，金額是字串",
+            "拒收：欄位或業務規則"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期只讓第一筆進入人工覆核清單。本段是合成資料的練習程式，未實際執行；成功解析不代表真實金額已核對。"
+      },
+      {
+        "type": "heading",
+        "section": "limits",
+        "text": "不要把重新送出請求當作無害操作",
+        "updatedDate": "2026-12-25",
+        "sourceIds": [
+          "ithome-json",
+          "claude-json-trouble",
+          "claude-opus-migration"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "此例專注於 Anthropic 文字 JSON 回應，不是完整 SDK 程式。嚴格工具呼叫要另查 tool_use 停止原因；Bedrock 與相容介面可能有不同錯誤表示。若格式失敗，應丟棄該回應而不執行其中工具，且注意伺服端工具可能已先執行。正式部署還需要去重鍵、交易控制、錯誤日誌及來源資料比對；本例沒有發送任何 API 請求。"
+      }
+    ]
+  },
+  {
+    "id": "claude-live-translation-handover",
+    "title": "Claude 即時口譯：接待外賓時，把交期與數量留給書面確認",
+    "summary": "用一支手機協助兩人跨語溝通，先確認對方同意，再用短句翻譯，最後把會影響交付的數字整理成待確認文字。適合出差與接待，不把 AI 口譯當正式承諾。",
+    "category": "AI 生活與學習",
+    "platforms": [
+      "Claude"
+    ],
+    "cost": "付費",
+    "difficulty": "入門",
+    "date": "2026-12-25",
+    "originalDate": "2026-12-24",
+    "costChecked": "2026-12-25",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "即時口譯",
+      "外賓接待",
+      "書面驗收"
+    ],
+    "topicKey": "claude-live-translation-handover",
+    "aliases": [
+      "Claude live translation",
+      "雙語接待確認"
+    ],
+    "updatedDate": "2026-12-25",
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-25",
+        "summary": "首次整理實作路徑、原創驗收案例及限制，提供可重複使用的操作指南。",
+        "sourceIds": [
+          "104-claude-translation",
+          "claude-live-translation",
+          "claude-live-release",
+          "claude-plan",
+          "claude-ultra-plan"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-25",
+      "score": 93,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "接待樣品案例可直接使用，數量與日期有清楚驗收界線。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "官方操作、支援方案、隱私及費用文件與原始文章互核。"
+        },
+        "reproducibility": {
+          "score": 19,
+          "reason": "手機入口、語言、告知同意及書面確認均有具體步驟。"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "區分付費即時口譯、免費文字準備及當地價格差異。"
+        },
+        "visual": {
+          "score": 9,
+          "reason": "流程圖與三欄確認表可辨識何時須停止及人工處理。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "依接待順序整理，短段落，明確標示虛構案例與未實測。"
+        }
+      }
+    },
+    "sources": [
+      {
+        "id": "104-claude-translation",
+        "title": "104職場力｜Claude即時口譯怎麼用？",
+        "url": "https://blog.104.com.tw/claude-live-translation-guide-business-trip/",
+        "role": "original",
+        "checked": "2026-12-25"
+      },
+      {
+        "id": "claude-live-translation",
+        "title": "Anthropic｜Use live translation",
+        "url": "https://support.claude.com/en/articles/19080023-use-live-translation",
+        "role": "official",
+        "checked": "2026-12-25"
+      },
+      {
+        "id": "claude-live-release",
+        "title": "Anthropic｜Claude can now translate conversations out loud",
+        "url": "https://claude.com/changelog/claude-translates-face-to-face-conversations",
+        "role": "official",
+        "checked": "2026-12-25",
+        "published": "2026-12-17"
+      },
+      {
+        "id": "claude-plan",
+        "title": "Claude｜Plans \u0026 Pricing",
+        "url": "https://claude.com/pricing?content_language=English",
+        "role": "official",
+        "checked": "2026-12-25"
+      },
+      {
+        "id": "claude-ultra-plan",
+        "title": "Anthropic｜The Max 20x plan is now called Ultra",
+        "url": "https://claude.com/changelog/ultra-plan",
+        "role": "official",
+        "checked": "2026-12-25",
+        "published": "2026-10-30"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": "use",
+        "text": "讓手機協助接待，而不是替你答應訂單",
+        "updatedDate": "2026-12-25",
+        "sourceIds": [
+          "104-claude-translation",
+          "claude-live-translation"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "接待外賓最怕聽懂大意，卻把交付日期或數量聽反。Claude 的面對面口譯可讓兩個人共用一支手機，輪流說話並看譯文；將需要承擔責任的資訊另外記下來，避免一段流暢的語音被誤認為確認過的商業條件。"
+      },
+      {
+        "type": "diagram",
+        "caption": "原創流程：口譯只協助理解，承諾另行確認",
+        "nodes": [
+          {
+            "title": "取得同意",
+            "detail": "說明 AI 翻譯及文字保存"
+          },
+          {
+            "title": "輪流說短句",
+            "detail": "確認語言與譯文"
+          },
+          {
+            "title": "辨識關鍵數字",
+            "detail": "金額、數量、日期分開"
+          },
+          {
+            "title": "書面確認",
+            "detail": "雙方確認後才交辦"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "requirements",
+          "cost"
+        ],
+        "text": "先確認手機、方案與資料界線",
+        "updatedDate": "2026-12-25",
+        "sourceIds": [
+          "claude-live-translation",
+          "claude-live-release",
+          "claude-plan",
+          "claude-ultra-plan"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "截至 2026-12-25，即時口譯是 iPhone、Android 上的 Beta 功能，限 Pro、Max、Ultra 個人方案，消耗一般用量。官網資料顯示 Pro 月繳 US$20、Max US$100、Ultra US$200；未含適用稅，實際當地或 App 內價格可能不同。免費帳號可先用一般文字聊天準備句子，但不是免費即時口譯。不要為本練習升級或購買服務。"
+      },
+      {
+        "type": "paragraph",
+        "text": "先更新手機 App、確認網路及麥克風權限。官方指出即使連接耳機也會使用手機喇叭和麥克風。只選可公開的接待情境，勿在旁人可聽見的場所談機密。"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "把一場會面拆成四個小動作",
+        "updatedDate": "2026-12-25",
+        "sourceIds": [
+          "claude-live-translation"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "建立口譯",
+            "text": "開啟手機 Claude 新聊天，請它協助與說日語的人交談，檢查語言卡片；如未出現則不假設功能可用。"
+          },
+          {
+            "title": "確認同意",
+            "text": "告訴對方正在使用 AI，轉譯文字會留在聊天紀錄，對方同意後再把手機放在中間並開始。"
+          },
+          {
+            "title": "逐項覆述",
+            "text": "一次只說一件事。數量、日期、幣別分開覆述；聽不清楚時長按該譯文並要求再次朗讀。"
+          },
+          {
+            "title": "結束並整理",
+            "text": "按關閉結束，從聊天紀錄摘出待確認條件；由負責人撰寫並核對訊息，取得對方書面確認。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "example",
+          "outcome"
+        ],
+        "text": "練習：把樣品會面變成三個確認欄位",
+        "updatedDate": "2026-12-25",
+        "sourceIds": [
+          "104-claude-translation",
+          "claude-live-translation"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "以下是虛構場景，不是軟體實測。雙方約定樣品 12 件、2027 年 1 月 8 日交付、配送費尚未談妥。若譯文將 12 件寫為 20 件，不能靠猜測修正。"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "欄位",
+          "口譯紀錄",
+          "書面確認"
+        ],
+        "rows": [
+          [
+            "樣品數量",
+            "12 或 20 件？",
+            "請對方確認 12 件"
+          ],
+          [
+            "交付日期",
+            "1 月 8 日",
+            "確認年份為 2027"
+          ],
+          [
+            "配送費",
+            "沒有說明",
+            "待確認，不填 0"
+          ]
+        ]
+      },
+      {
+        "type": "code",
+        "label": "會後文字整理 Prompt",
+        "text": "請整理以下匿名口譯逐字內容。欄位為：事項、對方原句、我方理解、待對方確認。數量、日期及費用若有歧義就並列，不自行補值；尚未確認的項目不得寫成承諾。輸出一份待人工核對的雙語訊息草稿。"
+      },
+      {
+        "type": "paragraph",
+        "text": "預期得到可逐項核對的會後清單，而非自動成立的合約。只有對方回覆並確認後，才將內容輸入正式交付表。"
+      },
+      {
+        "type": "heading",
+        "section": "limits",
+        "text": "什麼時候不要用口譯",
+        "updatedDate": "2026-12-25",
+        "sourceIds": [
+          "claude-live-translation"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "官方說明音訊轉成文字後刪除，即時口譯聊天不作訓練，但文字保留在聊天紀錄，不能因此認為沒有資料風險。離開 App 或鎖定手機會結束口譯；需要緊急、醫療或法律翻譯時改由適當專業人員處理。本文未實測，請以帳號實際入口及公司政策為準。來源表日期為 2026-12-24；官方功能公告為 12/17。"
+      }
+    ]
+  },
+  {
+    "id": "chatgpt-office-data-release-check",
+    "title": "用 ChatGPT 整理工作資料前，先做一張可上傳／不可上傳檢查表",
+    "summary": "把員工的 AI 資料治理轉成三個可執行動作：先判斷資料能否離開公司、以虛構或最少資料練習、送出前回查證據與責任人。關閉模型訓練不代表取得公司上傳許可。",
+    "category": "AI 辦公與生產力",
+    "platforms": [
+      "ChatGPT",
+      "Claude",
+      "Gemini"
+    ],
+    "cost": "免費額度",
+    "difficulty": "入門",
+    "date": "2026-12-25",
+    "originalDate": "2026-12-24",
+    "costChecked": "2026-12-25",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "資料治理",
+      "隱私",
+      "人工覆核"
+    ],
+    "topicKey": "chatgpt-office-data-release-check",
+    "aliases": [
+      "員工 AI 資料審查",
+      "工作資料上傳門檻"
+    ],
+    "updatedDate": "2026-12-25",
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-25",
+        "summary": "首次整理實作路徑、原創驗收案例及限制，提供可重複使用的操作指南。",
+        "sourceIds": [
+          "104-ai-governance",
+          "openai-data-controls",
+          "openai-free",
+          "nist-ai-rmf"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-25",
+      "score": 93,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "主管摘要練習把資料分類、數字重算、責任歸屬串成可用流程。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "原始全文與官方資料控管、免費方案及 NIST 框架核對，不使用未查統計。"
+        },
+        "reproducibility": {
+          "score": 19,
+          "reason": "從上傳前到交付，四步與可複製虛構資料皆具體。"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "明確免費文字練習及使用量、企業核准條件。"
+        },
+        "visual": {
+          "score": 9,
+          "reason": "分類表及流程圖教讀者何時停下，數字示例可自行核算。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "先回答上傳決策，最後說明限制；內容不依賴術語或真實個資。"
+        }
+      }
+    },
+    "sources": [
+      {
+        "id": "104-ai-governance",
+        "title": "104職場力｜AI治理是什麼？上班族為什麼要學？",
+        "url": "https://blog.104.com.tw/ai-governance-training-basics-for-employees/",
+        "role": "original",
+        "checked": "2026-12-25"
+      },
+      {
+        "id": "openai-data-controls",
+        "title": "OpenAI Help｜ChatGPT 中的資料控管",
+        "url": "https://help.openai.com/zh-hant/articles/7730893-data-controls-in-chatgpt",
+        "role": "official",
+        "checked": "2026-12-25"
+      },
+      {
+        "id": "openai-free",
+        "title": "OpenAI Help｜ChatGPT Free Tier FAQ",
+        "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+        "role": "official",
+        "checked": "2026-12-25"
+      },
+      {
+        "id": "nist-ai-rmf",
+        "title": "NIST｜Generative Artificial Intelligence Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+        "role": "official",
+        "checked": "2026-12-25",
+        "published": "2024-07-26"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": "use",
+        "text": "資料不必全部貼給 AI 才能開始",
+        "updatedDate": "2026-12-25",
+        "sourceIds": [
+          "104-ai-governance",
+          "nist-ai-rmf"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "上班族常見的需求是把一份客訴表或銷售報表整理成主管摘要。先判斷資料是否可外傳，再保留完成任務必要的部分。AI 治理不是讓人永遠不能使用工具，而是把權限、查核及責任寫進工作流程。"
+      },
+      {
+        "type": "diagram",
+        "caption": "原創流程：資料先分類，輸出再人工驗收",
+        "nodes": [
+          {
+            "title": "核准工具",
+            "detail": "公司允許的帳號與用途"
+          },
+          {
+            "title": "資料最小化",
+            "detail": "只用必要且可上傳的欄位"
+          },
+          {
+            "title": "AI 產出草稿",
+            "detail": "不自動寄送或承諾"
+          },
+          {
+            "title": "回查與簽核",
+            "detail": "證據、數字、負責人"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "requirements",
+          "cost"
+        ],
+        "text": "先確認政策與資料控管",
+        "updatedDate": "2026-12-25",
+        "sourceIds": [
+          "openai-data-controls",
+          "openai-free"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "需要公司的核准工具與資料分類規範，以及一份完全虛構的練習表。ChatGPT Free 可使用聊天及部分資料分析功能，受用量限制；本練習只需文字提示與人工核對，不需要訂閱、外掛或 API。若公司未核准個人 AI 帳號，不要以免費方案為由上傳公司文件。"
+      },
+      {
+        "type": "paragraph",
+        "text": "以 ChatGPT 個人工作區為例，可在設定的資料控管檢查模型改善選項。關閉訓練不會刪除聊天；帳號與管理工作區設定不同。公司規定優先於個人的隱私設定，不應把不同平台的留存或訓練政策視為相同。"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "三個關卡：上傳前、產出後、交付前",
+        "updatedDate": "2026-12-25",
+        "sourceIds": [
+          "104-ai-governance",
+          "openai-data-controls"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "先看分類",
+            "text": "確認工具和用途經公司允許。若資料內有客戶識別資訊、合約或未公開數字，先停下並依公司規範處理；不確定就先找權責單位。"
+          },
+          {
+            "title": "只保留必要資料",
+            "text": "在公司核准的環境內將姓名換為不具識別性的虛構代號，移除不必要的欄位；若仍可重識別或有機密，不上傳。"
+          },
+          {
+            "title": "核對結果",
+            "text": "要求 AI 列原始資料編號、算式及待確認項目。使用原始紀錄重新計算數值，標出無法佐證的句子。"
+          },
+          {
+            "title": "保留交付證據",
+            "text": "記錄使用工具、資料版本、人工覆核及決策人，重要決策由有權責的人確認；如誤傳資料，依公司流程通報。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "example",
+          "outcome"
+        ],
+        "text": "示範：一份虛構客訴摘要怎麼判斷",
+        "updatedDate": "2026-12-25",
+        "sourceIds": [
+          "104-ai-governance",
+          "openai-data-controls"
+        ]
+      },
+      {
+        "type": "table",
+        "headers": [
+          "資料",
+          "處理方式",
+          "理由"
+        ],
+        "rows": [
+          [
+            "公開退貨規則",
+            "經公司核准後可引用",
+            "公開並仍需核對版本"
+          ],
+          [
+            "姓名及電話",
+            "不貼入個人 AI",
+            "不必要的識別資訊"
+          ],
+          [
+            "匿名虛構件數",
+            "可做練習",
+            "沒有真實客戶資料"
+          ],
+          [
+            "未公開合約單價",
+            "停止並查公司規範",
+            "可能是商業機密"
+          ]
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可複製 Prompt（只使用虛構資料）",
+        "text": "請根據下列虛構資料整理主管週報：A01 退貨詢問 3 件；A02 配送詢問 5 件；A03 退款原因未記錄。請輸出分類、件數、資料編號、需補查項目。沒有資料就寫待確認，不猜測、不增加人名或未提供的百分比。"
+      },
+      {
+        "type": "paragraph",
+        "text": "示意驗收：已知件數合計 8，A03 沒有提供件數，不加入合計；退款原因列待確認。預期得到含原始編號的草稿，讀者可自己重算。"
+      },
+      {
+        "type": "heading",
+        "section": "limits",
+        "text": "匿名不等於一定安全，AI 也不負最終責任",
+        "updatedDate": "2026-12-25",
+        "sourceIds": [
+          "openai-data-controls",
+          "nist-ai-rmf"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "即使去掉姓名，其他欄位組合仍可能辨認個人；只使用虛構資料或公司明確核准的資料。關閉模型改善選項不是保密保證，提交產品回饋也可能涉及整段對話。不要用這張表取代公司法遵、資安規範及事件通報程序。來源表日期為 2026-12-24，本篇不引用未獨立核對的產業成長數字。"
+      }
+    ]
+  },
+  {
     "id": "gemini-resume-evidence-bullets",
     "title": "用 Gemini 整理履歷：每一句成果都要有證據",
     "summary": "把零散工作紀錄轉成符合職缺的履歷要點，同時標示不能證明的數字。先建立證據表，再用 Gemini 草擬，避免把參與工作寫成主導專案。",

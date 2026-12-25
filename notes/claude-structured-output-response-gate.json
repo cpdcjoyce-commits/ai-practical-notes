@@ -1,0 +1,250 @@
+{
+  "id": "claude-structured-output-response-gate",
+  "title": "Claude 5.6 JSON 驗收：HTTP 成功不代表資料能入帳",
+  "summary": "把 API 回應的停止原因、JSON 解析和業務條件分成三道檢查。先用免費離線 Python 模擬發票資料，確認不合格回應不能進入帳務流程，再考慮改版。",
+  "category": "AI 開發與 API",
+  "platforms": [
+    "Claude"
+  ],
+  "cost": "付費",
+  "difficulty": "進階",
+  "date": "2026-12-25",
+  "originalDate": "2026-12-24",
+  "costChecked": "2026-12-25",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "JSON",
+    "API",
+    "離線測試",
+    "資料驗收"
+  ],
+  "topicKey": "claude-structured-output-response-gate",
+  "aliases": [
+    "Structured Outputs v2",
+    "schema_enforcement_failed"
+  ],
+  "updatedDate": "2026-12-25",
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-25",
+      "summary": "首次整理實作路徑、原創驗收案例及限制，提供可重複使用的操作指南。",
+      "sourceIds": [
+        "ithome-json",
+        "claude-json-trouble",
+        "claude-opus-migration",
+        "claude-api-price"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-25",
+    "score": 93,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "用發票資料入帳風險呈現三道可用驗收，避免錯誤直接寫入。"
+      },
+      "accuracy": {
+        "score": 24,
+        "reason": "原始報導與官方停止原因、遷移及費用文件互核。"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "有完整離線程式與四組預期結果；未宣稱實際執行。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "列出 API 基本單價、失敗可能計費與零 API 的練習路徑。"
+      },
+      "visual": {
+        "score": 9,
+        "reason": "三關流程和測試表清楚分出傳輸、格式、業務及人工。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "以問題、做法、案例和限制展開，避免過量 SDK 術語。"
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "ithome-json",
+      "title": "iThome｜Claude新模型不再保證JSON輸出符合指定格式，規格不符仍計費",
+      "url": "https://www.ithome.com.tw/news/181643",
+      "role": "original",
+      "checked": "2026-12-25",
+      "published": "2026-12-24"
+    },
+    {
+      "id": "claude-json-trouble",
+      "title": "Claude Platform Docs｜Troubleshooting structured outputs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
+      "role": "official",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "claude-opus-migration",
+      "title": "Claude Platform Docs｜Claude Opus 5.6 migration guide",
+      "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide?trk=public_post_comment-text",
+      "role": "official",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "claude-api-price",
+      "title": "Claude Platform Docs｜定價",
+      "url": "https://platform.claude.com/docs/zh-TW/about-claude/pricing",
+      "role": "official",
+      "checked": "2026-12-25"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": "use",
+      "text": "先把成功傳輸與成功交付分開",
+      "updatedDate": "2026-12-25",
+      "sourceIds": [
+        "ithome-json",
+        "claude-json-trouble"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Claude Opus 5.6 與 Sonnet 5.6 的結構化輸出可能在 HTTP 成功時仍不符合預期。報表或發票系統若直接讀出金額寫入資料庫，錯誤就會悄悄擴散。先建立一個接收資料的關卡，不依賴模型回覆看起來像 JSON。"
+    },
+    {
+      "type": "diagram",
+      "caption": "原創流程：三道關卡全部通過才交給人工或下游系統",
+      "nodes": [
+        {
+          "title": "停止原因",
+          "detail": "end_turn 才解析文字 JSON"
+        },
+        {
+          "title": "格式驗收",
+          "detail": "解析且欄位型別符合"
+        },
+        {
+          "title": "業務規則",
+          "detail": "金額、幣別等合理性檢查"
+        },
+        {
+          "title": "待覆核輸出",
+          "detail": "僅列資料草稿，不執行付款"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "requirements",
+        "cost"
+      ],
+      "text": "不必呼叫 API 就能先練習",
+      "updatedDate": "2026-12-25",
+      "sourceIds": [
+        "claude-api-price",
+        "ithome-json"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "練習使用 Python 3 標準函式庫，不需要帳號、網路或付費 API。正式 Claude API 則按使用量計價：截至 2026-12-25，Opus 5.6 基本輸入／輸出每百萬 Token 分別 US$4／20，Sonnet 5.6 為 US$2／10；快取等另依官方定價。失敗的生成也可能計費，勿無限重試。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "把驗收放在資料庫之前",
+      "updatedDate": "2026-12-25",
+      "sourceIds": [
+        "claude-json-trouble",
+        "claude-opus-migration"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "保留停止原因",
+          "text": "在現有程式記錄 HTTP 狀態及 stop_reason；只有 end_turn 才嘗試解析文字 JSON，其他狀態列入失敗佇列。"
+        },
+        {
+          "title": "檢查格式",
+          "text": "解析文字後核對必填欄位與型別；實際使用應搭配完整 JSON Schema 驗證器，不能只檢查括號。"
+        },
+        {
+          "title": "檢查業務",
+          "text": "確認金額為非負整數、幣別為本範例允許的 TWD，並將資料和原始發票核對後才交給會計人員。"
+        },
+        {
+          "title": "先在離線測試重跑",
+          "text": "以三種壞輸入及一種好輸入驗證程式；如須重試 API，限定次數並確認先前工具是否已執行，防止重複寫入。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "example",
+        "outcome"
+      ],
+      "text": "用四筆合成回應驗證攔截條件",
+      "updatedDate": "2026-12-25",
+      "sourceIds": [
+        "claude-json-trouble"
+      ]
+    },
+    {
+      "type": "code",
+      "label": "Python 3：不連網的最小驗收範例",
+      "text": "import json\n\ndef check(reason, raw):\n    if reason != \"end_turn\":\n        return \"拒收：停止原因\"\n    try:\n        x = json.loads(raw)\n    except (ValueError, TypeError):\n        return \"拒收：JSON 不完整\"\n    if (not isinstance(x, dict)\n        or set(x) != {\"amount\", \"currency\"}\n        or type(x[\"amount\"]) is not int\n        or x[\"amount\"] < 0\n        or x[\"currency\"] != \"TWD\"):\n        return \"拒收：欄位或業務規則\"\n    return \"待人工覆核\"\n\ncases = [\n    (\"end_turn\", '{\"amount\":1200,\"currency\":\"TWD\"}'),\n    (\"schema_enforcement_failed\", '{\"amount\":1200}'),\n    (\"end_turn\", '{\"amount\":'),\n    (\"end_turn\", '{\"amount\":\"1200\",\"currency\":\"TWD\"}'),\n]\nfor reason, raw in cases:\n    print(check(reason, raw))"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "停止原因或資料",
+        "預期結果（示意）"
+      ],
+      "rows": [
+        [
+          "end_turn，正確金額及幣別",
+          "待人工覆核"
+        ],
+        [
+          "schema_enforcement_failed",
+          "拒收：停止原因"
+        ],
+        [
+          "end_turn，JSON 截斷",
+          "拒收：JSON 不完整"
+        ],
+        [
+          "end_turn，金額是字串",
+          "拒收：欄位或業務規則"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期只讓第一筆進入人工覆核清單。本段是合成資料的練習程式，未實際執行；成功解析不代表真實金額已核對。"
+    },
+    {
+      "type": "heading",
+      "section": "limits",
+      "text": "不要把重新送出請求當作無害操作",
+      "updatedDate": "2026-12-25",
+      "sourceIds": [
+        "ithome-json",
+        "claude-json-trouble",
+        "claude-opus-migration"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "此例專注於 Anthropic 文字 JSON 回應，不是完整 SDK 程式。嚴格工具呼叫要另查 tool_use 停止原因；Bedrock 與相容介面可能有不同錯誤表示。若格式失敗，應丟棄該回應而不執行其中工具，且注意伺服端工具可能已先執行。正式部署還需要去重鍵、交易控制、錯誤日誌及來源資料比對；本例沒有發送任何 API 請求。"
+    }
+  ]
+}
