@@ -1,0 +1,264 @@
+{
+  "id": "claude-model-choice-order-review",
+  "topicKey": "claude-model-choice-order-review",
+  "title": "Claude Sonnet 和 Opus 怎麼選？用三張出貨單找出值得複查的例外",
+  "summary": "例行對帳先用 Sonnet 5.6。遇到分批出貨、單據更正等情況，再決定是否請 Opus 5.6 複查。用三張虛構訂單試一次，就能分清楚哪些問題靠計算能解決，哪些必須回頭要資料。",
+  "category": "AI 工具與平台",
+  "platforms": [
+    "Claude"
+  ],
+  "cost": "免費額度",
+  "difficulty": "入門",
+  "date": "2026-12-28",
+  "originalDate": "2026-12-23",
+  "updatedDate": "2026-12-28",
+  "costChecked": "2026-12-28",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "模型選擇",
+    "出貨對帳",
+    "Sonnet",
+    "Opus"
+  ],
+  "aliases": [
+    "Claude 選模",
+    "Claude 5.6 模型比較",
+    "訂單例外複核"
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-28",
+      "summary": "加入日常整理、複雜更正與缺件補查三種判斷，提供同題比較用的出貨紀錄和人工核對表。",
+      "sourceIds": [
+        "104-claude-56-choice",
+        "anthropic-opus-sonnet-56",
+        "claude-model-menu",
+        "claude-usage-length"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": "use",
+      "text": "看到兩個出貨數字，先找它們的關係",
+      "updatedDate": "2026-12-28",
+      "sourceIds": [
+        "104-claude-56-choice",
+        "anthropic-opus-sonnet-56"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "同一張單先寫出貨 50 件，後來又寫 45 件。第二筆是追加，還是更正？看漏「取代」兩個字，就會把 45 件算成 95 件。整理這類紀錄時，可以把工作分成三種。"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "單據線索",
+        "先交給誰",
+        "要拿到的結果"
+      ],
+      "rows": [
+        [
+          "明列兩批，單位相同",
+          "Sonnet 5.6",
+          "逐批加總，列出差額"
+        ],
+        [
+          "同一批有更正、撤銷或多份附件",
+          "可請 Opus 5.6 複查",
+          "指出哪筆被取代，保留依據"
+        ],
+        [
+          "只說已寄，未填件數",
+          "向出貨人員查證",
+          "取得實際件數或出貨憑證"
+        ]
+      ],
+      "updatedDate": "2026-12-28",
+      "sourceIds": [
+        "104-claude-56-choice",
+        "anthropic-opus-sonnet-56"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "這是依工作難度設計的分工建議。Anthropic 將 Sonnet 定位在日常、大量工作，Opus 側重複雜、多步驟任務。若第一輪已能講清楚更正關係，手算結果也一致，就可以直接進入人工確認。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "requirements",
+        "cost"
+      ],
+      "text": "免費帳號也能走完這次練習",
+      "updatedDate": "2026-12-28",
+      "sourceIds": [
+        "anthropic-opus-sonnet-56",
+        "claude-model-menu",
+        "claude-usage-length"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "截至 2026-12-28，Claude 免費方案預設可用 Sonnet 5.6，操作只需文字聊天。比較 Opus 5.6 需要付費方案，企業帳號還要確認管理員已開放。兩種方案均有用量限制，對話長度、模型與思考強度都會影響用量。練習無須串接 API 或上傳文件。"
+    },
+    {
+      "type": "heading",
+      "section": "steps",
+      "text": "先獨立作答，再看哪一欄需要人改",
+      "updatedDate": "2026-12-28",
+      "sourceIds": [
+        "104-claude-56-choice",
+        "claude-model-menu"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "確認起點",
+          "text": "在 Claude 開新對話，查看傳送鍵旁的模型名稱。若有選單，選 Sonnet 5.6。貼上下方整段指令，先別給參考答案。"
+        },
+        {
+          "title": "圈出例外",
+          "text": "逐列核對引用編號與算式。看到更正紀錄時，確認舊數字已排除。若少了數量，先列為待補件。"
+        },
+        {
+          "title": "需要時再比一次",
+          "text": "有 Opus 5.6 權限者可另開新對話，選取模型後貼上相同指令，避免先給第一版答案。免費帳號直接用下方核對表逐列驗算即可。"
+        },
+        {
+          "title": "留下選模依據",
+          "text": "記下每份結果中需要人工修正的單號和理由。若只有更正單容易錯，下次只把相關原始紀錄交給第二輪複查。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "example",
+        "outcome"
+      ],
+      "text": "拿這三張單試試，誰把更正算成了追加？",
+      "updatedDate": "2026-12-28",
+      "sourceIds": [
+        "104-claude-56-choice"
+      ]
+    },
+    {
+      "type": "code",
+      "label": "可直接貼進 Claude 的虛構出貨紀錄",
+      "text": "請以出貨對帳員的角度，依下列紀錄逐單核對。每張訂單各列一行，欄位為單號、有效出貨量、尚欠件數、採用與排除的紀錄編號、理由。不同批次相加，明確更正的紀錄取代舊值。若件數未知，相關欄位填「待查」並寫出要補問的問題。不要推定已結案。\n\nA 訂購 100 件。A1 第一批出貨 60 件，A2 第二批出貨 40 件。\nB 訂購 80 件。B1 第一批出貨 50 件，B2 更正第一批為 45 件並取代 B1，B3 第二批出貨 30 件。\nC 訂購 20 件。C1 只寫「已寄出」，未填數量。"
+    },
+    {
+      "type": "paragraph",
+      "text": "以下是人工推算的核對表。即使結果填對，也要檢查理由有沒有引用正確的紀錄。"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "單號",
+        "有效出貨量",
+        "尚欠件數與依據"
+      ],
+      "rows": [
+        [
+          "A",
+          "60 ＋ 40 ＝ 100 件",
+          "0 件。A1、A2 分屬兩批。"
+        ],
+        [
+          "B",
+          "45 ＋ 30 ＝ 75 件",
+          "5 件。B2 取代 B1，只加 B3。"
+        ],
+        [
+          "C",
+          "待查",
+          "待查。請提供 C1 的實寄件數。"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "limits",
+      "text": "兩份答案一致，仍要有人核單",
+      "updatedDate": "2026-12-28",
+      "sourceIds": [
+        "104-claude-56-choice",
+        "claude-usage-length"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "兩個模型都可能把「已寄出」誤讀為全數寄完。遇到 C 單這類缺漏，先取得出貨憑證，再由負責人確認是否結案。一次練習只能看出這組題目的錯誤，不能推論哪個模型在所有任務都更準。實際工作請先確認公司允許使用的帳號和資料範圍。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "104-claude-56-choice",
+      "title": "104 職場力｜Claude 5.6 差在哪？Opus 和 Sonnet 怎麼選，免費版能用嗎",
+      "url": "https://blog.104.com.tw/claude-5-6-opus-sonnet-free-plan-guide/",
+      "checked": "2026-12-28",
+      "published": "2026-12-23",
+      "role": "original"
+    },
+    {
+      "id": "anthropic-opus-sonnet-56",
+      "title": "Anthropic｜Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "checked": "2026-12-28",
+      "published": "2026-12-21",
+      "role": "official"
+    },
+    {
+      "id": "claude-model-menu",
+      "title": "Claude 說明中心｜模型、思考強度與組織權限",
+      "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+      "checked": "2026-12-28",
+      "role": "official"
+    },
+    {
+      "id": "claude-usage-length",
+      "title": "Claude 說明中心｜使用額度與長度限制",
+      "url": "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
+      "checked": "2026-12-28",
+      "role": "official"
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-28",
+    "score": 93,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "分批、更正、未填件數各有處理依據與下一步，可沿用於出貨對帳。"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "核對原文、Anthropic 公告和選單說明，分工定位與自行設計的案例有明確區別。"
+      },
+      "reproducibility": {
+        "score": 19,
+        "reason": "同題比較指令搭配可手算的訂單，無 Opus 權限也能自行驗算。"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "區分免費版與付費方案，說明組織權限、用量因素及無須 API。"
+      },
+      "visual": {
+        "score": 9,
+        "reason": "兩張三欄表分別對應選模決策與出貨核對，數量單位和紀錄編號一致。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "由一個追加與更正的差異切入，以同一情境銜接操作和限制。"
+      }
+    }
+  }
+}

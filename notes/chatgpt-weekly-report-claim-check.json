@@ -1,0 +1,262 @@
+{
+  "id": "chatgpt-weekly-report-claim-check",
+  "topicKey": "chatgpt-weekly-report-claim-check",
+  "title": "準時率從 90% 升到 95%，週報該怎麼寫？用 ChatGPT 逐句核對",
+  "summary": "一段週報可能同時寫對比率、寫錯增幅，還把猜測當成原因。用兩週的出貨紀錄練習，讓 ChatGPT 把每個說法對回原始數字，再由你決定哪句能交出去。",
+  "category": "AI 辦公與生產力",
+  "platforms": [
+    "ChatGPT"
+  ],
+  "cost": "免費額度",
+  "difficulty": "入門",
+  "date": "2026-12-28",
+  "updatedDate": "2026-12-28",
+  "originalDate": "2026-12-23",
+  "costChecked": "2026-12-28",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "週報",
+    "百分點",
+    "事實查核",
+    "出貨準時率"
+  ],
+  "aliases": [
+    "報表數字覆核",
+    "週報因果檢查",
+    "百分比和百分點"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": "use",
+      "text": "先圈出這句週報裡的三個判斷",
+      "updatedDate": "2026-12-28",
+      "sourceIds": [
+        "104-review-habits",
+        "openai-truth"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "「本週準時率達 95%，比上週提高 5%，證明新排班有效。」讀到這句，先問三個問題。比率算對了嗎？增幅用對單位了嗎？有什麼資料能說明原因？"
+    },
+    {
+      "type": "diagram",
+      "caption": "從出貨紀錄到可交付的週報（虛構示例）",
+      "nodes": [
+        {
+          "title": "核對比率",
+          "detail": "本週 114 ÷ 120，得到 95%"
+        },
+        {
+          "title": "看清單位",
+          "detail": "95% 減 90%，提高 5 個百分點"
+        },
+        {
+          "title": "查找依據",
+          "detail": "只知道排班變更日期，原因待查"
+        },
+        {
+          "title": "人工定稿",
+          "detail": "保留可重算的數字，撤下因果結論"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "requirements",
+        "cost"
+      ],
+      "text": "準備兩行數字和一句待核對的話",
+      "updatedDate": "2026-12-28",
+      "sourceIds": [
+        "104-review-habits",
+        "openai-free"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "打開 ChatGPT 的文字對話，使用下方虛構資料即可。若要換成工作資料，先確認兩週採用相同的準時定義和統計範圍，只用公司允許分享的彙總數字。"
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-28 查核。這個練習用免費方案的文字對話即可，不需上傳檔案或串接 API。帳號仍受使用規範限制，其他工具有各自的額度。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "steps",
+        "example"
+      ],
+      "text": "讓每個判斷都附上資料編號",
+      "updatedDate": "2026-12-28",
+      "sourceIds": [
+        "104-review-habits",
+        "openai-prompts",
+        "openai-truth"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "先算一遍",
+          "text": "自己用計算機將兩週準時件數各除以當週應出貨件數。先把結果寫在旁邊，保留獨立核對的依據。"
+        },
+        {
+          "title": "要求逐句查證",
+          "text": "把下方資料和指令一起貼入新對話，先看引用與算式，最後才讀改寫稿。"
+        },
+        {
+          "title": "追問沒有依據的結論",
+          "text": "若答案仍說新排班造成改善，請它指出哪一筆資料排除了訂單難度等其他因素。找不到證據，就從定稿刪去這項推論。"
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "label": "可複製的週報覆核指令",
+      "text": "請替出貨主管核對週報，只依據下列資料。兩週皆按承諾日期判定，分母為當週應出貨件數。\nA｜上週應出貨 100 件，準時 90 件。\nB｜本週應出貨 120 件，準時 114 件。\nC｜本週一開始採用新排班。\n草稿｜本週準時率達 95%，比上週提高 5%，證明新排班有效。\n\n把草稿拆成比率、增幅、原因三項。每項列出資料編號、算式或證據、判斷、修正建議。區分百分點和相對增幅，資料不足請明說。最後用兩句話寫給主管，另列一個待查問題。"
+    },
+    {
+      "type": "heading",
+      "section": "outcome",
+      "text": "用這張表檢查回覆，再決定怎麼寫",
+      "updatedDate": "2026-12-28",
+      "sourceIds": [
+        "104-review-habits",
+        "openai-truth"
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        "檢查項目",
+        "手算或證據",
+        "編輯決定"
+      ],
+      "rows": [
+        [
+          "兩週準時率",
+          "A 為 90/100，B 為 114/120",
+          "上週 90%，本週 95%"
+        ],
+        [
+          "兩率相差多少",
+          "95% − 90%",
+          "提高 5 個百分點"
+        ],
+        [
+          "相對上週增幅",
+          "(95 − 90) ÷ 90",
+          "約 5.56%，與 5 個百分點不同"
+        ],
+        [
+          "排班的影響",
+          "C 只記錄開始日",
+          "無法判定原因"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "可交付的兩句話（示意）",
+      "text": "本週應出貨 120 件，其中 114 件準時，準時率由上週的 90% 提高至 95%，增加 5 個百分點。新排班於本週一上路，目前資料尚不足以判斷改善原因。"
+    },
+    {
+      "type": "paragraph",
+      "text": "下一步可問出貨團隊，兩週急單占比是否相近？這個問題能幫你找到下一份要看的資料，單靠急單比例仍不能證明排班的效果。"
+    },
+    {
+      "type": "heading",
+      "section": "limits",
+      "text": "分母改了，先停下來",
+      "updatedDate": "2026-12-28",
+      "sourceIds": [
+        "openai-truth",
+        "104-review-habits"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "如果上週只計已出貨訂單，本週卻包含到期未出貨訂單，兩個比率就不能直接比較。請先按同一定義重算。分母為零時標示「不適用」，不要填成 0% 或 100%。ChatGPT 可能誤抄資料，即使回答附有編號，交稿前仍要回到原表逐項核對。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "104-review-habits",
+      "title": "104 職場力｜從 Workday 調查看 AI 產出覆核與提示習慣",
+      "url": "https://blog.104.com.tw/workday-2027-ai-resolutions-survey-good-habits/",
+      "checked": "2026-12-28",
+      "role": "original",
+      "published": "2026-12-23"
+    },
+    {
+      "id": "openai-truth",
+      "title": "OpenAI｜Does ChatGPT tell the truth?",
+      "url": "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth",
+      "checked": "2026-12-28",
+      "role": "official"
+    },
+    {
+      "id": "openai-prompts",
+      "title": "OpenAI｜Prompt engineering best practices for ChatGPT",
+      "url": "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+      "checked": "2026-12-28",
+      "role": "official"
+    },
+    {
+      "id": "openai-free",
+      "title": "OpenAI｜ChatGPT Free Tier FAQ",
+      "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+      "checked": "2026-12-28",
+      "role": "official"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-28",
+      "summary": "以兩週出貨資料示範逐句檢查比率、百分點與因果推論，附核算表及可交付的改寫稿。",
+      "sourceIds": [
+        "104-review-habits",
+        "openai-truth",
+        "openai-prompts",
+        "openai-free"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-28",
+    "score": 95,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "從一段待交付週報出發，提供修訂文字及追查問題。"
+      },
+      "accuracy": {
+        "score": 24,
+        "reason": "對照原文覆核建議與官方說明，兩個分母、增幅及因果限制可獨立核對。"
+      },
+      "reproducibility": {
+        "score": 19,
+        "reason": "資料、指令與手算結果齊備，並列分母變動和為零時的處理。"
+      },
+      "cost": {
+        "score": 10,
+        "reason": "核對免費文字對話條件，不把其他工具額度套用到練習。"
+      },
+      "visual": {
+        "score": 9,
+        "reason": "流程圖交代四個編輯動作，表格分辨百分點和相對增幅。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "短段落依查驗順序編排，以兩句可交付週報示範如何限縮結論。"
+      }
+    }
+  }
+}

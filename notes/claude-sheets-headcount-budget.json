@@ -1,0 +1,253 @@
+{
+  "id": "claude-sheets-headcount-budget",
+  "topicKey": "claude-sheets-headcount-budget",
+  "aliases": [
+    "Claude 試算表",
+    "活動預算試算",
+    "人數變動與預算上限"
+  ],
+  "title": "活動還能多收幾人？用 Claude Sheets 做一張會重算的預算表",
+  "summary": "工作坊已報名 20 人，又有 6 人想參加。用 Claude Sheets 把場租和每人費用分開，改一格人數，就能查出第幾位開始超支。文末附三組數字，讓你自己驗算公式。",
+  "category": "AI 辦公與生產力",
+  "platforms": [
+    "Claude"
+  ],
+  "cost": "免費額度",
+  "difficulty": "入門",
+  "date": "2026-12-28",
+  "updatedDate": "2026-12-28",
+  "originalDate": "2026-12-23",
+  "costChecked": "2026-12-28",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "Claude Sheets",
+    "活動預算",
+    "試算表",
+    "公式驗算",
+    "情境分析"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": "use",
+      "text": "多一位學員，哪幾筆費用會跟著增加？",
+      "updatedDate": "2026-12-28",
+      "sourceIds": [
+        "104-claude-sheets-budget",
+        "claude-sheets-guide"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "假設預算上限是 8,000 元，場地可容納 30 人，租金固定。每位學員要一份餐盒和一套講義。先把費用按計價方式拆開，才不會每多一人就多算一次場租。以下皆為虛構教學數字，金額為新台幣。"
+    },
+    {
+      "type": "diagram",
+      "caption": "從費用推算可再收的人數（示意）",
+      "nodes": [
+        {
+          "title": "先扣掉場租",
+          "detail": "8,000 − 3,000，剩 5,000 元"
+        },
+        {
+          "title": "算每人費用",
+          "detail": "餐盒 180 ＋ 講義 20，共 200 元"
+        },
+        {
+          "title": "算總名額",
+          "detail": "5,000 ÷ 200，最多 25 人"
+        },
+        {
+          "title": "核對報名表",
+          "detail": "已報名 20 人，還能收 5 人"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "requirements",
+        "cost"
+      ],
+      "text": "開一張新表，只需要五個數字",
+      "updatedDate": "2026-12-28",
+      "sourceIds": [
+        "claude-sheets-guide",
+        "claude-sheets-availability"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "登入 Claude，在對話中要求建立 Claude Sheets，或從 Artifacts 選 Sheets。這是 Claude 內建的可編輯試算表，練習時不用安裝 Excel，也不用上傳學員名單。"
+    },
+    {
+      "type": "paragraph",
+      "text": "費用查核日為 2026-12-28。官方已向含 Free 在內的各方案逐步開放，請 Claude 建表或改表會計入方案用量。若還看不到入口，請確認帳號開放進度及組織的 Artifacts 和 Sheets 設定。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "example",
+        "steps"
+      ],
+      "text": "把這段提示貼進 Claude，再親手改一格",
+      "updatedDate": "2026-12-28",
+      "sourceIds": [
+        "104-claude-sheets-budget",
+        "claude-sheets-guide"
+      ]
+    },
+    {
+      "type": "code",
+      "label": "可複製的建表提示詞",
+      "text": "請用 Claude Sheets 建立一張可編輯的工作坊預算表。\nA 欄寫項目，B 欄放數值或公式。金額都是新台幣元。\nB2 預算上限 8000，B3 整場租金 3000，B4 每人餐盒 180，B5 每人講義 20，B6 報名人數 20。請標明這五格可修改。\nB7 每人費用為 B4 加 B5。B8 總支出為 B3 加上 B6 乘 B7。B9 餘額為 B2 減 B8，請保留負號。\nB10 依 B9 正數、零、負數分別顯示「有餘額」「剛好用完」「超支」。\nB7 到 B10 都用公式引用儲存格。請列出實際公式，供我逐格核對。"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "確認表格能編輯",
+          "text": "打開產生的試算表，確認可選取 B6。若只看到對話中的文字表格，請指定建立可編輯的 Claude Sheets。"
+        },
+        {
+          "title": "查場租有沒有重複算",
+          "text": "點選 B8，看公式是否等同 =B3+B6*B7。若出現 =(B3+B7)*B6，代表把場租也乘上人數，需先修正。"
+        },
+        {
+          "title": "測試剛好用完和超支",
+          "text": "先記下 20 人的結果，再只改 B6，依序填 25、26。檢查 B8 到 B10 的金額與文字，最後把 B6 改回目前確定的 20 人。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "section": "outcome",
+      "text": "核對三組預期結果，找出最後一個名額",
+      "updatedDate": "2026-12-28",
+      "sourceIds": [
+        "104-claude-sheets-budget",
+        "claude-sheets-guide"
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        "人數",
+        "支出（元）",
+        "餘額（元）",
+        "判斷"
+      ],
+      "rows": [
+        [
+          "20",
+          "7,000",
+          "1,000",
+          "有餘額"
+        ],
+        [
+          "25",
+          "8,000",
+          "0",
+          "剛好用完"
+        ],
+        [
+          "26",
+          "8,200",
+          "−200",
+          "超支"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "表中是手算示意。從 25 人改成 26 人，總額應只增加 200 元。若金額沒動，選取 B7 到 B9，請 Claude 指出哪些公式把人數寫死，並核對 B6 有沒有被引用。若 25 人就顯示超支，檢查判斷條件是否把零也算了進去。"
+    },
+    {
+      "type": "heading",
+      "section": "limits",
+      "text": "發出候補通知前，再看一次報價單",
+      "updatedDate": "2026-12-28",
+      "sourceIds": [
+        "claude-sheets-guide"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "這個算法假設每多一人都加收同樣的費用。若餐盒有最低訂量、超過某個人數就要換場地，或還要預留雜支，應先把這些條件納入試算。核對實際報價和可用座位後，再決定是否通知候補者。"
+    },
+    {
+      "type": "callout",
+      "title": "給同事看數字時，只分享必要資料",
+      "text": "表格預設為私人。若用連接器載入資料，能開表的人也能看到已載入的內容。建議只放總人數和核准的單價。需要交付 Excel 時可匯出 .xlsx，再開檔重做三組驗算。原檔若依賴 VBA 或 Power Query，請留在 Excel 處理。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "104-claude-sheets-budget",
+      "title": "104 職場力｜Claude Sheets 免費版、Excel 差異與預算表做法",
+      "url": "https://blog.104.com.tw/claude-sheets-free-plan-budget-tracker-guide/",
+      "checked": "2026-12-28",
+      "published": "2026-12-23",
+      "role": "original"
+    },
+    {
+      "id": "claude-sheets-guide",
+      "title": "Claude Help Center｜Get started with Claude Sheets",
+      "url": "https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets",
+      "checked": "2026-12-28",
+      "role": "official"
+    },
+    {
+      "id": "claude-sheets-availability",
+      "title": "Anthropic｜Claude Sheets is now generally available",
+      "url": "https://claude.com/changelog/claude-sheets-is-generally-available",
+      "checked": "2026-12-28",
+      "published": "2026-12-17",
+      "role": "official"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-28",
+      "summary": "用工作坊候補名額示範建立預算表，加入三種人數的核對表及錯誤公式排查。",
+      "sourceIds": [
+        "104-claude-sheets-budget",
+        "claude-sheets-guide",
+        "claude-sheets-availability"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-28",
+    "score": 95,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "從六位候補者能接納幾位的具體問題出發，僅需五個輸入值，不涉及報名個資。"
+      },
+      "accuracy": {
+        "score": 24,
+        "reason": "原文與官方說明核對建表、權限和匯出限制，分列虛構數字及固定場租假設。"
+      },
+      "reproducibility": {
+        "score": 19,
+        "reason": "提供每格位置、建表提示詞、場租重複計算的反例及三組輸入的預期判斷。"
+      },
+      "cost": {
+        "score": 10,
+        "reason": "核對方案公告及官方說明，寫清免費方案的用量與分階段開放限制。"
+      },
+      "visual": {
+        "score": 9,
+        "reason": "四步圖解帶出最多可收人數，對照表以金額和文字標明預算剛好用完及超支。"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "先示範手算，再交給 Claude 建表，最後用同一組數字說明如何發現和修正公式錯誤。"
+      }
+    }
+  }
+}

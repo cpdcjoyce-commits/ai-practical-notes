@@ -1,5 +1,784 @@
 window.AI_NOTES = [
   {
+    "id": "claude-sheets-headcount-budget",
+    "topicKey": "claude-sheets-headcount-budget",
+    "aliases": [
+      "Claude 試算表",
+      "活動預算試算",
+      "人數變動與預算上限"
+    ],
+    "title": "活動還能多收幾人？用 Claude Sheets 做一張會重算的預算表",
+    "summary": "工作坊已報名 20 人，又有 6 人想參加。用 Claude Sheets 把場租和每人費用分開，改一格人數，就能查出第幾位開始超支。文末附三組數字，讓你自己驗算公式。",
+    "category": "AI 辦公與生產力",
+    "platforms": [
+      "Claude"
+    ],
+    "cost": "免費額度",
+    "difficulty": "入門",
+    "date": "2026-12-28",
+    "updatedDate": "2026-12-28",
+    "originalDate": "2026-12-23",
+    "costChecked": "2026-12-28",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "Claude Sheets",
+      "活動預算",
+      "試算表",
+      "公式驗算",
+      "情境分析"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": "use",
+        "text": "多一位學員，哪幾筆費用會跟著增加？",
+        "updatedDate": "2026-12-28",
+        "sourceIds": [
+          "104-claude-sheets-budget",
+          "claude-sheets-guide"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "假設預算上限是 8,000 元，場地可容納 30 人，租金固定。每位學員要一份餐盒和一套講義。先把費用按計價方式拆開，才不會每多一人就多算一次場租。以下皆為虛構教學數字，金額為新台幣。"
+      },
+      {
+        "type": "diagram",
+        "caption": "從費用推算可再收的人數（示意）",
+        "nodes": [
+          {
+            "title": "先扣掉場租",
+            "detail": "8,000 − 3,000，剩 5,000 元"
+          },
+          {
+            "title": "算每人費用",
+            "detail": "餐盒 180 ＋ 講義 20，共 200 元"
+          },
+          {
+            "title": "算總名額",
+            "detail": "5,000 ÷ 200，最多 25 人"
+          },
+          {
+            "title": "核對報名表",
+            "detail": "已報名 20 人，還能收 5 人"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "requirements",
+          "cost"
+        ],
+        "text": "開一張新表，只需要五個數字",
+        "updatedDate": "2026-12-28",
+        "sourceIds": [
+          "claude-sheets-guide",
+          "claude-sheets-availability"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "登入 Claude，在對話中要求建立 Claude Sheets，或從 Artifacts 選 Sheets。這是 Claude 內建的可編輯試算表，練習時不用安裝 Excel，也不用上傳學員名單。"
+      },
+      {
+        "type": "paragraph",
+        "text": "費用查核日為 2026-12-28。官方已向含 Free 在內的各方案逐步開放，請 Claude 建表或改表會計入方案用量。若還看不到入口，請確認帳號開放進度及組織的 Artifacts 和 Sheets 設定。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "example",
+          "steps"
+        ],
+        "text": "把這段提示貼進 Claude，再親手改一格",
+        "updatedDate": "2026-12-28",
+        "sourceIds": [
+          "104-claude-sheets-budget",
+          "claude-sheets-guide"
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可複製的建表提示詞",
+        "text": "請用 Claude Sheets 建立一張可編輯的工作坊預算表。\nA 欄寫項目，B 欄放數值或公式。金額都是新台幣元。\nB2 預算上限 8000，B3 整場租金 3000，B4 每人餐盒 180，B5 每人講義 20，B6 報名人數 20。請標明這五格可修改。\nB7 每人費用為 B4 加 B5。B8 總支出為 B3 加上 B6 乘 B7。B9 餘額為 B2 減 B8，請保留負號。\nB10 依 B9 正數、零、負數分別顯示「有餘額」「剛好用完」「超支」。\nB7 到 B10 都用公式引用儲存格。請列出實際公式，供我逐格核對。"
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "確認表格能編輯",
+            "text": "打開產生的試算表，確認可選取 B6。若只看到對話中的文字表格，請指定建立可編輯的 Claude Sheets。"
+          },
+          {
+            "title": "查場租有沒有重複算",
+            "text": "點選 B8，看公式是否等同 =B3+B6*B7。若出現 =(B3+B7)*B6，代表把場租也乘上人數，需先修正。"
+          },
+          {
+            "title": "測試剛好用完和超支",
+            "text": "先記下 20 人的結果，再只改 B6，依序填 25、26。檢查 B8 到 B10 的金額與文字，最後把 B6 改回目前確定的 20 人。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "outcome",
+        "text": "核對三組預期結果，找出最後一個名額",
+        "updatedDate": "2026-12-28",
+        "sourceIds": [
+          "104-claude-sheets-budget",
+          "claude-sheets-guide"
+        ]
+      },
+      {
+        "type": "table",
+        "headers": [
+          "人數",
+          "支出（元）",
+          "餘額（元）",
+          "判斷"
+        ],
+        "rows": [
+          [
+            "20",
+            "7,000",
+            "1,000",
+            "有餘額"
+          ],
+          [
+            "25",
+            "8,000",
+            "0",
+            "剛好用完"
+          ],
+          [
+            "26",
+            "8,200",
+            "−200",
+            "超支"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "表中是手算示意。從 25 人改成 26 人，總額應只增加 200 元。若金額沒動，選取 B7 到 B9，請 Claude 指出哪些公式把人數寫死，並核對 B6 有沒有被引用。若 25 人就顯示超支，檢查判斷條件是否把零也算了進去。"
+      },
+      {
+        "type": "heading",
+        "section": "limits",
+        "text": "發出候補通知前，再看一次報價單",
+        "updatedDate": "2026-12-28",
+        "sourceIds": [
+          "claude-sheets-guide"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "這個算法假設每多一人都加收同樣的費用。若餐盒有最低訂量、超過某個人數就要換場地，或還要預留雜支，應先把這些條件納入試算。核對實際報價和可用座位後，再決定是否通知候補者。"
+      },
+      {
+        "type": "callout",
+        "title": "給同事看數字時，只分享必要資料",
+        "text": "表格預設為私人。若用連接器載入資料，能開表的人也能看到已載入的內容。建議只放總人數和核准的單價。需要交付 Excel 時可匯出 .xlsx，再開檔重做三組驗算。原檔若依賴 VBA 或 Power Query，請留在 Excel 處理。"
+      }
+    ],
+    "sources": [
+      {
+        "id": "104-claude-sheets-budget",
+        "title": "104 職場力｜Claude Sheets 免費版、Excel 差異與預算表做法",
+        "url": "https://blog.104.com.tw/claude-sheets-free-plan-budget-tracker-guide/",
+        "checked": "2026-12-28",
+        "published": "2026-12-23",
+        "role": "original"
+      },
+      {
+        "id": "claude-sheets-guide",
+        "title": "Claude Help Center｜Get started with Claude Sheets",
+        "url": "https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets",
+        "checked": "2026-12-28",
+        "role": "official"
+      },
+      {
+        "id": "claude-sheets-availability",
+        "title": "Anthropic｜Claude Sheets is now generally available",
+        "url": "https://claude.com/changelog/claude-sheets-is-generally-available",
+        "checked": "2026-12-28",
+        "published": "2026-12-17",
+        "role": "official"
+      }
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-28",
+        "summary": "用工作坊候補名額示範建立預算表，加入三種人數的核對表及錯誤公式排查。",
+        "sourceIds": [
+          "104-claude-sheets-budget",
+          "claude-sheets-guide",
+          "claude-sheets-availability"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-28",
+      "score": 95,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "從六位候補者能接納幾位的具體問題出發，僅需五個輸入值，不涉及報名個資。"
+        },
+        "accuracy": {
+          "score": 24,
+          "reason": "原文與官方說明核對建表、權限和匯出限制，分列虛構數字及固定場租假設。"
+        },
+        "reproducibility": {
+          "score": 19,
+          "reason": "提供每格位置、建表提示詞、場租重複計算的反例及三組輸入的預期判斷。"
+        },
+        "cost": {
+          "score": 10,
+          "reason": "核對方案公告及官方說明，寫清免費方案的用量與分階段開放限制。"
+        },
+        "visual": {
+          "score": 9,
+          "reason": "四步圖解帶出最多可收人數，對照表以金額和文字標明預算剛好用完及超支。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "先示範手算，再交給 Claude 建表，最後用同一組數字說明如何發現和修正公式錯誤。"
+        }
+      }
+    }
+  },
+  {
+    "id": "claude-model-choice-order-review",
+    "topicKey": "claude-model-choice-order-review",
+    "title": "Claude Sonnet 和 Opus 怎麼選？用三張出貨單找出值得複查的例外",
+    "summary": "例行對帳先用 Sonnet 5.6。遇到分批出貨、單據更正等情況，再決定是否請 Opus 5.6 複查。用三張虛構訂單試一次，就能分清楚哪些問題靠計算能解決，哪些必須回頭要資料。",
+    "category": "AI 工具與平台",
+    "platforms": [
+      "Claude"
+    ],
+    "cost": "免費額度",
+    "difficulty": "入門",
+    "date": "2026-12-28",
+    "originalDate": "2026-12-23",
+    "updatedDate": "2026-12-28",
+    "costChecked": "2026-12-28",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "模型選擇",
+      "出貨對帳",
+      "Sonnet",
+      "Opus"
+    ],
+    "aliases": [
+      "Claude 選模",
+      "Claude 5.6 模型比較",
+      "訂單例外複核"
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-28",
+        "summary": "加入日常整理、複雜更正與缺件補查三種判斷，提供同題比較用的出貨紀錄和人工核對表。",
+        "sourceIds": [
+          "104-claude-56-choice",
+          "anthropic-opus-sonnet-56",
+          "claude-model-menu",
+          "claude-usage-length"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": "use",
+        "text": "看到兩個出貨數字，先找它們的關係",
+        "updatedDate": "2026-12-28",
+        "sourceIds": [
+          "104-claude-56-choice",
+          "anthropic-opus-sonnet-56"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "同一張單先寫出貨 50 件，後來又寫 45 件。第二筆是追加，還是更正？看漏「取代」兩個字，就會把 45 件算成 95 件。整理這類紀錄時，可以把工作分成三種。"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "單據線索",
+          "先交給誰",
+          "要拿到的結果"
+        ],
+        "rows": [
+          [
+            "明列兩批，單位相同",
+            "Sonnet 5.6",
+            "逐批加總，列出差額"
+          ],
+          [
+            "同一批有更正、撤銷或多份附件",
+            "可請 Opus 5.6 複查",
+            "指出哪筆被取代，保留依據"
+          ],
+          [
+            "只說已寄，未填件數",
+            "向出貨人員查證",
+            "取得實際件數或出貨憑證"
+          ]
+        ],
+        "updatedDate": "2026-12-28",
+        "sourceIds": [
+          "104-claude-56-choice",
+          "anthropic-opus-sonnet-56"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "這是依工作難度設計的分工建議。Anthropic 將 Sonnet 定位在日常、大量工作，Opus 側重複雜、多步驟任務。若第一輪已能講清楚更正關係，手算結果也一致，就可以直接進入人工確認。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "requirements",
+          "cost"
+        ],
+        "text": "免費帳號也能走完這次練習",
+        "updatedDate": "2026-12-28",
+        "sourceIds": [
+          "anthropic-opus-sonnet-56",
+          "claude-model-menu",
+          "claude-usage-length"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "截至 2026-12-28，Claude 免費方案預設可用 Sonnet 5.6，操作只需文字聊天。比較 Opus 5.6 需要付費方案，企業帳號還要確認管理員已開放。兩種方案均有用量限制，對話長度、模型與思考強度都會影響用量。練習無須串接 API 或上傳文件。"
+      },
+      {
+        "type": "heading",
+        "section": "steps",
+        "text": "先獨立作答，再看哪一欄需要人改",
+        "updatedDate": "2026-12-28",
+        "sourceIds": [
+          "104-claude-56-choice",
+          "claude-model-menu"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "確認起點",
+            "text": "在 Claude 開新對話，查看傳送鍵旁的模型名稱。若有選單，選 Sonnet 5.6。貼上下方整段指令，先別給參考答案。"
+          },
+          {
+            "title": "圈出例外",
+            "text": "逐列核對引用編號與算式。看到更正紀錄時，確認舊數字已排除。若少了數量，先列為待補件。"
+          },
+          {
+            "title": "需要時再比一次",
+            "text": "有 Opus 5.6 權限者可另開新對話，選取模型後貼上相同指令，避免先給第一版答案。免費帳號直接用下方核對表逐列驗算即可。"
+          },
+          {
+            "title": "留下選模依據",
+            "text": "記下每份結果中需要人工修正的單號和理由。若只有更正單容易錯，下次只把相關原始紀錄交給第二輪複查。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "example",
+          "outcome"
+        ],
+        "text": "拿這三張單試試，誰把更正算成了追加？",
+        "updatedDate": "2026-12-28",
+        "sourceIds": [
+          "104-claude-56-choice"
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可直接貼進 Claude 的虛構出貨紀錄",
+        "text": "請以出貨對帳員的角度，依下列紀錄逐單核對。每張訂單各列一行，欄位為單號、有效出貨量、尚欠件數、採用與排除的紀錄編號、理由。不同批次相加，明確更正的紀錄取代舊值。若件數未知，相關欄位填「待查」並寫出要補問的問題。不要推定已結案。\n\nA 訂購 100 件。A1 第一批出貨 60 件，A2 第二批出貨 40 件。\nB 訂購 80 件。B1 第一批出貨 50 件，B2 更正第一批為 45 件並取代 B1，B3 第二批出貨 30 件。\nC 訂購 20 件。C1 只寫「已寄出」，未填數量。"
+      },
+      {
+        "type": "paragraph",
+        "text": "以下是人工推算的核對表。即使結果填對，也要檢查理由有沒有引用正確的紀錄。"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "單號",
+          "有效出貨量",
+          "尚欠件數與依據"
+        ],
+        "rows": [
+          [
+            "A",
+            "60 ＋ 40 ＝ 100 件",
+            "0 件。A1、A2 分屬兩批。"
+          ],
+          [
+            "B",
+            "45 ＋ 30 ＝ 75 件",
+            "5 件。B2 取代 B1，只加 B3。"
+          ],
+          [
+            "C",
+            "待查",
+            "待查。請提供 C1 的實寄件數。"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "section": "limits",
+        "text": "兩份答案一致，仍要有人核單",
+        "updatedDate": "2026-12-28",
+        "sourceIds": [
+          "104-claude-56-choice",
+          "claude-usage-length"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "兩個模型都可能把「已寄出」誤讀為全數寄完。遇到 C 單這類缺漏，先取得出貨憑證，再由負責人確認是否結案。一次練習只能看出這組題目的錯誤，不能推論哪個模型在所有任務都更準。實際工作請先確認公司允許使用的帳號和資料範圍。"
+      }
+    ],
+    "sources": [
+      {
+        "id": "104-claude-56-choice",
+        "title": "104 職場力｜Claude 5.6 差在哪？Opus 和 Sonnet 怎麼選，免費版能用嗎",
+        "url": "https://blog.104.com.tw/claude-5-6-opus-sonnet-free-plan-guide/",
+        "checked": "2026-12-28",
+        "published": "2026-12-23",
+        "role": "original"
+      },
+      {
+        "id": "anthropic-opus-sonnet-56",
+        "title": "Anthropic｜Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "checked": "2026-12-28",
+        "published": "2026-12-21",
+        "role": "official"
+      },
+      {
+        "id": "claude-model-menu",
+        "title": "Claude 說明中心｜模型、思考強度與組織權限",
+        "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+        "checked": "2026-12-28",
+        "role": "official"
+      },
+      {
+        "id": "claude-usage-length",
+        "title": "Claude 說明中心｜使用額度與長度限制",
+        "url": "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
+        "checked": "2026-12-28",
+        "role": "official"
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-28",
+      "score": 93,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "分批、更正、未填件數各有處理依據與下一步，可沿用於出貨對帳。"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "核對原文、Anthropic 公告和選單說明，分工定位與自行設計的案例有明確區別。"
+        },
+        "reproducibility": {
+          "score": 19,
+          "reason": "同題比較指令搭配可手算的訂單，無 Opus 權限也能自行驗算。"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "區分免費版與付費方案，說明組織權限、用量因素及無須 API。"
+        },
+        "visual": {
+          "score": 9,
+          "reason": "兩張三欄表分別對應選模決策與出貨核對，數量單位和紀錄編號一致。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "由一個追加與更正的差異切入，以同一情境銜接操作和限制。"
+        }
+      }
+    }
+  },
+  {
+    "id": "chatgpt-weekly-report-claim-check",
+    "topicKey": "chatgpt-weekly-report-claim-check",
+    "title": "準時率從 90% 升到 95%，週報該怎麼寫？用 ChatGPT 逐句核對",
+    "summary": "一段週報可能同時寫對比率、寫錯增幅，還把猜測當成原因。用兩週的出貨紀錄練習，讓 ChatGPT 把每個說法對回原始數字，再由你決定哪句能交出去。",
+    "category": "AI 辦公與生產力",
+    "platforms": [
+      "ChatGPT"
+    ],
+    "cost": "免費額度",
+    "difficulty": "入門",
+    "date": "2026-12-28",
+    "updatedDate": "2026-12-28",
+    "originalDate": "2026-12-23",
+    "costChecked": "2026-12-28",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "週報",
+      "百分點",
+      "事實查核",
+      "出貨準時率"
+    ],
+    "aliases": [
+      "報表數字覆核",
+      "週報因果檢查",
+      "百分比和百分點"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": "use",
+        "text": "先圈出這句週報裡的三個判斷",
+        "updatedDate": "2026-12-28",
+        "sourceIds": [
+          "104-review-habits",
+          "openai-truth"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "「本週準時率達 95%，比上週提高 5%，證明新排班有效。」讀到這句，先問三個問題。比率算對了嗎？增幅用對單位了嗎？有什麼資料能說明原因？"
+      },
+      {
+        "type": "diagram",
+        "caption": "從出貨紀錄到可交付的週報（虛構示例）",
+        "nodes": [
+          {
+            "title": "核對比率",
+            "detail": "本週 114 ÷ 120，得到 95%"
+          },
+          {
+            "title": "看清單位",
+            "detail": "95% 減 90%，提高 5 個百分點"
+          },
+          {
+            "title": "查找依據",
+            "detail": "只知道排班變更日期，原因待查"
+          },
+          {
+            "title": "人工定稿",
+            "detail": "保留可重算的數字，撤下因果結論"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "requirements",
+          "cost"
+        ],
+        "text": "準備兩行數字和一句待核對的話",
+        "updatedDate": "2026-12-28",
+        "sourceIds": [
+          "104-review-habits",
+          "openai-free"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "打開 ChatGPT 的文字對話，使用下方虛構資料即可。若要換成工作資料，先確認兩週採用相同的準時定義和統計範圍，只用公司允許分享的彙總數字。"
+      },
+      {
+        "type": "paragraph",
+        "text": "2026-12-28 查核。這個練習用免費方案的文字對話即可，不需上傳檔案或串接 API。帳號仍受使用規範限制，其他工具有各自的額度。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "steps",
+          "example"
+        ],
+        "text": "讓每個判斷都附上資料編號",
+        "updatedDate": "2026-12-28",
+        "sourceIds": [
+          "104-review-habits",
+          "openai-prompts",
+          "openai-truth"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "先算一遍",
+            "text": "自己用計算機將兩週準時件數各除以當週應出貨件數。先把結果寫在旁邊，保留獨立核對的依據。"
+          },
+          {
+            "title": "要求逐句查證",
+            "text": "把下方資料和指令一起貼入新對話，先看引用與算式，最後才讀改寫稿。"
+          },
+          {
+            "title": "追問沒有依據的結論",
+            "text": "若答案仍說新排班造成改善，請它指出哪一筆資料排除了訂單難度等其他因素。找不到證據，就從定稿刪去這項推論。"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可複製的週報覆核指令",
+        "text": "請替出貨主管核對週報，只依據下列資料。兩週皆按承諾日期判定，分母為當週應出貨件數。\nA｜上週應出貨 100 件，準時 90 件。\nB｜本週應出貨 120 件，準時 114 件。\nC｜本週一開始採用新排班。\n草稿｜本週準時率達 95%，比上週提高 5%，證明新排班有效。\n\n把草稿拆成比率、增幅、原因三項。每項列出資料編號、算式或證據、判斷、修正建議。區分百分點和相對增幅，資料不足請明說。最後用兩句話寫給主管，另列一個待查問題。"
+      },
+      {
+        "type": "heading",
+        "section": "outcome",
+        "text": "用這張表檢查回覆，再決定怎麼寫",
+        "updatedDate": "2026-12-28",
+        "sourceIds": [
+          "104-review-habits",
+          "openai-truth"
+        ]
+      },
+      {
+        "type": "table",
+        "headers": [
+          "檢查項目",
+          "手算或證據",
+          "編輯決定"
+        ],
+        "rows": [
+          [
+            "兩週準時率",
+            "A 為 90/100，B 為 114/120",
+            "上週 90%，本週 95%"
+          ],
+          [
+            "兩率相差多少",
+            "95% − 90%",
+            "提高 5 個百分點"
+          ],
+          [
+            "相對上週增幅",
+            "(95 − 90) ÷ 90",
+            "約 5.56%，與 5 個百分點不同"
+          ],
+          [
+            "排班的影響",
+            "C 只記錄開始日",
+            "無法判定原因"
+          ]
+        ]
+      },
+      {
+        "type": "callout",
+        "title": "可交付的兩句話（示意）",
+        "text": "本週應出貨 120 件，其中 114 件準時，準時率由上週的 90% 提高至 95%，增加 5 個百分點。新排班於本週一上路，目前資料尚不足以判斷改善原因。"
+      },
+      {
+        "type": "paragraph",
+        "text": "下一步可問出貨團隊，兩週急單占比是否相近？這個問題能幫你找到下一份要看的資料，單靠急單比例仍不能證明排班的效果。"
+      },
+      {
+        "type": "heading",
+        "section": "limits",
+        "text": "分母改了，先停下來",
+        "updatedDate": "2026-12-28",
+        "sourceIds": [
+          "openai-truth",
+          "104-review-habits"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "如果上週只計已出貨訂單，本週卻包含到期未出貨訂單，兩個比率就不能直接比較。請先按同一定義重算。分母為零時標示「不適用」，不要填成 0% 或 100%。ChatGPT 可能誤抄資料，即使回答附有編號，交稿前仍要回到原表逐項核對。"
+      }
+    ],
+    "sources": [
+      {
+        "id": "104-review-habits",
+        "title": "104 職場力｜從 Workday 調查看 AI 產出覆核與提示習慣",
+        "url": "https://blog.104.com.tw/workday-2027-ai-resolutions-survey-good-habits/",
+        "checked": "2026-12-28",
+        "role": "original",
+        "published": "2026-12-23"
+      },
+      {
+        "id": "openai-truth",
+        "title": "OpenAI｜Does ChatGPT tell the truth?",
+        "url": "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth",
+        "checked": "2026-12-28",
+        "role": "official"
+      },
+      {
+        "id": "openai-prompts",
+        "title": "OpenAI｜Prompt engineering best practices for ChatGPT",
+        "url": "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+        "checked": "2026-12-28",
+        "role": "official"
+      },
+      {
+        "id": "openai-free",
+        "title": "OpenAI｜ChatGPT Free Tier FAQ",
+        "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+        "checked": "2026-12-28",
+        "role": "official"
+      }
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-28",
+        "summary": "以兩週出貨資料示範逐句檢查比率、百分點與因果推論，附核算表及可交付的改寫稿。",
+        "sourceIds": [
+          "104-review-habits",
+          "openai-truth",
+          "openai-prompts",
+          "openai-free"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-28",
+      "score": 95,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "從一段待交付週報出發，提供修訂文字及追查問題。"
+        },
+        "accuracy": {
+          "score": 24,
+          "reason": "對照原文覆核建議與官方說明，兩個分母、增幅及因果限制可獨立核對。"
+        },
+        "reproducibility": {
+          "score": 19,
+          "reason": "資料、指令與手算結果齊備，並列分母變動和為零時的處理。"
+        },
+        "cost": {
+          "score": 10,
+          "reason": "核對免費文字對話條件，不把其他工具額度套用到練習。"
+        },
+        "visual": {
+          "score": 9,
+          "reason": "流程圖交代四個編輯動作，表格分辨百分點和相對增幅。"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "短段落依查驗順序編排，以兩句可交付週報示範如何限縮結論。"
+        }
+      }
+    }
+  },
+  {
     "id": "claude-structured-output-response-gate",
     "title": "Claude 5.6 JSON 驗收：HTTP 成功不代表資料能入帳",
     "summary": "把 API 回應的停止原因、JSON 解析和業務條件分成三道檢查。先用免費離線 Python 模擬發票資料，確認不合格回應不能進入帳務流程，再考慮改版。",
