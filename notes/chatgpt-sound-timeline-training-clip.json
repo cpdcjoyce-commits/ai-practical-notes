@@ -1,0 +1,214 @@
+{
+  "id": "chatgpt-sound-timeline-training-clip",
+  "topicKey": "chatgpt-sound-timeline-training-clip",
+  "aliases": [
+    "ChatGPT 影片配音：先做 12 秒聲音時間表，再核對旁白"
+  ],
+  "title": "ChatGPT 影片配音：先做 12 秒聲音時間表，再核對旁白",
+  "summary": "將聲音分配到明確秒數，讓教學短片的旁白、提醒音和安靜段落不互相干擾。用手寫時間表就能免費預演。",
+  "category": "AI 影音與內容創作",
+  "platforms": [
+    "ChatGPT"
+  ],
+  "cost": "付費",
+  "difficulty": "入門",
+  "date": "2026-12-29",
+  "originalDate": "2026-12-27",
+  "updatedDate": "2026-12-29",
+  "costChecked": "2026-12-29",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "ChatGPT",
+    "工作應用",
+    "人工驗收"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": "use",
+      "text": "一段配音先排好四個時間區間",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "將聲音分配到明確秒數，讓教學短片的旁白、提醒音和安靜段落不互相干擾。用手寫時間表就能免費預演。"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "時間",
+        "畫面（虛構）",
+        "聲音驗收"
+      ],
+      "rows": [
+        [
+          "0–3 秒",
+          "表單首頁",
+          "環境音低於旁白"
+        ],
+        [
+          "3–7 秒",
+          "品項和數量",
+          "語句完整、易懂"
+        ],
+        [
+          "7–9 秒",
+          "確認按鈕",
+          "一聲短音，不遮蔽文字"
+        ],
+        [
+          "9–12 秒",
+          "完成畫面",
+          "無額外聲音"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "requirements",
+        "cost"
+      ],
+      "text": "先確認音訊功能入口",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "官方文件列付費 ChatGPT 網頁及桌面可使用音訊生成；在 Work 模式提高推理強度，Instant 不支援。仍有用量限制，這項音訊生成不能透過 API 使用。無付費資格者可先做時間表，不必購買。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "steps",
+        "example"
+      ],
+      "text": "從時間軸生成再逐段調整",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "準備片段",
+          "text": "使用自製或有權使用的 12 秒虛構教學短片，先記下三個畫面切換時點。"
+        },
+        {
+          "title": "描述聲音",
+          "text": "依秒數分配合成旁白、輕提示音及靜音，不指定真人音色或既有歌手。"
+        },
+        {
+          "title": "播放最新版本",
+          "text": "開啟音量，核對每段聲音是否對上畫面；若偏移，指定只調整出錯段落。"
+        },
+        {
+          "title": "交付前覆核",
+          "text": "人工確認輸出檔可播放、旁白不被音效蓋過，記錄實際偏差，不把 AI 自評當測試證據。"
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "label": "可複製的練習指令",
+      "text": "替自製的12秒教學片加入新聲音：0–3秒只有輕柔環境音；3–7秒合成旁白『先確認品項與數量』；7–9秒一聲短提示音；9–12秒安靜。不得克隆人聲，不加入歌詞。先列出時間軸，再生成；若無工具權限只提供時間軸。"
+    },
+    {
+      "type": "heading",
+      "section": "outcome",
+      "text": "播放成品，不只看文字",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期得到聲音時間表及符合資格時的配音版本；人工播放核對所有起訖、音量與台詞。此例未實測生成。"
+    },
+    {
+      "type": "heading",
+      "section": "limits",
+      "text": "不要複製真人聲音或改原音軌",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "官方不支援上傳音訊作為生成參考、去噪、聲音複製、歌聲或獨立歌曲。若需編輯原音軌，用已核准的剪輯工具。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s-original",
+      "title": "ChatGPT 能替影片配音了：實測讓三隻貓開口討罐罐",
+      "url": "https://abmedia.io/chatgpt-sound-generation-cat-video-test",
+      "checked": "2026-12-29",
+      "role": "original"
+    },
+    {
+      "id": "s-official-1",
+      "title": "OpenAI 音訊生成",
+      "url": "https://help.openai.com/zh-hant/articles/20001764-generating-sound-in-chatgpt-and-codex",
+      "checked": "2026-12-29",
+      "role": "official"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-29",
+      "summary": "將聲音分配到明確秒數，讓教學短片的旁白、提醒音和安靜段落不互相干擾。用手寫時間表就能免費預演。",
+      "sourceIds": [
+        "s-original",
+        "s-official-1"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-29",
+    "score": 91,
+    "criteria": {
+      "practical": {
+        "score": 23,
+        "reason": "以自製短片的聲音與時間配對作為交付任務"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "付費資格、Work 模式、未支援功能依官方文件，未宣稱實測"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "具備秒數、提示詞、重播及人工驗收方法"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "列付費門檻及免費時間表替代方式"
+      },
+      "visual": {
+        "score": 9,
+        "reason": "四段時間表各有畫面及明確驗收條件"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "依製作與播放順序，不混淆音效與原音編輯"
+      }
+    }
+  }
+}

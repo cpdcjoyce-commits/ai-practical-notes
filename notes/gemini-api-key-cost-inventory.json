@@ -1,0 +1,222 @@
+{
+  "id": "gemini-api-key-cost-inventory",
+  "topicKey": "gemini-api-key-cost-inventory",
+  "aliases": [
+    "Gemini API 舊金鑰健檢：先找用途與計費專案，不顯示金鑰"
+  ],
+  "title": "Gemini API 舊金鑰健檢：先找用途與計費專案，不顯示金鑰",
+  "summary": "電腦上的 AI 代理可能找到以前設定的金鑰。先盤點所屬專案與依賴，再決定保留、限制或由管理人員撤銷；不需要呼叫 API。",
+  "category": "AI 開發與 API",
+  "platforms": [
+    "Gemini"
+  ],
+  "cost": "免費",
+  "difficulty": "中階",
+  "date": "2026-12-29",
+  "originalDate": "2026-12-28",
+  "updatedDate": "2026-12-29",
+  "costChecked": "2026-12-29",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "Gemini",
+    "工作應用",
+    "人工驗收"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": "use",
+      "text": "舊金鑰不是免費訂閱的一部分",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "電腦上的 AI 代理可能找到以前設定的金鑰。先盤點所屬專案與依賴，再決定保留、限制或由管理人員撤銷；不需要呼叫 API。"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "合成專案",
+        "狀態",
+        "決策"
+      ],
+      "rows": [
+        [
+          "A",
+          "免費層、練習已結束",
+          "由管理者確認無依賴後撤銷"
+        ],
+        [
+          "B",
+          "付費層、正式報表使用",
+          "保留並查限制及用量"
+        ],
+        [
+          "C",
+          "未知計費層與用途",
+          "待負責人查明，不刪除"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "requirements",
+        "cost"
+      ],
+      "text": "檢查專案計費，而非金鑰字串",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Google AI Studio / Cloud Console 登入有權檢視的帳號。官方指出金鑰繼承所屬專案的計費與用量，免費層只適用部分模型及額度；付費層依使用與計費設定。盤點不需購買額度或送出模型請求。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "steps",
+        "example"
+      ],
+      "text": "先盤點依賴再交給管理者",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "先查專案",
+          "text": "在 AI Studio 的 API Keys、Projects 與 Billing 查看所屬專案、計費層及用量；只抄專案代號和用途，不抄完整憑證。"
+        },
+        {
+          "title": "查依賴",
+          "text": "人工檢查核准的設定文件與部署清單，找出哪些服務引用該金鑰的環境變數名稱。不要把值送給 AI。"
+        },
+        {
+          "title": "分類處理",
+          "text": "仍使用的憑證由管理者檢查適用限制，疑似暴露的走組織輪替流程，未知用途先查負責人；不要批量刪除。"
+        },
+        {
+          "title": "重新確認",
+          "text": "由負責人核對計費狀態、權限和停用結果，記錄已處理及未查明項目。不使用付費 API 來試金鑰。"
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "label": "可複製的練習指令",
+      "text": "根據我手動提供且不含金鑰值的虛構清單，建立欄位：專案代號、計費層、用途、負責人、下一步。用途不明列待確認。不得搜尋、讀取、輸出或呼叫任何憑證，也不得修改設定。"
+    },
+    {
+      "type": "heading",
+      "section": "outcome",
+      "text": "得到不含金鑰的盤點清單",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期得到不含任何金鑰字串的盤點清單。實際管理者確認是否還有未知專案或異常用量；若懷疑外洩，依正式事件處理流程立即處置。"
+    },
+    {
+      "type": "heading",
+      "section": "limits",
+      "text": "不要為確認金鑰而呼叫 API",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "不要以訂閱方案推定 API 免計費；不要依新聞的刪除復原說法保證可恢復。停用計費可能影響其他服務，需獨立授權及查明依賴。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s-original",
+      "title": "Google 月底帳單嚇死人，你的 AI 金鑰還開著嗎？",
+      "url": "https://abmedia.io/gemini-api-key-bill",
+      "checked": "2026-12-29",
+      "role": "original"
+    },
+    {
+      "id": "s-official-1",
+      "title": "Google API 計費",
+      "url": "https://ai.google.dev/gemini-api/docs/billing",
+      "checked": "2026-12-29",
+      "role": "official"
+    },
+    {
+      "id": "s-official-2",
+      "title": "Google API 金鑰",
+      "url": "https://ai.google.dev/gemini-api/docs/api-key",
+      "checked": "2026-12-29",
+      "role": "official"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-29",
+      "summary": "電腦上的 AI 代理可能找到以前設定的金鑰。先盤點所屬專案與依賴，再決定保留、限制或由管理人員撤銷；不需要呼叫 API。",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-29",
+    "score": 93,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "盤點舊金鑰用途與計費，無須呼叫API即可練習"
+      },
+      "accuracy": {
+        "score": 24,
+        "reason": "依官方文件確認計費隸屬專案及限制，不保證復原"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "具控制台查核步驟、合成清單及依賴驗證"
+      },
+      "cost": {
+        "score": 10,
+        "reason": "免費盤點與API用量計價清楚區分"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "三種專案狀態對應保留、查明、撤銷前核對"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "依查專案、查依賴、分類、覆核順序閱讀"
+      }
+    }
+  }
+}

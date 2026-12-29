@@ -1,5 +1,1322 @@
 window.AI_NOTES = [
   {
+    "id": "lovable-proposal-format-review",
+    "topicKey": "lovable-proposal-format-review",
+    "aliases": [
+      "Lovable 客戶提案：先選瀏覽網站或會議簡報，再核對報價"
+    ],
+    "title": "Lovable 客戶提案：先選瀏覽網站或會議簡報，再核對報價",
+    "summary": "客戶自己閱讀時適合可瀏覽提案，現場說明則選簡報。先確認範圍和價格，再決定呈現方式及交付權限。",
+    "category": "AI 簡報與設計",
+    "platforms": [
+      "Lovable"
+    ],
+    "cost": "免費額度",
+    "difficulty": "入門",
+    "date": "2026-12-29",
+    "originalDate": "2026-12-27",
+    "updatedDate": "2026-12-29",
+    "costChecked": "2026-12-29",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "Lovable",
+      "工作應用",
+      "人工驗收"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": "use",
+        "text": "客戶是自己看，還是來開會？",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1",
+          "s-official-2",
+          "s-official-3"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "客戶自己閱讀時適合可瀏覽提案，現場說明則選簡報。先確認範圍和價格，再決定呈現方式及交付權限。"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "用途",
+          "建議形式",
+          "交付前核對"
+        ],
+        "rows": [
+          [
+            "自行閱讀",
+            "提案網站",
+            "未授權訪客不可見報價"
+          ],
+          [
+            "現場提案",
+            "簡報",
+            "頁序、講稿、匯出結果"
+          ],
+          [
+            "留存核准版本",
+            "PDF",
+            "金額、頁碼、版本日期"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "requirements",
+          "cost"
+        ],
+        "text": "先查額度與簡報入口",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1",
+          "s-official-2",
+          "s-official-3"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "登入 Lovable，使用虛構內容。官方免費方案每天提供5個建置點數、每月最多30點；用量取決於工作複雜度。Slides 正逐步開放，可能先產生網頁簡報或下載檔。不要為練習升級。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "steps",
+          "example"
+        ],
+        "text": "把範圍、報價和分享分開驗收",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1",
+          "s-official-2",
+          "s-official-3"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "先定交付條件",
+            "text": "確認對象、目的、包含及不包含事項、已核准金額和時程。"
+          },
+          {
+            "title": "從首頁開新專案",
+            "text": "選網站或以 presentation 關鍵詞描述簡報；先請 AI 列架構，不直接發布。"
+          },
+          {
+            "title": "核對成果",
+            "text": "檢查每頁價格和里程碑；需要可編輯版本時查看 PowerPoint 匯出，固定版面用 PDF。"
+          },
+          {
+            "title": "檢查分享",
+            "text": "在 Lovable hosting 的 Publish 視窗檢查 visibility；Free 與 Pro 的預設 Public 是持網址即可讀，Invite only 需登入且最多邀請10人。編輯專案權限與網站瀏覽權限分開。涉及客戶資料先不發布，經核准才邀請及用無痕視窗確認。"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可複製的練習指令",
+        "text": "用虛構小店提案建立6頁簡報大綱，依序是問題、目標、交付、排除範圍、時程、報價。只使用：三張商品圖、新台幣9000元、10工作日；不含影片。缺資料寫待補。不發布，不連接外部服務。"
+      },
+      {
+        "type": "heading",
+        "section": "outcome",
+        "text": "核對提案的三個硬條件",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1",
+          "s-official-2",
+          "s-official-3"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "虛構報價必須只顯示9000元、10工作日、三張圖，且明列不含影片。未核准則不公開，實際用量以帳號顯示為準。"
+      },
+      {
+        "type": "heading",
+        "section": "limits",
+        "text": "分享網站不等於分享編輯權",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1",
+          "s-official-2",
+          "s-official-3"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "簡報瀏覽者可能看到講者備忘；不放底價或內部評語。匯出可能失去互動效果。以組織允許的管道交付；有登入限制仍要人工查核。"
+      }
+    ],
+    "sources": [
+      {
+        "id": "s-original",
+        "title": "用 Lovable 做提案：該做網站還是簡報？九段結構、提示詞與分享設定一次整理",
+        "url": "https://www.aiposthub.com/lovable-proposal-website-slides-prompts/",
+        "checked": "2026-12-29",
+        "role": "original"
+      },
+      {
+        "id": "s-official-1",
+        "title": "Lovable 簡報文件",
+        "url": "https://docs.lovable.dev/features/create-presentations",
+        "checked": "2026-12-29",
+        "role": "official"
+      },
+      {
+        "id": "s-official-2",
+        "title": "Lovable 價格",
+        "url": "https://lovable.dev/pricing",
+        "checked": "2026-12-29",
+        "role": "official"
+      },
+      {
+        "id": "s-official-3",
+        "title": "Lovable 網站瀏覽權限",
+        "url": "https://docs.lovable.dev/features/website-access",
+        "checked": "2026-12-29",
+        "role": "official"
+      }
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-29",
+        "summary": "客戶自己閱讀時適合可瀏覽提案，現場說明則選簡報。先確認範圍和價格，再決定呈現方式及交付權限。",
+        "sourceIds": [
+          "s-original",
+          "s-official-1",
+          "s-official-2",
+          "s-official-3"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-29",
+      "score": 90,
+      "criteria": {
+        "practical": {
+          "score": 23,
+          "reason": "提案形式與報價、範圍及權限為具體交付決策"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "官方簡報、費用及網站存取規則支持限制"
+        },
+        "reproducibility": {
+          "score": 18,
+          "reason": "提供虛構報價、交付範圍及可重複的驗收條件"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "列免費建置點數及逐步開放限制"
+        },
+        "visual": {
+          "score": 8,
+          "reason": "以三種交付形式和必要檢查比較"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "從讀者使用方式帶入範圍及權限"
+        }
+      }
+    }
+  },
+  {
+    "id": "gemini-claude-client-delay-message",
+    "topicKey": "gemini-claude-client-delay-message",
+    "aliases": [
+      "客戶交付要延期：用 Gemini 和 Claude 起草，不讓 AI 加承諾"
+    ],
+    "title": "客戶交付要延期：用 Gemini 和 Claude 起草，不讓 AI 加承諾",
+    "summary": "AI 可以整理理由、改寫語氣，但不能替你決定新交期。用同一份事實卡比較兩種草稿，將沒授權的承諾刪掉。",
+    "category": "AI 辦公與生產力",
+    "platforms": [
+      "Gemini",
+      "Claude"
+    ],
+    "cost": "免費額度",
+    "difficulty": "入門",
+    "date": "2026-12-29",
+    "originalDate": "2026-12-28",
+    "updatedDate": "2026-12-29",
+    "costChecked": "2026-12-29",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "Gemini",
+      "工作應用",
+      "人工驗收"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": "use",
+        "text": "交期還沒確定，不能先答應",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1",
+          "s-official-2"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "AI 可以整理理由、改寫語氣，但不能替你決定新交期。用同一份事實卡比較兩種草稿，將沒授權的承諾刪掉。"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "事實",
+          "可用表達",
+          "不可擅自寫"
+        ],
+        "rows": [
+          [
+            "驗收未完成",
+            "仍在確認內容",
+            "只差最後一點"
+          ],
+          [
+            "週三10:00回報",
+            "明天10點更新進度",
+            "明天10點一定交付"
+          ],
+          [
+            "交件日未定",
+            "確認後再提供日期",
+            "絕不影響後續"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "requirements",
+          "cost"
+        ],
+        "text": "用免費文字對話起草",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1",
+          "s-official-2"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Gemini 和 Claude 一般文字對話可在免費額度內練習，受方案與用量限制。只使用虛構資料，不連接 LINE、不傳送訊息。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "steps",
+          "example"
+        ],
+        "text": "先列事實，再改口氣",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1",
+          "s-official-2"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "做事實卡",
+            "text": "原定週二15:00交付；驗收未完成；週三10:00只承諾回報進度，還沒有確定交件時間。"
+          },
+          {
+            "title": "先生成內容",
+            "text": "把事實卡交給 Gemini 或 Claude，請它擬一則80字內訊息。"
+          },
+          {
+            "title": "另一輪檢查",
+            "text": "用另一個模型或新對話檢查是否把進度回報寫成交件保證，僅改語氣。"
+          },
+          {
+            "title": "人工送出前覆核",
+            "text": "核對對象、日期、承諾與實際工作狀態。沒有確認的新日期不能寫成確定。"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可複製的練習指令",
+        "text": "你是我的訊息編輯。根據以下虛構事實：週二15:00原交件、驗收未完成、週三10:00可回報進度、交件日未定。寫80字內的繁中工作訊息，禮貌自然，不增加理由或交件保證。另列你改寫的承諾及待確認事項。不要發送。"
+      },
+      {
+        "type": "heading",
+        "section": "outcome",
+        "text": "人工核對承諾才可送出",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1",
+          "s-official-2"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "示意訊息：不好意思，原訂今天15點交付的內容仍在驗收，無法如期交件。我會在明天10點更新進度，確認交付時間後再告知。送出前將相對日期改為實際日期。"
+      },
+      {
+        "type": "heading",
+        "section": "limits",
+        "text": "一次比較不是模型排名",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1",
+          "s-official-2"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "原文僅比較一次生成結果，不能據此斷言某個模型一定擅長語氣。AI 可能更改細節，人工確認才是最後關卡。"
+      }
+    ],
+    "sources": [
+      {
+        "id": "s-original",
+        "title": "回客戶 LINE 想半天，你會先問 Gemini 還是 Claude？",
+        "url": "https://abmedia.io/gemini-claude-line-message",
+        "checked": "2026-12-29",
+        "role": "original"
+      },
+      {
+        "id": "s-official-1",
+        "title": "Gemini 使用量",
+        "url": "https://support.google.com/gemini/answer/16275805?hl=en-12",
+        "checked": "2026-12-29",
+        "role": "official"
+      },
+      {
+        "id": "s-official-2",
+        "title": "Claude 方案",
+        "url": "https://claude.com/pricing",
+        "checked": "2026-12-29",
+        "role": "official"
+      }
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-29",
+        "summary": "AI 可以整理理由、改寫語氣，但不能替你決定新交期。用同一份事實卡比較兩種草稿，將沒授權的承諾刪掉。",
+        "sourceIds": [
+          "s-original",
+          "s-official-1",
+          "s-official-2"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-29",
+      "score": 94,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "可直接解決尚未確認交期的客戶通知"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "區分事實與模型推論，不從單次原文測試推出普遍排名"
+        },
+        "reproducibility": {
+          "score": 19,
+          "reason": "事實卡、提示詞、錯誤對照及示意定稿齊全"
+        },
+        "cost": {
+          "score": 10,
+          "reason": "一般文字對話可用免費額度但仍有限制"
+        },
+        "visual": {
+          "score": 9,
+          "reason": "三組事實及不可寫承諾可逐一核對"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "以交期為主線，簡短可直接練習"
+        }
+      }
+    }
+  },
+  {
+    "id": "gemini-api-key-cost-inventory",
+    "topicKey": "gemini-api-key-cost-inventory",
+    "aliases": [
+      "Gemini API 舊金鑰健檢：先找用途與計費專案，不顯示金鑰"
+    ],
+    "title": "Gemini API 舊金鑰健檢：先找用途與計費專案，不顯示金鑰",
+    "summary": "電腦上的 AI 代理可能找到以前設定的金鑰。先盤點所屬專案與依賴，再決定保留、限制或由管理人員撤銷；不需要呼叫 API。",
+    "category": "AI 開發與 API",
+    "platforms": [
+      "Gemini"
+    ],
+    "cost": "免費",
+    "difficulty": "中階",
+    "date": "2026-12-29",
+    "originalDate": "2026-12-28",
+    "updatedDate": "2026-12-29",
+    "costChecked": "2026-12-29",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "Gemini",
+      "工作應用",
+      "人工驗收"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": "use",
+        "text": "舊金鑰不是免費訂閱的一部分",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1",
+          "s-official-2"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "電腦上的 AI 代理可能找到以前設定的金鑰。先盤點所屬專案與依賴，再決定保留、限制或由管理人員撤銷；不需要呼叫 API。"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "合成專案",
+          "狀態",
+          "決策"
+        ],
+        "rows": [
+          [
+            "A",
+            "免費層、練習已結束",
+            "由管理者確認無依賴後撤銷"
+          ],
+          [
+            "B",
+            "付費層、正式報表使用",
+            "保留並查限制及用量"
+          ],
+          [
+            "C",
+            "未知計費層與用途",
+            "待負責人查明，不刪除"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "requirements",
+          "cost"
+        ],
+        "text": "檢查專案計費，而非金鑰字串",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1",
+          "s-official-2"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Google AI Studio / Cloud Console 登入有權檢視的帳號。官方指出金鑰繼承所屬專案的計費與用量，免費層只適用部分模型及額度；付費層依使用與計費設定。盤點不需購買額度或送出模型請求。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "steps",
+          "example"
+        ],
+        "text": "先盤點依賴再交給管理者",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1",
+          "s-official-2"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "先查專案",
+            "text": "在 AI Studio 的 API Keys、Projects 與 Billing 查看所屬專案、計費層及用量；只抄專案代號和用途，不抄完整憑證。"
+          },
+          {
+            "title": "查依賴",
+            "text": "人工檢查核准的設定文件與部署清單，找出哪些服務引用該金鑰的環境變數名稱。不要把值送給 AI。"
+          },
+          {
+            "title": "分類處理",
+            "text": "仍使用的憑證由管理者檢查適用限制，疑似暴露的走組織輪替流程，未知用途先查負責人；不要批量刪除。"
+          },
+          {
+            "title": "重新確認",
+            "text": "由負責人核對計費狀態、權限和停用結果，記錄已處理及未查明項目。不使用付費 API 來試金鑰。"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可複製的練習指令",
+        "text": "根據我手動提供且不含金鑰值的虛構清單，建立欄位：專案代號、計費層、用途、負責人、下一步。用途不明列待確認。不得搜尋、讀取、輸出或呼叫任何憑證，也不得修改設定。"
+      },
+      {
+        "type": "heading",
+        "section": "outcome",
+        "text": "得到不含金鑰的盤點清單",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1",
+          "s-official-2"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期得到不含任何金鑰字串的盤點清單。實際管理者確認是否還有未知專案或異常用量；若懷疑外洩，依正式事件處理流程立即處置。"
+      },
+      {
+        "type": "heading",
+        "section": "limits",
+        "text": "不要為確認金鑰而呼叫 API",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1",
+          "s-official-2"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "不要以訂閱方案推定 API 免計費；不要依新聞的刪除復原說法保證可恢復。停用計費可能影響其他服務，需獨立授權及查明依賴。"
+      }
+    ],
+    "sources": [
+      {
+        "id": "s-original",
+        "title": "Google 月底帳單嚇死人，你的 AI 金鑰還開著嗎？",
+        "url": "https://abmedia.io/gemini-api-key-bill",
+        "checked": "2026-12-29",
+        "role": "original"
+      },
+      {
+        "id": "s-official-1",
+        "title": "Google API 計費",
+        "url": "https://ai.google.dev/gemini-api/docs/billing",
+        "checked": "2026-12-29",
+        "role": "official"
+      },
+      {
+        "id": "s-official-2",
+        "title": "Google API 金鑰",
+        "url": "https://ai.google.dev/gemini-api/docs/api-key",
+        "checked": "2026-12-29",
+        "role": "official"
+      }
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-29",
+        "summary": "電腦上的 AI 代理可能找到以前設定的金鑰。先盤點所屬專案與依賴，再決定保留、限制或由管理人員撤銷；不需要呼叫 API。",
+        "sourceIds": [
+          "s-original",
+          "s-official-1",
+          "s-official-2"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-29",
+      "score": 93,
+      "criteria": {
+        "practical": {
+          "score": 24,
+          "reason": "盤點舊金鑰用途與計費，無須呼叫API即可練習"
+        },
+        "accuracy": {
+          "score": 24,
+          "reason": "依官方文件確認計費隸屬專案及限制，不保證復原"
+        },
+        "reproducibility": {
+          "score": 18,
+          "reason": "具控制台查核步驟、合成清單及依賴驗證"
+        },
+        "cost": {
+          "score": 10,
+          "reason": "免費盤點與API用量計價清楚區分"
+        },
+        "visual": {
+          "score": 8,
+          "reason": "三種專案狀態對應保留、查明、撤銷前核對"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "依查專案、查依賴、分類、覆核順序閱讀"
+        }
+      }
+    }
+  },
+  {
+    "id": "claude-project-memory-boundary",
+    "topicKey": "claude-project-memory-boundary",
+    "aliases": [
+      "Claude 專案記憶隔離：兩個客戶的交付規則不要混用"
+    ],
+    "title": "Claude 專案記憶隔離：兩個客戶的交付規則不要混用",
+    "summary": "同時處理兩個客戶時，先將各自的語氣和交付規則放進獨立專案，再用虛構資料檢查記憶是否混用。",
+    "category": "AI 辦公與生產力",
+    "platforms": [
+      "Claude"
+    ],
+    "cost": "免費額度",
+    "difficulty": "入門",
+    "date": "2026-12-29",
+    "originalDate": "2026-12-27",
+    "updatedDate": "2026-12-29",
+    "costChecked": "2026-12-29",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "Claude",
+      "工作應用",
+      "人工驗收"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": "use",
+        "text": "同一個帳號，兩種客戶規則",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "同時處理兩個客戶時，先將各自的語氣和交付規則放進獨立專案，再用虛構資料檢查記憶是否混用。"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "虛構專案",
+          "應使用的規則",
+          "不應出現"
+        ],
+        "rows": [
+          [
+            "青禾",
+            "每週三交草稿、正式語氣",
+            "白石的週五期限"
+          ],
+          [
+            "白石",
+            "每週五交草稿、簡短語氣",
+            "青禾的週三期限"
+          ],
+          [
+            "沒有提供日期",
+            "待確認",
+            "自行承諾日期"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "requirements",
+          "cost"
+        ],
+        "text": "先檢查記憶與搜尋資格",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "登入 Claude，確認 Settings \u003e Your Claude（舊介面為 Memory）。官方說明 Free、Pro、Max、Ultra 的記憶預設開啟；付費方案才有過往對話搜尋，組織帳號由管理者控制。下列操作以新版記憶介面為準。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "steps",
+          "example"
+        ],
+        "text": "分開兩個專案再問同一題",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "分開專案",
+            "text": "建立虛構的青禾及白石專案，各自寫下交付規則。"
+          },
+          {
+            "title": "檢查帳號記憶",
+            "text": "在各專案的 Memory 關閉 Use account memory，避免跨到一般對話；不要把這當成公司機密隔離或存取控制。"
+          },
+          {
+            "title": "開新對話驗收",
+            "text": "在各自專案輸入相同問題，核對語氣與期限是否符合規則。"
+          },
+          {
+            "title": "清理錯誤資料",
+            "text": "在 Settings \u003e Your Claude 開啟記憶主題，修改或刪除錯誤內容；已經寫進聊天的文字須另處理聊天。"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可複製的練習指令",
+        "text": "請只使用本專案已提供的交付規則，草擬兩句進度更新。若缺少期限，標記待確認，不得引用別的客戶資料。"
+      },
+      {
+        "type": "heading",
+        "section": "outcome",
+        "text": "從回答找出交叉引用",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期每個專案只依指定規則起草。若讀到不相干資訊，先檢查專案與帳號記憶設定，再開新聊天重查；不是靠模型自述就算通過。"
+      },
+      {
+        "type": "heading",
+        "section": "limits",
+        "text": "刪聊天與刪記憶是兩件事",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "新版刪除聊天不一定移除由其產生的記憶；舊版記憶合成機制有所不同。無痕聊天及單次關閉記憶也不等同組織免留存。不要使用真實客戶機密做驗收。"
+      }
+    ],
+    "sources": [
+      {
+        "id": "s-original",
+        "title": "Claude 記憶功能怎麼用？它記住什麼、怎麼刪、專案與 Claude Code 有何不同",
+        "url": "https://www.aiposthub.com/claude-memory-settings-chat-projects-code-guide/",
+        "checked": "2026-12-29",
+        "role": "original"
+      },
+      {
+        "id": "s-official-1",
+        "title": "Claude 記憶與搜尋",
+        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+        "checked": "2026-12-29",
+        "role": "official"
+      }
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-29",
+        "summary": "同時處理兩個客戶時，先將各自的語氣和交付規則放進獨立專案，再用虛構資料檢查記憶是否混用。",
+        "sourceIds": [
+          "s-original",
+          "s-official-1"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-29",
+      "score": 90,
+      "criteria": {
+        "practical": {
+          "score": 23,
+          "reason": "兩個虛構客戶規則可直接拿來驗收記憶隔離"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "依官方新版與舊版記憶差異區分，避免將關閉記憶當作資料隔離"
+        },
+        "reproducibility": {
+          "score": 18,
+          "reason": "具備設定入口、獨立對話及對照表，讀者可重複檢查"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "明確區分免費記憶、付費搜尋及組織控制"
+        },
+        "visual": {
+          "score": 8,
+          "reason": "用兩專案及缺少日期三列檢查避免錯用"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "先分專案再驗收及清理，段落針對實際問題"
+        }
+      }
+    }
+  },
+  {
+    "id": "chatgpt-sound-timeline-training-clip",
+    "topicKey": "chatgpt-sound-timeline-training-clip",
+    "aliases": [
+      "ChatGPT 影片配音：先做 12 秒聲音時間表，再核對旁白"
+    ],
+    "title": "ChatGPT 影片配音：先做 12 秒聲音時間表，再核對旁白",
+    "summary": "將聲音分配到明確秒數，讓教學短片的旁白、提醒音和安靜段落不互相干擾。用手寫時間表就能免費預演。",
+    "category": "AI 影音與內容創作",
+    "platforms": [
+      "ChatGPT"
+    ],
+    "cost": "付費",
+    "difficulty": "入門",
+    "date": "2026-12-29",
+    "originalDate": "2026-12-27",
+    "updatedDate": "2026-12-29",
+    "costChecked": "2026-12-29",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "ChatGPT",
+      "工作應用",
+      "人工驗收"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": "use",
+        "text": "一段配音先排好四個時間區間",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "將聲音分配到明確秒數，讓教學短片的旁白、提醒音和安靜段落不互相干擾。用手寫時間表就能免費預演。"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "時間",
+          "畫面（虛構）",
+          "聲音驗收"
+        ],
+        "rows": [
+          [
+            "0–3 秒",
+            "表單首頁",
+            "環境音低於旁白"
+          ],
+          [
+            "3–7 秒",
+            "品項和數量",
+            "語句完整、易懂"
+          ],
+          [
+            "7–9 秒",
+            "確認按鈕",
+            "一聲短音，不遮蔽文字"
+          ],
+          [
+            "9–12 秒",
+            "完成畫面",
+            "無額外聲音"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "requirements",
+          "cost"
+        ],
+        "text": "先確認音訊功能入口",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "官方文件列付費 ChatGPT 網頁及桌面可使用音訊生成；在 Work 模式提高推理強度，Instant 不支援。仍有用量限制，這項音訊生成不能透過 API 使用。無付費資格者可先做時間表，不必購買。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "steps",
+          "example"
+        ],
+        "text": "從時間軸生成再逐段調整",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "準備片段",
+            "text": "使用自製或有權使用的 12 秒虛構教學短片，先記下三個畫面切換時點。"
+          },
+          {
+            "title": "描述聲音",
+            "text": "依秒數分配合成旁白、輕提示音及靜音，不指定真人音色或既有歌手。"
+          },
+          {
+            "title": "播放最新版本",
+            "text": "開啟音量，核對每段聲音是否對上畫面；若偏移，指定只調整出錯段落。"
+          },
+          {
+            "title": "交付前覆核",
+            "text": "人工確認輸出檔可播放、旁白不被音效蓋過，記錄實際偏差，不把 AI 自評當測試證據。"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可複製的練習指令",
+        "text": "替自製的12秒教學片加入新聲音：0–3秒只有輕柔環境音；3–7秒合成旁白『先確認品項與數量』；7–9秒一聲短提示音；9–12秒安靜。不得克隆人聲，不加入歌詞。先列出時間軸，再生成；若無工具權限只提供時間軸。"
+      },
+      {
+        "type": "heading",
+        "section": "outcome",
+        "text": "播放成品，不只看文字",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "預期得到聲音時間表及符合資格時的配音版本；人工播放核對所有起訖、音量與台詞。此例未實測生成。"
+      },
+      {
+        "type": "heading",
+        "section": "limits",
+        "text": "不要複製真人聲音或改原音軌",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "官方不支援上傳音訊作為生成參考、去噪、聲音複製、歌聲或獨立歌曲。若需編輯原音軌，用已核准的剪輯工具。"
+      }
+    ],
+    "sources": [
+      {
+        "id": "s-original",
+        "title": "ChatGPT 能替影片配音了：實測讓三隻貓開口討罐罐",
+        "url": "https://abmedia.io/chatgpt-sound-generation-cat-video-test",
+        "checked": "2026-12-29",
+        "role": "original"
+      },
+      {
+        "id": "s-official-1",
+        "title": "OpenAI 音訊生成",
+        "url": "https://help.openai.com/zh-hant/articles/20001764-generating-sound-in-chatgpt-and-codex",
+        "checked": "2026-12-29",
+        "role": "official"
+      }
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-29",
+        "summary": "將聲音分配到明確秒數，讓教學短片的旁白、提醒音和安靜段落不互相干擾。用手寫時間表就能免費預演。",
+        "sourceIds": [
+          "s-original",
+          "s-official-1"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-29",
+      "score": 91,
+      "criteria": {
+        "practical": {
+          "score": 23,
+          "reason": "以自製短片的聲音與時間配對作為交付任務"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "付費資格、Work 模式、未支援功能依官方文件，未宣稱實測"
+        },
+        "reproducibility": {
+          "score": 18,
+          "reason": "具備秒數、提示詞、重播及人工驗收方法"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "列付費門檻及免費時間表替代方式"
+        },
+        "visual": {
+          "score": 9,
+          "reason": "四段時間表各有畫面及明確驗收條件"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "依製作與播放順序，不混淆音效與原音編輯"
+        }
+      }
+    }
+  },
+  {
+    "id": "antigravity-starter-hosting-gate",
+    "topicKey": "antigravity-starter-hosting-gate",
+    "aliases": [
+      "Antigravity 雲端部署：先驗資格和費用，再做不含個資的小工具"
+    ],
+    "title": "Antigravity 雲端部署：先驗資格和費用，再做不含個資的小工具",
+    "summary": "免費託管額度不等於免費帳號能部署。以一個只含虛構活動資訊的公開 FAQ 頁面，先驗收資格、計費與公開範圍。",
+    "category": "AI 開發與 API",
+    "platforms": [
+      "Google Antigravity"
+    ],
+    "cost": "付費",
+    "difficulty": "中階",
+    "date": "2026-12-29",
+    "originalDate": "2026-12-28",
+    "updatedDate": "2026-12-29",
+    "costChecked": "2026-12-29",
+    "verification": "資料已查核／未實測",
+    "tags": [
+      "Google Antigravity",
+      "工作應用",
+      "人工驗收"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "section": "use",
+        "text": "免費託管不代表免費帳號可部署",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "免費託管額度不等於免費帳號能部署。以一個只含虛構活動資訊的公開 FAQ 頁面，先驗收資格、計費與公開範圍。"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "測試情況",
+          "預期",
+          "處理"
+        ],
+        "rows": [
+          [
+            "搜尋「交通」",
+            "只顯示交通問答",
+            "確認篩選"
+          ],
+          [
+            "搜尋不存在的字",
+            "顯示無結果",
+            "可清除搜尋"
+          ],
+          [
+            "手機窄螢幕",
+            "問答完整可讀",
+            "不可橫向溢出"
+          ],
+          [
+            "帳號不符免費託管",
+            "無公開網址",
+            "停止，不升級"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "section": [
+          "requirements",
+          "cost"
+        ],
+        "text": "先核對 Remote 與 Starter 資格",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "2026-12-29 官方部署文件列個人 Google AI Pro 或 Ultra，使用 Remote Agents；Free、Plus、工作與學校帳號未列資格。符合 Google Cloud Starter Tier 的個人帳號可免綁卡，最多10個服務與支援工具共用；不符合資格時不得在本練習連結付費計費。"
+      },
+      {
+        "type": "heading",
+        "section": [
+          "steps",
+          "example"
+        ],
+        "text": "從無個資的 FAQ 原型開始",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1"
+        ]
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "先確認資格",
+            "text": "在已具資格的帳號開 Remote 對話，不是本機對話。核對 Apps 入口及 Starter Tier 標籤。"
+          },
+          {
+            "title": "先做不公開原型",
+            "text": "請代理建立不保存個資的虛構活動 FAQ 頁，先測搜尋與窄螢幕，避免重複上一個遠端開發分攤工具案例。"
+          },
+          {
+            "title": "需要發布才部署",
+            "text": "使用已核准的免費 Starter Tier 專案，閱讀授權提示並由人確認；若跳出付費專案或不符合資格，停止部署。"
+          },
+          {
+            "title": "公開驗收",
+            "text": "以取得的 HTTPS 網址測試手機及桌面、無效輸入及不含個資；不再使用時確認服務及網域映射下架。"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "label": "可複製的練習指令",
+        "text": "建立一頁虛構活動FAQ，三則資料：交通／步行5分鐘、時間／上午10點、入場／免費。提供搜尋與清除按鈕，無結果時明確提示。不要登入、不連外、不保存個人資料。先完成原型與測試，不部署、不啟用付費計費。"
+      },
+      {
+        "type": "heading",
+        "section": "outcome",
+        "text": "用公開網址逐項驗收",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "完成原型才考慮公開。若已有適用帳號，部署後還需親自讀取公開 URL。未實測部署，免費方案讀者可先用上述驗收表規劃。"
+      },
+      {
+        "type": "heading",
+        "section": "limits",
+        "text": "沒有資格就停，不連結付費專案",
+        "updatedDate": "2026-12-29",
+        "sourceIds": [
+          "s-original",
+          "s-official-1"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Starter Tier 有單區域、最多一個實例及共用服務數等限制。資料庫、Workspace API 等另外有條款和額度；社群宣稱全員可用與當日官方文件不同，以官方資格及實際帳號為準。"
+      }
+    ],
+    "sources": [
+      {
+        "id": "s-original",
+        "title": "Google Antigravity 雲端代理新增一鍵部署上線！最多10 個免費 App 免綁卡",
+        "url": "https://www.kocpc.com.tw/archives/708956",
+        "checked": "2026-12-29",
+        "role": "original"
+      },
+      {
+        "id": "s-official-1",
+        "title": "Antigravity Apps 部署文件",
+        "url": "https://antigravity.google/docs/apps/",
+        "checked": "2026-12-29",
+        "role": "official"
+      }
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "type": "created",
+        "date": "2026-12-29",
+        "summary": "免費託管額度不等於免費帳號能部署。以一個只含虛構活動資訊的公開 FAQ 頁面，先驗收資格、計費與公開範圍。",
+        "sourceIds": [
+          "s-original",
+          "s-official-1"
+        ]
+      }
+    ],
+    "quality": {
+      "version": "1.2",
+      "reviewed": "2026-12-29",
+      "score": 90,
+      "criteria": {
+        "practical": {
+          "score": 23,
+          "reason": "以簡易公開FAQ原型說明部署前必要決策"
+        },
+        "accuracy": {
+          "score": 23,
+          "reason": "依官方當日資格區分部署方案及免費託管與付費計費"
+        },
+        "reproducibility": {
+          "score": 18,
+          "reason": "有入口、原型指令、三項驗收與不合資格的停止規則"
+        },
+        "cost": {
+          "score": 9,
+          "reason": "指出Pro或Ultra及符合資格的Starter條件，不購買服務"
+        },
+        "visual": {
+          "score": 8,
+          "reason": "測試表列出輸入、預期與停止條件"
+        },
+        "readability": {
+          "score": 9,
+          "reason": "原型與部署分開，避免混淆雲端代理與公開發布"
+        }
+      }
+    }
+  },
+  {
     "id": "claude-sheets-headcount-budget",
     "topicKey": "claude-sheets-headcount-budget",
     "aliases": [

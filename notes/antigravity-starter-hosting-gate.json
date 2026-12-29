@@ -1,0 +1,214 @@
+{
+  "id": "antigravity-starter-hosting-gate",
+  "topicKey": "antigravity-starter-hosting-gate",
+  "aliases": [
+    "Antigravity 雲端部署：先驗資格和費用，再做不含個資的小工具"
+  ],
+  "title": "Antigravity 雲端部署：先驗資格和費用，再做不含個資的小工具",
+  "summary": "免費託管額度不等於免費帳號能部署。以一個只含虛構活動資訊的公開 FAQ 頁面，先驗收資格、計費與公開範圍。",
+  "category": "AI 開發與 API",
+  "platforms": [
+    "Google Antigravity"
+  ],
+  "cost": "付費",
+  "difficulty": "中階",
+  "date": "2026-12-29",
+  "originalDate": "2026-12-28",
+  "updatedDate": "2026-12-29",
+  "costChecked": "2026-12-29",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "Google Antigravity",
+    "工作應用",
+    "人工驗收"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": "use",
+      "text": "免費託管不代表免費帳號可部署",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "免費託管額度不等於免費帳號能部署。以一個只含虛構活動資訊的公開 FAQ 頁面，先驗收資格、計費與公開範圍。"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "測試情況",
+        "預期",
+        "處理"
+      ],
+      "rows": [
+        [
+          "搜尋「交通」",
+          "只顯示交通問答",
+          "確認篩選"
+        ],
+        [
+          "搜尋不存在的字",
+          "顯示無結果",
+          "可清除搜尋"
+        ],
+        [
+          "手機窄螢幕",
+          "問答完整可讀",
+          "不可橫向溢出"
+        ],
+        [
+          "帳號不符免費託管",
+          "無公開網址",
+          "停止，不升級"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "requirements",
+        "cost"
+      ],
+      "text": "先核對 Remote 與 Starter 資格",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-29 官方部署文件列個人 Google AI Pro 或 Ultra，使用 Remote Agents；Free、Plus、工作與學校帳號未列資格。符合 Google Cloud Starter Tier 的個人帳號可免綁卡，最多10個服務與支援工具共用；不符合資格時不得在本練習連結付費計費。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "steps",
+        "example"
+      ],
+      "text": "從無個資的 FAQ 原型開始",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "先確認資格",
+          "text": "在已具資格的帳號開 Remote 對話，不是本機對話。核對 Apps 入口及 Starter Tier 標籤。"
+        },
+        {
+          "title": "先做不公開原型",
+          "text": "請代理建立不保存個資的虛構活動 FAQ 頁，先測搜尋與窄螢幕，避免重複上一個遠端開發分攤工具案例。"
+        },
+        {
+          "title": "需要發布才部署",
+          "text": "使用已核准的免費 Starter Tier 專案，閱讀授權提示並由人確認；若跳出付費專案或不符合資格，停止部署。"
+        },
+        {
+          "title": "公開驗收",
+          "text": "以取得的 HTTPS 網址測試手機及桌面、無效輸入及不含個資；不再使用時確認服務及網域映射下架。"
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "label": "可複製的練習指令",
+      "text": "建立一頁虛構活動FAQ，三則資料：交通／步行5分鐘、時間／上午10點、入場／免費。提供搜尋與清除按鈕，無結果時明確提示。不要登入、不連外、不保存個人資料。先完成原型與測試，不部署、不啟用付費計費。"
+    },
+    {
+      "type": "heading",
+      "section": "outcome",
+      "text": "用公開網址逐項驗收",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "完成原型才考慮公開。若已有適用帳號，部署後還需親自讀取公開 URL。未實測部署，免費方案讀者可先用上述驗收表規劃。"
+    },
+    {
+      "type": "heading",
+      "section": "limits",
+      "text": "沒有資格就停，不連結付費專案",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Starter Tier 有單區域、最多一個實例及共用服務數等限制。資料庫、Workspace API 等另外有條款和額度；社群宣稱全員可用與當日官方文件不同，以官方資格及實際帳號為準。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s-original",
+      "title": "Google Antigravity 雲端代理新增一鍵部署上線！最多10 個免費 App 免綁卡",
+      "url": "https://www.kocpc.com.tw/archives/708956",
+      "checked": "2026-12-29",
+      "role": "original"
+    },
+    {
+      "id": "s-official-1",
+      "title": "Antigravity Apps 部署文件",
+      "url": "https://antigravity.google/docs/apps/",
+      "checked": "2026-12-29",
+      "role": "official"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-29",
+      "summary": "免費託管額度不等於免費帳號能部署。以一個只含虛構活動資訊的公開 FAQ 頁面，先驗收資格、計費與公開範圍。",
+      "sourceIds": [
+        "s-original",
+        "s-official-1"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-29",
+    "score": 90,
+    "criteria": {
+      "practical": {
+        "score": 23,
+        "reason": "以簡易公開FAQ原型說明部署前必要決策"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "依官方當日資格區分部署方案及免費託管與付費計費"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "有入口、原型指令、三項驗收與不合資格的停止規則"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "指出Pro或Ultra及符合資格的Starter條件，不購買服務"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "測試表列出輸入、預期與停止條件"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "原型與部署分開，避免混淆雲端代理與公開發布"
+      }
+    }
+  }
+}

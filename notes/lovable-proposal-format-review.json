@@ -1,0 +1,235 @@
+{
+  "id": "lovable-proposal-format-review",
+  "topicKey": "lovable-proposal-format-review",
+  "aliases": [
+    "Lovable 客戶提案：先選瀏覽網站或會議簡報，再核對報價"
+  ],
+  "title": "Lovable 客戶提案：先選瀏覽網站或會議簡報，再核對報價",
+  "summary": "客戶自己閱讀時適合可瀏覽提案，現場說明則選簡報。先確認範圍和價格，再決定呈現方式及交付權限。",
+  "category": "AI 簡報與設計",
+  "platforms": [
+    "Lovable"
+  ],
+  "cost": "免費額度",
+  "difficulty": "入門",
+  "date": "2026-12-29",
+  "originalDate": "2026-12-27",
+  "updatedDate": "2026-12-29",
+  "costChecked": "2026-12-29",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "Lovable",
+    "工作應用",
+    "人工驗收"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": "use",
+      "text": "客戶是自己看，還是來開會？",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2",
+        "s-official-3"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "客戶自己閱讀時適合可瀏覽提案，現場說明則選簡報。先確認範圍和價格，再決定呈現方式及交付權限。"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "用途",
+        "建議形式",
+        "交付前核對"
+      ],
+      "rows": [
+        [
+          "自行閱讀",
+          "提案網站",
+          "未授權訪客不可見報價"
+        ],
+        [
+          "現場提案",
+          "簡報",
+          "頁序、講稿、匯出結果"
+        ],
+        [
+          "留存核准版本",
+          "PDF",
+          "金額、頁碼、版本日期"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "requirements",
+        "cost"
+      ],
+      "text": "先查額度與簡報入口",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2",
+        "s-official-3"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "登入 Lovable，使用虛構內容。官方免費方案每天提供5個建置點數、每月最多30點；用量取決於工作複雜度。Slides 正逐步開放，可能先產生網頁簡報或下載檔。不要為練習升級。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "steps",
+        "example"
+      ],
+      "text": "把範圍、報價和分享分開驗收",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2",
+        "s-official-3"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "先定交付條件",
+          "text": "確認對象、目的、包含及不包含事項、已核准金額和時程。"
+        },
+        {
+          "title": "從首頁開新專案",
+          "text": "選網站或以 presentation 關鍵詞描述簡報；先請 AI 列架構，不直接發布。"
+        },
+        {
+          "title": "核對成果",
+          "text": "檢查每頁價格和里程碑；需要可編輯版本時查看 PowerPoint 匯出，固定版面用 PDF。"
+        },
+        {
+          "title": "檢查分享",
+          "text": "在 Lovable hosting 的 Publish 視窗檢查 visibility；Free 與 Pro 的預設 Public 是持網址即可讀，Invite only 需登入且最多邀請10人。編輯專案權限與網站瀏覽權限分開。涉及客戶資料先不發布，經核准才邀請及用無痕視窗確認。"
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "label": "可複製的練習指令",
+      "text": "用虛構小店提案建立6頁簡報大綱，依序是問題、目標、交付、排除範圍、時程、報價。只使用：三張商品圖、新台幣9000元、10工作日；不含影片。缺資料寫待補。不發布，不連接外部服務。"
+    },
+    {
+      "type": "heading",
+      "section": "outcome",
+      "text": "核對提案的三個硬條件",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2",
+        "s-official-3"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "虛構報價必須只顯示9000元、10工作日、三張圖，且明列不含影片。未核准則不公開，實際用量以帳號顯示為準。"
+    },
+    {
+      "type": "heading",
+      "section": "limits",
+      "text": "分享網站不等於分享編輯權",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2",
+        "s-official-3"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "簡報瀏覽者可能看到講者備忘；不放底價或內部評語。匯出可能失去互動效果。以組織允許的管道交付；有登入限制仍要人工查核。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s-original",
+      "title": "用 Lovable 做提案：該做網站還是簡報？九段結構、提示詞與分享設定一次整理",
+      "url": "https://www.aiposthub.com/lovable-proposal-website-slides-prompts/",
+      "checked": "2026-12-29",
+      "role": "original"
+    },
+    {
+      "id": "s-official-1",
+      "title": "Lovable 簡報文件",
+      "url": "https://docs.lovable.dev/features/create-presentations",
+      "checked": "2026-12-29",
+      "role": "official"
+    },
+    {
+      "id": "s-official-2",
+      "title": "Lovable 價格",
+      "url": "https://lovable.dev/pricing",
+      "checked": "2026-12-29",
+      "role": "official"
+    },
+    {
+      "id": "s-official-3",
+      "title": "Lovable 網站瀏覽權限",
+      "url": "https://docs.lovable.dev/features/website-access",
+      "checked": "2026-12-29",
+      "role": "official"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-29",
+      "summary": "客戶自己閱讀時適合可瀏覽提案，現場說明則選簡報。先確認範圍和價格，再決定呈現方式及交付權限。",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2",
+        "s-official-3"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-29",
+    "score": 90,
+    "criteria": {
+      "practical": {
+        "score": 23,
+        "reason": "提案形式與報價、範圍及權限為具體交付決策"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "官方簡報、費用及網站存取規則支持限制"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "提供虛構報價、交付範圍及可重複的驗收條件"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "列免費建置點數及逐步開放限制"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "以三種交付形式和必要檢查比較"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "從讀者使用方式帶入範圍及權限"
+      }
+    }
+  }
+}

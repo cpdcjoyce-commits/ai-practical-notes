@@ -1,0 +1,209 @@
+{
+  "id": "claude-project-memory-boundary",
+  "topicKey": "claude-project-memory-boundary",
+  "aliases": [
+    "Claude 專案記憶隔離：兩個客戶的交付規則不要混用"
+  ],
+  "title": "Claude 專案記憶隔離：兩個客戶的交付規則不要混用",
+  "summary": "同時處理兩個客戶時，先將各自的語氣和交付規則放進獨立專案，再用虛構資料檢查記憶是否混用。",
+  "category": "AI 辦公與生產力",
+  "platforms": [
+    "Claude"
+  ],
+  "cost": "免費額度",
+  "difficulty": "入門",
+  "date": "2026-12-29",
+  "originalDate": "2026-12-27",
+  "updatedDate": "2026-12-29",
+  "costChecked": "2026-12-29",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "Claude",
+    "工作應用",
+    "人工驗收"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": "use",
+      "text": "同一個帳號，兩種客戶規則",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "同時處理兩個客戶時，先將各自的語氣和交付規則放進獨立專案，再用虛構資料檢查記憶是否混用。"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "虛構專案",
+        "應使用的規則",
+        "不應出現"
+      ],
+      "rows": [
+        [
+          "青禾",
+          "每週三交草稿、正式語氣",
+          "白石的週五期限"
+        ],
+        [
+          "白石",
+          "每週五交草稿、簡短語氣",
+          "青禾的週三期限"
+        ],
+        [
+          "沒有提供日期",
+          "待確認",
+          "自行承諾日期"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "requirements",
+        "cost"
+      ],
+      "text": "先檢查記憶與搜尋資格",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "登入 Claude，確認 Settings > Your Claude（舊介面為 Memory）。官方說明 Free、Pro、Max、Ultra 的記憶預設開啟；付費方案才有過往對話搜尋，組織帳號由管理者控制。下列操作以新版記憶介面為準。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "steps",
+        "example"
+      ],
+      "text": "分開兩個專案再問同一題",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "分開專案",
+          "text": "建立虛構的青禾及白石專案，各自寫下交付規則。"
+        },
+        {
+          "title": "檢查帳號記憶",
+          "text": "在各專案的 Memory 關閉 Use account memory，避免跨到一般對話；不要把這當成公司機密隔離或存取控制。"
+        },
+        {
+          "title": "開新對話驗收",
+          "text": "在各自專案輸入相同問題，核對語氣與期限是否符合規則。"
+        },
+        {
+          "title": "清理錯誤資料",
+          "text": "在 Settings > Your Claude 開啟記憶主題，修改或刪除錯誤內容；已經寫進聊天的文字須另處理聊天。"
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "label": "可複製的練習指令",
+      "text": "請只使用本專案已提供的交付規則，草擬兩句進度更新。若缺少期限，標記待確認，不得引用別的客戶資料。"
+    },
+    {
+      "type": "heading",
+      "section": "outcome",
+      "text": "從回答找出交叉引用",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期每個專案只依指定規則起草。若讀到不相干資訊，先檢查專案與帳號記憶設定，再開新聊天重查；不是靠模型自述就算通過。"
+    },
+    {
+      "type": "heading",
+      "section": "limits",
+      "text": "刪聊天與刪記憶是兩件事",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "新版刪除聊天不一定移除由其產生的記憶；舊版記憶合成機制有所不同。無痕聊天及單次關閉記憶也不等同組織免留存。不要使用真實客戶機密做驗收。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s-original",
+      "title": "Claude 記憶功能怎麼用？它記住什麼、怎麼刪、專案與 Claude Code 有何不同",
+      "url": "https://www.aiposthub.com/claude-memory-settings-chat-projects-code-guide/",
+      "checked": "2026-12-29",
+      "role": "original"
+    },
+    {
+      "id": "s-official-1",
+      "title": "Claude 記憶與搜尋",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-29",
+      "role": "official"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-29",
+      "summary": "同時處理兩個客戶時，先將各自的語氣和交付規則放進獨立專案，再用虛構資料檢查記憶是否混用。",
+      "sourceIds": [
+        "s-original",
+        "s-official-1"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-29",
+    "score": 90,
+    "criteria": {
+      "practical": {
+        "score": 23,
+        "reason": "兩個虛構客戶規則可直接拿來驗收記憶隔離"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "依官方新版與舊版記憶差異區分，避免將關閉記憶當作資料隔離"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "具備設定入口、獨立對話及對照表，讀者可重複檢查"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "明確區分免費記憶、付費搜尋及組織控制"
+      },
+      "visual": {
+        "score": 8,
+        "reason": "用兩專案及缺少日期三列檢查避免錯用"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "先分專案再驗收及清理，段落針對實際問題"
+      }
+    }
+  }
+}

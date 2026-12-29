@@ -1,0 +1,223 @@
+{
+  "id": "gemini-claude-client-delay-message",
+  "topicKey": "gemini-claude-client-delay-message",
+  "aliases": [
+    "客戶交付要延期：用 Gemini 和 Claude 起草，不讓 AI 加承諾"
+  ],
+  "title": "客戶交付要延期：用 Gemini 和 Claude 起草，不讓 AI 加承諾",
+  "summary": "AI 可以整理理由、改寫語氣，但不能替你決定新交期。用同一份事實卡比較兩種草稿，將沒授權的承諾刪掉。",
+  "category": "AI 辦公與生產力",
+  "platforms": [
+    "Gemini",
+    "Claude"
+  ],
+  "cost": "免費額度",
+  "difficulty": "入門",
+  "date": "2026-12-29",
+  "originalDate": "2026-12-28",
+  "updatedDate": "2026-12-29",
+  "costChecked": "2026-12-29",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "Gemini",
+    "工作應用",
+    "人工驗收"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "section": "use",
+      "text": "交期還沒確定，不能先答應",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "AI 可以整理理由、改寫語氣，但不能替你決定新交期。用同一份事實卡比較兩種草稿，將沒授權的承諾刪掉。"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "事實",
+        "可用表達",
+        "不可擅自寫"
+      ],
+      "rows": [
+        [
+          "驗收未完成",
+          "仍在確認內容",
+          "只差最後一點"
+        ],
+        [
+          "週三10:00回報",
+          "明天10點更新進度",
+          "明天10點一定交付"
+        ],
+        [
+          "交件日未定",
+          "確認後再提供日期",
+          "絕不影響後續"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "section": [
+        "requirements",
+        "cost"
+      ],
+      "text": "用免費文字對話起草",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Gemini 和 Claude 一般文字對話可在免費額度內練習，受方案與用量限制。只使用虛構資料，不連接 LINE、不傳送訊息。"
+    },
+    {
+      "type": "heading",
+      "section": [
+        "steps",
+        "example"
+      ],
+      "text": "先列事實，再改口氣",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "做事實卡",
+          "text": "原定週二15:00交付；驗收未完成；週三10:00只承諾回報進度，還沒有確定交件時間。"
+        },
+        {
+          "title": "先生成內容",
+          "text": "把事實卡交給 Gemini 或 Claude，請它擬一則80字內訊息。"
+        },
+        {
+          "title": "另一輪檢查",
+          "text": "用另一個模型或新對話檢查是否把進度回報寫成交件保證，僅改語氣。"
+        },
+        {
+          "title": "人工送出前覆核",
+          "text": "核對對象、日期、承諾與實際工作狀態。沒有確認的新日期不能寫成確定。"
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "label": "可複製的練習指令",
+      "text": "你是我的訊息編輯。根據以下虛構事實：週二15:00原交件、驗收未完成、週三10:00可回報進度、交件日未定。寫80字內的繁中工作訊息，禮貌自然，不增加理由或交件保證。另列你改寫的承諾及待確認事項。不要發送。"
+    },
+    {
+      "type": "heading",
+      "section": "outcome",
+      "text": "人工核對承諾才可送出",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "示意訊息：不好意思，原訂今天15點交付的內容仍在驗收，無法如期交件。我會在明天10點更新進度，確認交付時間後再告知。送出前將相對日期改為實際日期。"
+    },
+    {
+      "type": "heading",
+      "section": "limits",
+      "text": "一次比較不是模型排名",
+      "updatedDate": "2026-12-29",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "原文僅比較一次生成結果，不能據此斷言某個模型一定擅長語氣。AI 可能更改細節，人工確認才是最後關卡。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s-original",
+      "title": "回客戶 LINE 想半天，你會先問 Gemini 還是 Claude？",
+      "url": "https://abmedia.io/gemini-claude-line-message",
+      "checked": "2026-12-29",
+      "role": "original"
+    },
+    {
+      "id": "s-official-1",
+      "title": "Gemini 使用量",
+      "url": "https://support.google.com/gemini/answer/16275805?hl=en-12",
+      "checked": "2026-12-29",
+      "role": "official"
+    },
+    {
+      "id": "s-official-2",
+      "title": "Claude 方案",
+      "url": "https://claude.com/pricing",
+      "checked": "2026-12-29",
+      "role": "official"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-29",
+      "summary": "AI 可以整理理由、改寫語氣，但不能替你決定新交期。用同一份事實卡比較兩種草稿，將沒授權的承諾刪掉。",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-29",
+    "score": 94,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "可直接解決尚未確認交期的客戶通知"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "區分事實與模型推論，不從單次原文測試推出普遍排名"
+      },
+      "reproducibility": {
+        "score": 19,
+        "reason": "事實卡、提示詞、錯誤對照及示意定稿齊全"
+      },
+      "cost": {
+        "score": 10,
+        "reason": "一般文字對話可用免費額度但仍有限制"
+      },
+      "visual": {
+        "score": 9,
+        "reason": "三組事實及不可寫承諾可逐一核對"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "以交期為主線，簡短可直接練習"
+      }
+    }
+  }
+}
