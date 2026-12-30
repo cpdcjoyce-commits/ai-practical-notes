@@ -1,0 +1,228 @@
+{
+  "id": "codex-cloud-ios-preview-check",
+  "topicKey": "codex-cloud-ios-preview-check",
+  "aliases": [
+    "Codex Cloud 手機原型驗收：先預覽三個操作，再談上架"
+  ],
+  "title": "Codex Cloud 手機原型驗收：先預覽三個操作，再談上架",
+  "summary": "用支援的 Codex Cloud 環境建立 iOS 原型，在 iPhone 或 iPad 瀏覽器預覽。先驗收互動與資料邊界，不把預覽當作已安裝或可上架的 App。",
+  "category": "AI 開發與 API",
+  "platforms": [
+    "ChatGPT",
+    "Codex"
+  ],
+  "cost": "付費",
+  "difficulty": "中階",
+  "date": "2026-12-30",
+  "originalDate": "2026-12-29",
+  "updatedDate": "2026-12-30",
+  "costChecked": "2026-12-30",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "iOS 原型",
+    "手機驗收",
+    "雲端開發"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "先做小原型，驗收後再決定是否開發",
+      "section": "use",
+      "updatedDate": "2026-12-30",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "手機預覽讓讀者先評估 iOS 介面與操作是否合理，不用一開始就準備完整上架流程。例：一個只使用虛構品項的盤點計數器。"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "驗收情境",
+        "預期畫面或狀態",
+        "不合格時"
+      ],
+      "rows": [
+        [
+          "新增品項",
+          "清單新增『A盒』",
+          "修正輸入流程"
+        ],
+        [
+          "數量加減",
+          "從0加至1，再減至0",
+          "不得出現負數"
+        ],
+        [
+          "重設清單",
+          "先確認才清除",
+          "修正防誤觸"
+        ],
+        [
+          "窄螢幕",
+          "按鈕可點、文字不遮擋",
+          "修正排版"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "先確認雲端環境、帳號及費用",
+      "section": [
+        "requirements",
+        "cost"
+      ],
+      "updatedDate": "2026-12-30",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-30 官方 Codex Cloud 文件列出支援的 Plus、Pro、Business 等符合雲端資格的方案；實際入口與額度依帳號提供情況。建立及發布預覽環境依官方入口在網頁或桌面完成，再使用同帳號登入 iPhone/iPad 瀏覽器開啟私人預覽。沒有資格或額度就停止，不購買服務、不使用付費API。"
+    },
+    {
+      "type": "heading",
+      "text": "以四項小測試取代模糊的『做好了』",
+      "section": [
+        "steps",
+        "example"
+      ],
+      "updatedDate": "2026-12-30",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "限定需求",
+          "text": "在已具資格的 Codex Cloud 環境建立獨立原型，使用虛構資料。"
+        },
+        {
+          "title": "建立與預覽",
+          "text": "交付下方指令，依官方入口建立預覽；使用同一帳號於支援的 iPhone 或 iPad 瀏覽器開啟私人連結。"
+        },
+        {
+          "title": "逐項驗收",
+          "text": "實際操作上表四種情況，記錄輸入、預期與實際結果；先修正不符的項目。"
+        },
+        {
+          "title": "保留測試紀錄",
+          "text": "核對資料是否僅限原型，確認未連網、未使用真實憑證，不對外公開。"
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "label": "原型需求 Prompt",
+      "text": "建立 iOS 盤點計數器原型，使用虛構品項 A盒、B盒。可新增品項、加減數量且不低於0，重設前須確認。不要登入、不連外、不使用真實資料、不部署公開服務。先完成預覽並列出上述操作的人工驗收清單，未經我確認不要上架。"
+    },
+    {
+      "type": "heading",
+      "text": "預覽連結不是 App 安裝檔",
+      "section": "outcome",
+      "updatedDate": "2026-12-30",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期可用支援的私人預覽確認原型流程，並留下四項測試結果。本文僅核對文件，未實際建立原型、預覽或安裝。"
+    },
+    {
+      "type": "heading",
+      "text": "正式 App 另有建置與簽署要求",
+      "section": "limits",
+      "updatedDate": "2026-12-30",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "目前官方說明的手機預覽適用於 iPhone/iPad 瀏覽器，不能推定 Android 或 Apple Watch 可用。真正的原生建置、簽署、安裝或上架另有 Mac、Xcode 等要求；不要把預覽視作完成。私人連結及帳號權限需保護，不加入機密資料。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s-original",
+      "title": "ChatGPT 現在可在 iPhone 上開發、預覽 App，不需要 Xcode",
+      "url": "https://www.ithome.com.tw/news/181760",
+      "checked": "2026-12-30",
+      "role": "original"
+    },
+    {
+      "id": "s-official-1",
+      "title": "Using Codex Cloud",
+      "url": "https://help.openai.com/en/articles/20001545-using-codex-cloud",
+      "checked": "2026-12-30",
+      "role": "official"
+    },
+    {
+      "id": "s-official-2",
+      "title": "Using Codex with your ChatGPT plan",
+      "url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+      "checked": "2026-12-30",
+      "role": "official"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-30",
+      "summary": "用支援的 Codex Cloud 環境建立 iOS 原型，在 iPhone 或 iPad 瀏覽器預覽。先驗收互動與資料邊界，不把預覽當作已安裝或可上架的 App。",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-30",
+    "score": 92,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "小型盤點器提供低風險原型與四種操作驗收"
+      },
+      "accuracy": {
+        "score": 23,
+        "reason": "以官方 Cloud 及方案說明核對預覽、平台與帳號邊界"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "具體前置條件、Prompt、輸入輸出及停止規則"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "列方案資格與額度依帳號，不購買或呼叫付費API"
+      },
+      "visual": {
+        "score": 9,
+        "reason": "四項可操作的驗收表含失敗處理"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "分清原型、私人預覽及正式上架"
+      }
+    }
+  }
+}

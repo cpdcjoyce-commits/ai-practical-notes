@@ -1,0 +1,242 @@
+{
+  "id": "taiwan-legal-rag-citation-review",
+  "topicKey": "taiwan-legal-rag-citation-review",
+  "aliases": [
+    "用 AI 查台灣裁判：先核對判決字號，再看法院理由"
+  ],
+  "title": "用 AI 查台灣裁判：先核對判決字號，再看法院理由",
+  "summary": "利用台灣法律檢索工具找裁判線索，以司法院裁判書與法規資料庫逐項核實，不把模型生成的判決字號或當事人主張當作法院結論。",
+  "category": "AI 知識管理與研究",
+  "platforms": [
+    "Claude",
+    "ChatGPT",
+    "Taiwan Legal RAG"
+  ],
+  "cost": "免費",
+  "difficulty": "入門",
+  "date": "2026-12-30",
+  "originalDate": "2026-12-29",
+  "updatedDate": "2026-12-30",
+  "costChecked": "2026-12-30",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "裁判查證",
+    "來源核對",
+    "法律研究"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "讓 AI 找線索，而非替你認定法律結果",
+      "section": "use",
+      "updatedDate": "2026-12-30",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2",
+        "s-official-3"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "例如要了解服務契約取消後的退款爭議，先整理可能相關的裁判，再親自核對法院真正採納的理由。即使工具能檢查引用是否出自檢索結果，也不能保證法律推論正確。"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "檢查關卡",
+        "要看什麼",
+        "無法確認時"
+      ],
+      "rows": [
+        [
+          "裁判是否存在",
+          "法院、年度、字別、案號",
+          "不引用"
+        ],
+        [
+          "法院真正認定",
+          "理由與主文，區分雙方主張",
+          "列待查"
+        ],
+        [
+          "現行法律",
+          "條文及生效時間",
+          "查歷史版本"
+        ],
+        [
+          "裁判後續",
+          "是否另有上級審或改判",
+          "不推定已確定"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "工具及費用：先使用免費公開資料",
+      "section": [
+        "requirements",
+        "cost"
+      ],
+      "updatedDate": "2026-12-30",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2",
+        "s-official-3"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "截至2026-12-30，Taiwan Legal RAG 專案文件提供免費檢索服務，需以 Dr.Legal 帳號登入授權；AI 客戶端的方案與自訂連接器權限另計。沒有連接器權限時，直接使用司法院裁判書查詢及全國法規資料庫即可進行人工查核，不必付費升級。"
+    },
+    {
+      "type": "heading",
+      "text": "四道查核關卡",
+      "section": [
+        "steps",
+        "example"
+      ],
+      "updatedDate": "2026-12-30",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2",
+        "s-official-3"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "界定問題",
+          "text": "只輸入虛構情境及爭點，不貼真實姓名、地址或案件文件。"
+        },
+        {
+          "title": "取得可追溯線索",
+          "text": "如已有可用自訂連接器，依官方文件在支援的客戶端新增 MCP 服務 https://tlr.dr-legal.com.tw/mcp，閱讀登入授權；否則直接搜尋司法院公開網站。"
+        },
+        {
+          "title": "回到原文",
+          "text": "逐案以字號查出裁判，閱讀主文及法院理由，不只看摘要。確認引文確實存在。"
+        },
+        {
+          "title": "核對效力",
+          "text": "依爭議時間查適用法條、修法歷史及可能的後續裁判；有疑義請專業人士確認。"
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "label": "可複製的研究提示（虛構案例）",
+      "text": "我想了解台灣服務契約取消後退款爭議的一般研究方向。請列至多三件確實查到的相關裁判，附法院、完整案號、公開原文連結、爭點、法院採納理由與當事人主張的區分。若找不到，寫查無，不編造。另列需要人工核對的法條版本與後續裁判。不作個案法律結論。"
+    },
+    {
+      "type": "heading",
+      "text": "建立可供第二人複核的紀錄",
+      "section": "outcome",
+      "updatedDate": "2026-12-30",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2",
+        "s-official-3"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期取得每件裁判的公開網址、案號與原文段落位置。若只找到疑似相關裁判，標示尚未核實；本例未實際發出檢索請求，不列虛構判決字號。"
+    },
+    {
+      "type": "heading",
+      "text": "有真實判決，也可能用錯",
+      "section": "limits",
+      "updatedDate": "2026-12-30",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2",
+        "s-official-3"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "查到案件不等於符合你的事實、具有拘束力或仍屬現行法律。法規資料庫內容有更新時間，涉及權利義務、訴訟期限或實際決策時應由合格法律專業人員核對；本文只示範資料查證。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s-original",
+      "title": "用 AI 查台灣判決，怎麼避免引用到假判決？",
+      "url": "https://www.aiposthub.com/taiwan-legal-research-ai-tools-judgment-search-guide/",
+      "checked": "2026-12-30",
+      "role": "original"
+    },
+    {
+      "id": "s-official-1",
+      "title": "Taiwan Legal RAG 專案文件",
+      "url": "https://github.com/aa0101181514/tw-legal-rag",
+      "checked": "2026-12-30",
+      "role": "official"
+    },
+    {
+      "id": "s-official-2",
+      "title": "司法院裁判書查詢",
+      "url": "https://judgment.judicial.gov.tw/FJUD/default.aspx",
+      "checked": "2026-12-30",
+      "role": "official"
+    },
+    {
+      "id": "s-official-3",
+      "title": "全國法規資料庫",
+      "url": "https://law.moj.gov.tw/",
+      "checked": "2026-12-30",
+      "role": "official"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-30",
+      "summary": "利用台灣法律檢索工具找裁判線索，以司法院裁判書與法規資料庫逐項核實，不把模型生成的判決字號或當事人主張當作法院結論。",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2",
+        "s-official-3"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-30",
+    "score": 94,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "退款研究情境與四項引用查核欄位可直接使用"
+      },
+      "accuracy": {
+        "score": 24,
+        "reason": "官方專案與兩個政府網站分別支持檢索及核實"
+      },
+      "reproducibility": {
+        "score": 19,
+        "reason": "提供無連接器替代、逐案核對及可複製提示"
+      },
+      "cost": {
+        "score": 9,
+        "reason": "區分免費檢索和AI客戶端方案，無購買"
+      },
+      "visual": {
+        "score": 9,
+        "reason": "四道關卡對應證據與停止條件"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "以查證順序呈現且明確不提供法律結論"
+      }
+    }
+  }
+}

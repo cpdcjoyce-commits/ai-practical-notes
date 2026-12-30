@@ -1,0 +1,235 @@
+{
+  "id": "vibevoice-local-transcript-review",
+  "topicKey": "vibevoice-local-transcript-review",
+  "aliases": [
+    "VibeVoice 本機會議轉寫：先核對誰說了什麼，再整理紀錄"
+  ],
+  "title": "VibeVoice 本機會議轉寫：先核對誰說了什麼，再整理紀錄",
+  "summary": "把多人錄音轉成帶時間與說話者標記的逐字稿，但別直接把辨識結果當作決議。用短錄音先驗收數字、發言人與否定句。",
+  "category": "AI 辦公與生產力",
+  "platforms": [
+    "Microsoft VibeVoice"
+  ],
+  "cost": "免費",
+  "difficulty": "中階",
+  "date": "2026-12-30",
+  "originalDate": "2026-12-29",
+  "updatedDate": "2026-12-30",
+  "costChecked": "2026-12-30",
+  "verification": "資料已查核／未實測",
+  "tags": [
+    "語音辨識",
+    "本機工具",
+    "會議紀錄"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "先用短錄音建立驗收基準",
+      "section": "use",
+      "updatedDate": "2026-12-30",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2",
+        "s-official-3"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "VibeVoice-ASR 可處理長達約60分鐘的音訊，輸出時間、說話者標記和文字。這適合將已獲同意的多人會議錄音整理成可追查的逐字稿，而不是自動判定誰承諾了什麼。"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "核對項目",
+        "合成錄音中的陷阱",
+        "合格條件"
+      ],
+      "rows": [
+        [
+          "數量",
+          "十五件，不是五十件",
+          "文字與錄音一致"
+        ],
+        [
+          "發言者",
+          "甲提議、乙拒絕",
+          "兩段標記未混淆"
+        ],
+        [
+          "否定詞",
+          "尚未同意週五交付",
+          "不改成已同意"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "先準備可在本機使用的環境",
+      "section": [
+        "requirements",
+        "cost"
+      ],
+      "updatedDate": "2026-12-30",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2",
+        "s-official-3"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "截至 2026-12-30，官方程式採 MIT 授權，ASR 模型可取得；本機運算不需購買 API 額度，但仍需硬體、下載空間及電力。依官方安裝文件準備 Python、PyTorch 與合適的 NVIDIA CUDA 環境。模型卡列出 9B 模型，記憶體需求依精度、輸入及執行方式而異，不能保證一般筆電可跑。"
+    },
+    {
+      "type": "heading",
+      "text": "從30秒測試開始",
+      "section": [
+        "steps",
+        "example"
+      ],
+      "updatedDate": "2026-12-30",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2",
+        "s-official-3"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "準備音檔",
+          "text": "錄製兩位同意參與者的虛構對話；儲存為 meeting.wav，不含真實客戶資料。"
+        },
+        {
+          "title": "安裝並執行",
+          "text": "依官方 README 下載程式，於專用 Python 環境執行下方指令；首次需取得模型。若硬體不足或安裝出錯，先停止，不改用未核准的雲端服務。"
+        },
+        {
+          "title": "逐段核對",
+          "text": "按照時間標記回聽上述三種陷阱，另記未辨識或重疊發言，不擅自補字。"
+        },
+        {
+          "title": "再處理正式錄音",
+          "text": "短檔通過才評估較長錄音；保留原始音檔及修訂紀錄，未同意公開的內容不分享。"
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "label": "官方 ASR 指令（本機）",
+      "text": "git clone https://github.com/microsoft/VibeVoice.git\ncd VibeVoice\npip install -e .\npython demo/vibevoice_asr_inference_from_file.py --model_path microsoft/VibeVoice-ASR --audio_files meeting.wav"
+    },
+    {
+      "type": "heading",
+      "text": "交付逐字稿，不是自動決議",
+      "section": "outcome",
+      "updatedDate": "2026-12-30",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2",
+        "s-official-3"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "預期產出可依時間回聽的文字，附說話者標記及待查處。例：『甲：建議週五交付；乙：尚未同意』應保留兩句，不可摘要成『週五交付已確認』。以上為示意，未執行模型。"
+    },
+    {
+      "type": "heading",
+      "text": "不要把轉寫與配音混為一談",
+      "section": "limits",
+      "updatedDate": "2026-12-30",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2",
+        "s-official-3"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "說話者標記不等於真實身分；重疊語音、專有名詞與數字仍可能出錯。官方曾撤下多人語音生成相關功能，本文只使用 ASR，不嘗試恢復配音。不要開啟公開分享連結，也不要未經同意處理錄音。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s-original",
+      "title": "微軟 VibeVoice 是什麼？",
+      "url": "https://www.aiposthub.com/microsoft-vibevoice-asr-tts-open-source-guide/",
+      "checked": "2026-12-30",
+      "role": "original"
+    },
+    {
+      "id": "s-official-1",
+      "title": "Microsoft VibeVoice",
+      "url": "https://github.com/microsoft/VibeVoice",
+      "checked": "2026-12-30",
+      "role": "official"
+    },
+    {
+      "id": "s-official-2",
+      "title": "VibeVoice ASR 使用文件",
+      "url": "https://github.com/microsoft/VibeVoice/blob/main/docs/vibevoice-asr.md",
+      "checked": "2026-12-30",
+      "role": "official"
+    },
+    {
+      "id": "s-official-3",
+      "title": "VibeVoice-ASR 模型卡",
+      "url": "https://huggingface.co/microsoft/VibeVoice-ASR",
+      "checked": "2026-12-30",
+      "role": "official"
+    }
+  ],
+  "revisions": [
+    {
+      "version": 1,
+      "type": "created",
+      "date": "2026-12-30",
+      "summary": "把多人錄音轉成帶時間與說話者標記的逐字稿，但別直接把辨識結果當作決議。用短錄音先驗收數字、發言人與否定句。",
+      "sourceIds": [
+        "s-original",
+        "s-official-1",
+        "s-official-2",
+        "s-official-3"
+      ]
+    }
+  ],
+  "quality": {
+    "version": "1.2",
+    "reviewed": "2026-12-30",
+    "score": 94,
+    "criteria": {
+      "practical": {
+        "score": 24,
+        "reason": "以多人會議交付前核對數字、發言者與否定詞為核心"
+      },
+      "accuracy": {
+        "score": 24,
+        "reason": "官方 ASR 文件、模型卡與原文交叉核對功能與授權"
+      },
+      "reproducibility": {
+        "score": 18,
+        "reason": "提供原始 CLI、短音檔驗收及硬體不足停止規則"
+      },
+      "cost": {
+        "score": 10,
+        "reason": "區分開源取得及本機硬體電力，無付費API"
+      },
+      "visual": {
+        "score": 9,
+        "reason": "三項陷阱與合格條件一一對應"
+      },
+      "readability": {
+        "score": 9,
+        "reason": "先驗收再安裝與正式處理，避免把轉寫當決議"
+      }
+    }
+  }
+}
